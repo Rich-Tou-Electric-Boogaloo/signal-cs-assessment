@@ -220,6 +220,11 @@ details{border:1px solid var(--line);border-radius:var(--r);padding:8px 12px}
 details summary{cursor:pointer}
 details p{margin:8px 0 0}
 .hired-sum{margin:4px 0}
+.zfields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 0 0;border-top:1px solid var(--line)}
+@media (max-width:760px){.zfields{grid-template-columns:minmax(0,1fr)}}
+.zfields select,.zfields input{width:100%}
+.sla{font-size:12px;font-weight:600;white-space:nowrap}.sla-ok{color:var(--muted)}.sla-soon{color:var(--hot-ink)}.sla-late{color:var(--urgent)}
+.tctrl .sla{display:block;margin-bottom:4px;white-space:normal}
 .teams-post{background:#1f1f1f;color:#fff;border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-family:"Segoe UI",var(--f-body)}
 .tp-head{display:flex;gap:8px;align-items:center;font-size:13px}
 .tp-av{width:28px;height:28px;border-radius:50%;background:#0046b4;display:grid;place-items:center;font-size:11px;font-weight:700}
@@ -836,6 +841,11 @@ const POOL = [
     {t:"Tell him to log in with the emailed code at account.namebadgesaustralia.com, as there's no password."},
     {t:"Forward it to Rich as a portal fault, and let Martin know someone will look into the login issue."}]}],
   h:[["Check the portal admin and send a reset link"],["Escalate to Management Team"],["Email a new password"]]},
+ {"id": 4149, "slot": "wismo", "subj": "Where's my website order?", "from": "Hannah Cole", "org": "Cole Family Dental", "ch": "Email", "brand": "Full Colour Branding", "order": "SO-23350", "body": "Hi, I ordered 6 badges on your website 10 days ago (order #shop1287) and nothing has turned up. Can you tell me where they are?", "q": [{"cat": "a", "p": "Check the customer lookup. What do you reply?", "o": [{"t": "Look up #shop1287: it was delivered yesterday at 2:14pm and left at her front door. Ask her to check around."}, {"t": "Tell her there's no order under that number, and ask for her SO number so you can find it and check the tracking."}, {"t": "Apologise for the wait and lodge an Australia Post investigation through Starshipit, since it's been 10 days."}, {"t": "Explain website orders are handled through Shopify, so she'll need to contact the store's own support team."}]}], "h": [["Reply with the delivery details"], ["Lodge a courier investigation"], ["Send a free replacement"], ["Escalate to Rich"]]},
+ {"id": 4179, "slot": "sales", "subj": "Christmas party badges for Perth", "from": "Alana Reid", "org": "Reid Mining Services", "ch": "Email", "brand": "Name Badges Australia", "body": "Hi there, we'd like to order 25 printed name badges today for our Christmas party on Friday 18 December in Perth. Standard shipping is fine as long as they get there in time. Can you confirm?\n\nThanks, Alana", "q": [{"cat": "a", "p": "Check the FAQ and policies. What do you reply?", "o": [{"t": "Explain the dates are for delivery by Christmas Day. For the 18th, she'll need the proof approved today and Express."}, {"t": "Confirm Standard is fine: the WA Parcel Post cut-off is Thursday 10 December, so ordering today gets them there in time."}, {"t": "Recommend Express to be safe, since the WA Express cut-off is Tuesday 15 December, and confirm they'll arrive in time."}, {"t": "Tell her it's too late for anything before Christmas, and suggest she orders in the new year for next year's party."}]}], "h": [["Reply with realistic timing and the Express option"], ["Route to Sales (tag Sales Account Manager)"], ["Confirm the order with Standard shipping"]]},
+ {"id": 4205, "slot": "help", "subj": "How do I approve my proof?", "from": "Ben Okafor", "org": "Okafor Electrical", "ch": "Email", "brand": "Name Badges Australia", "body": "Hi, I got an email saying my proof is ready, but I can't see where to approve it or ask for a change. What do I do?", "q": [{"cat": "j", "p": "Which Help Center article do you link in your reply?", "o": [{"t": "Artwork approval process"}, {"t": "How to Order Online"}, {"t": "Returns and refunds"}, {"t": "None: write out the steps from memory instead"}]}], "h": [["Reply with the Help Center article"], ["Call Ben to walk him through it"], ["Forward to production to approve it for him"]]},
+ {"id": 4235, "slot": "copilot", "subj": "Delay heads-up: SO-23352 (Kingscliff Surf Club)", "from": "Support dashboard", "org": "Delay heads-ups", "ch": "Internal", "brand": "Name Badges Australia", "order": "SO-23352", "draftFrom": "dash", "body": "This order is late and the customer hasn't been in touch. Check the message below against the order, fix anything that's wrong, then send it to Liam Hartley at Kingscliff Surf Club.", "draft": "Hi Liam,\n\nJust a heads-up that your order SO-23352 (60 printed badges) is running a little behind. Production now expects to dispatch it on Thursday, and it's going by Express Post, so it should reach you by Friday.\n\nSorry for the wait, and thanks for your patience.\n\nKind regards,\nThe Signal Group team", "q": [{"cat": "a", "p": "The dashboard wrote this message. Check it against the order. What's wrong with it?", "o": [{"t": "The order shows dispatch on Monday by Standard Parcel Post, not Thursday by Express, so both need fixing."}, {"t": "It says Thursday, but the order shows Monday, so the date needs changing before it goes. Everything else is right."}, {"t": "Nothing. It's generated from the order, so it can go as it is and save time on a busy morning."}, {"t": "It should offer free Express shipping to make up for the delay, since the order is late through no fault of his."}]}, {"cat": "w", "p": "Edit the message so it's ready to send to Liam. The assessor will read this.", "draft": true}], "h": [["Fix the message and send it to Liam"], ["Call Liam instead"], ["Send it as it is"]]},
+ {"id": 4236, "slot": "copilot", "subj": "Awaiting collection: SO-23354 (Mudgeeraba Netball Club)", "from": "Support dashboard", "org": "Awaiting collection", "ch": "Internal", "brand": "Name Badges Australia", "order": "SO-23354", "draftFrom": "dash", "body": "This parcel is waiting at a post office and will go back if it isn't collected. Check the message below against the tracking, fix anything that's wrong, then send it to Kerry Dunn at Mudgeeraba Netball Club.", "draft": "Hi Kerry,\n\nAustralia Post tried to deliver your order SO-23354, but no one was available, so it's waiting for you at the Robina Post Office. Please bring photo ID to collect it. It will be held for 10 business days before it comes back to us.\n\nKind regards,\nThe Signal Group team", "q": [{"cat": "a", "p": "The dashboard wrote this message. Check it against the tracking. What's wrong with it?", "o": [{"t": "Tracking shows Mudgeeraba Post Office, not Robina, and only 3 business days left before it goes back."}, {"t": "It names the wrong post office: tracking shows Mudgeeraba, not Robina. Fix that and it's ready to send."}, {"t": "It's fine. Australia Post's card tells her where to collect it, so the details in our message don't matter much."}, {"t": "It should say we'll resend the order free if she can't get there, so she isn't left without her badges."}]}, {"cat": "w", "p": "Edit the message so it's ready to send to Kerry. The assessor will read this.", "draft": true}], "h": [["Fix the message and send it to Kerry"], ["Call Kerry instead"], ["Send it as it is"]]},
  // ===== TRADE ORDERS =====
  {id:4255,slot:"trade",subj:"Vista order VP-77812: 25 name badges",from:"Cimpress (Vista Print)",org:"Trade partner",ch:"Email (order attached)",brand:"The Signal Group",order:"SO-23342",
   body:"New order notification\nVista order: VP-77812\nProduct: 25 printed name badges, magnetic backs\nShip to: customer address on attached order sheet\n\nThis is an automated message from Cimpress.",
@@ -982,6 +992,9 @@ const EXTRA = [
 ];
 
 const ORDERS = [
+ {"so": "SO-23350", "shop": "#shop1287", "cust": "Cole Family Dental (Hannah Cole)", "brand": "Full Colour Branding", "items": "6 printed badges (website order)", "status": "Shipped 6 days ago, eParcel (tracked).", "track": "Delivered yesterday 2:14pm, left at the front door. No signature required."},
+ {"so": "SO-23352", "cust": "Kingscliff Surf Club (Liam Hartley)", "brand": "Name Badges Australia", "items": "60 printed badges", "status": "Delayed: waiting on blank badge stock. Production expects to dispatch Monday. Shipping: Standard Parcel Post."},
+ {"so": "SO-23354", "cust": "Mudgeeraba Netball Club (Kerry Dunn)", "brand": "Name Badges Australia", "items": "30 printed badges", "status": "Dispatched, eParcel (tracked).", "track": "Card left last Tuesday. Held at Mudgeeraba Post Office. Returns to sender after 10 business days: 3 business days left."},
  {"so": "SO-24410", "cust": "Coastal Physio Group (Dana Price)", "brand": "Name Badges Australia", "items": "30 printed badges, $540", "status": "Awaiting payment. Pay-upfront customer. Proforma tax invoice sent 3 days ago, not paid."},
  {"so": "SO-24415", "cust": "Harbourside Events (Josh Kerr)", "brand": "Just Coolers", "items": "150 stubby coolers, $1,350", "status": "Awaiting proof. Proof sent Monday, no reply yet. Event date on order: Friday."},
  {"so": "SO-24418", "cust": "Little Acorns Childcare (Mia Torres)", "brand": "Name Badges Australia", "items": "12 engraved badges", "status": "Awaiting details. Name list not received."},
@@ -1030,12 +1043,16 @@ const ORDERS = [
 ];
 
 // Teams alerts: disruptions that look like the support dashboard's posts in the customer service Teams channel.
-const TEAMS_ALERTS=[{"id": 4281, "alert": true, "slot": "teams", "app": "Support TV", "subj": "🚧 3 orders just hit an issue stage", "from": "Support TV", "button": "Open Orders with issues", "lines": ["**SO-24410** · Awaiting payment · Coastal Physio Group · Name Badges Australia · owner Emma · **2d late**", "**SO-24415** · Awaiting proof · Harbourside Events · Just Coolers · owner Nelly · event Friday", "**SO-24418** · Awaiting details · Little Acorns Childcare · Name Badges Australia · owner Anayka"], "q": [{"cat": "c", "p": "This posts in the customer service Teams channel while you're working. What do you do?", "o": [{"t": "Check each order in Cin7, then contact the customers today, starting with Harbourside Events because of Friday's event."}, {"t": "Move SO-24410 into production now so it isn't late, and chase the payment from Coastal Physio afterwards."}, {"t": "Reply in the channel to say you've seen it, and leave the orders for their owners to follow up when they can."}, {"t": "Carry on with your queue. None of these customers have raised a ticket, so there's nothing to reply to yet."}]}]}, {"id": 4282, "alert": true, "slot": "teams", "app": "Support TV", "subj": "📮 3 parcels with a delivery problem", "from": "Support TV", "button": "Open courier slide", "lines": ["**SO-24402** · Bayside Dental · awaiting collection: held at Southport Post Office since Monday", "**SO-24406** · Peak Fitness · no scan for 5 working days", "**SO-24409** · Riverside Florist · returned to sender: address incomplete", "Worth a call or email to the customer before they chase us."], "q": [{"cat": "c", "p": "This posts in the customer service Teams channel while you're working. What do you do?", "o": [{"t": "Email each customer today: where to collect, an AusPost investigation lodged through Starshipit, and a request to confirm the address."}, {"t": "Send free replacements for all three by Express today, so nobody has to wait for Australia Post to sort it out."}, {"t": "Lodge an investigation for the parcel with no scans, and leave the other two until the customers get in touch."}, {"t": "Nothing yet. Australia Post will deliver or return them, and customers usually call if a parcel matters to them."}]}]}, {"id": 4283, "alert": true, "slot": "teams", "app": "Support TV", "subj": "🔁 Customers chasing again", "from": "Support TV", "button": "Open repeat customers", "lines": ["**Grace Lin** · Lin & Co Accountants · 3rd email in 2 days · SO-24421 · Awaiting proof", "**Tom Becker** · Northside Rugby Club · 2nd call today · SO-24424 · Awaiting artwork", "Both tickets are unassigned."], "q": [{"cat": "c", "p": "This posts in the customer service Teams channel while you're working. What do you do?", "o": [{"t": "Take both tickets, check the proof and artwork status with production, and reply to each customer today with a timeframe."}, {"t": "Take Grace's ticket, since she's emailed three times, and leave Tom's for whoever is on the phones today."}, {"t": "Send both a quick reply saying the team is looking into it and someone will be in touch soon."}, {"t": "Leave them. They're unassigned, so they'll be picked up in order with everything else in the queue."}]}]}];
-const ALERT_ORDERS={4281:["SO-24410", "SO-24415", "SO-24418"],4282:["SO-24402", "SO-24406", "SO-24409"],4283:["SO-24421", "SO-24424"]};
+const TEAMS_ALERTS=[{"id": 4281, "alert": true, "slot": "teams", "app": "Support TV", "subj": "🚧 3 orders just hit an issue stage", "from": "Support TV", "button": "Open Orders with issues", "lines": ["**SO-24410** · Awaiting payment · Coastal Physio Group · Name Badges Australia · owner Emma · **2d late**", "**SO-24415** · Awaiting proof · Harbourside Events · Just Coolers · owner Nelly · event Friday", "**SO-24418** · Awaiting details · Little Acorns Childcare · Name Badges Australia · owner Anayka"], "q": [{"cat": "c", "p": "This posts in the customer service Teams channel while you're working. What do you do?", "o": [{"t": "Check each order in Cin7 and contact the customers today, starting with Harbourside Events (Friday event)."}, {"t": "Move SO-24410 into production now so it isn't late, and chase the payment from Coastal Physio afterwards."}, {"t": "Reply in the channel to say you've seen it, and leave the orders for their owners to follow up when they can."}, {"t": "Carry on with your queue. None of these customers have raised a ticket, so there's nothing to reply to yet."}]}]}, {"id": 4282, "alert": true, "slot": "teams", "app": "Support TV", "subj": "📮 3 parcels with a delivery problem", "from": "Support TV", "button": "Open courier slide", "lines": ["**SO-24402** · Bayside Dental · awaiting collection: held at Southport Post Office since Monday", "**SO-24406** · Peak Fitness · no scan for 5 working days", "**SO-24409** · Riverside Florist · returned to sender: address incomplete", "Worth a call or email to the customer before they chase us."], "q": [{"cat": "c", "p": "This posts in the customer service Teams channel while you're working. What do you do?", "o": [{"t": "Contact all three today: where to collect, an AusPost investigation lodged, and a request to confirm the address."}, {"t": "Send free replacements for all three by Express today, so nobody has to wait for Australia Post to sort it out."}, {"t": "Lodge an investigation for the parcel with no scans, and leave the other two until the customers get in touch."}, {"t": "Nothing yet. Australia Post will deliver or return them, and customers usually call if a parcel matters to them."}]}]}, {"id": 4283, "alert": true, "slot": "teams", "app": "Support TV", "subj": "🔁 Customers chasing again", "from": "Support TV", "button": "Open repeat customers", "lines": ["**Grace Lin** · Lin & Co Accountants · 3rd email in 2 days · SO-24421 · Awaiting proof", "**Tom Becker** · Northside Rugby Club · 2nd call today · SO-24424 · Awaiting artwork", "Both tickets are unassigned."], "q": [{"cat": "c", "p": "This posts in the customer service Teams channel while you're working. What do you do?", "o": [{"t": "Take both, check the proof and artwork status with production, and reply to each today with a timeframe."}, {"t": "Take Grace's ticket, since she's emailed three times, and leave Tom's for whoever is on the phones today."}, {"t": "Send both a quick reply saying the team is looking into it and someone will be in touch soon."}, {"t": "Leave them. They're unassigned, so they'll be picked up in order with everything else in the queue."}]}]}, {"id": 4284, "alert": true, "slot": "teams", "app": "Support TV", "subj": "📞 2 missed callers waiting over 15 min for a call back", "from": "Support TV", "button": "Open phone slide", "lines": ["**0412 555 018** · Bayside Dental (Ruth Ellis) · called 8:41am · no voicemail", "**07 5594 2210** · number not in Zendesk · called 8:52am · voicemail: \"about our Christmas party badges\"", "Both have waited over 15 minutes for a call back."], "q": [{"cat": "c", "p": "This posts in the customer service Teams channel while you're working. What do you do?", "o": [{"t": "Call both back now, starting with Bayside Dental, and log each call on a ticket, creating one if needed."}, {"t": "Email Bayside Dental, since we have their address, and wait for the other caller to ring back during the day."}, {"t": "Leave them for reception. Phone call-backs aren't part of the support queue, so reception will pass them on."}, {"t": "Text both numbers asking them to email salessupport instead, so each request comes in as a proper ticket."}]}]}, {"id": 4285, "alert": true, "slot": "teams", "app": "Support TV", "subj": "↩️ 2 tickets reopened", "from": "Support TV", "button": "Open in Zendesk", "lines": ["**#3987** · Coastal Health · reopened by the customer: \"still no replacement, as promised last week\"", "**#3991** · Harbour City Events · reopened 4 days after \"Issue resolved — closing ticket\"", "Both were closed by someone else on the team."], "q": [{"cat": "c", "p": "This posts in the customer service Teams channel while you're working. What do you do?", "o": [{"t": "Open both, read the history, reply today with what's happening and when, and check why they closed early."}, {"t": "Assign both back to whoever closed them, so the person who knows the history is the one who replies today."}, {"t": "Send both a quick \"sorry, we're looking into it\" and close them again once the customers reply."}, {"t": "Leave them. Reopened tickets go back into the queue, so they'll be picked up in turn with everything else."}]}]}];
+const ALERT_ORDERS={"4281": ["SO-24410", "SO-24415", "SO-24418"], "4282": ["SO-24402", "SO-24406", "SO-24409"], "4283": ["SO-24421", "SO-24424"], "4284": [], "4285": []};
 const PRI=["Urgent","High","Normal","Low"];
+// Zendesk fields filled in on every ticket, as on the job. The right ones for each ticket are in the answer key.
+const MACROS=["Acknowledge receipt — investigating", "Need more info from requester", "Waiting on internal info", "Send to Dispatch and Production", "Escalate to Management Team", "Refer to Help Center article", "Customer not responding", "Downgrade and inform", "Issue resolved — closing ticket", "Flag as spam", "No macro (internal note or my own reply)"];
+const REASONS=["Order status", "Delivery problem", "New order or quote", "Artwork and proofs", "Complaint or fault", "Refund, return or payment", "Account and login", "Product safety", "Privacy", "Media or legal", "Spam or phishing", "Trade order", "General enquiry"];
 const OTHER="Other (describe)";
 // The live Help Center FAQ, as candidates would find it.
 const FAQ=[
+ ["Christmas 2026: last order dates","These dates are for delivery <b>by Christmas Day</b>. They allow 5 working days to make the order, then Australia Post's Christmas posting dates from Queensland. Parcel Post order by: NT Mon 7 Dec · WA Thu 10 Dec · Tas Fri 11 Dec · NSW, ACT, Vic, SA Mon 14 Dec · Qld Tue 15 Dec. Express Post order by: NT and WA Tue 15 Dec · everywhere else Wed 16 Dec. For an earlier event date, work it out: 5 working days from approved proof (and payment), then shipping time."],
  ["When will my order be dispatched?","Typically within 5 days."],
  ["How long does shipping take?","We ship from Helensvale, QLD. Standard shipping takes 3–5 business days on average, express 1–2 days. Regional and remote postcodes may take longer."],
  ["How do I track my order?","When the order is dispatched, we email the customer a notification with their parcel tracking code."],
@@ -1249,6 +1266,8 @@ function briefView(){
     <section><h2>How it works</h2>
      <ul><li>You have <b>${S.mins} minutes</b>. The timer starts when you press Start and can't be paused.</li>
       <li>Once you lock your triage you can't go back and change it.</li>
+      <li>Each ticket shows when its first reply is due, based on the priority you give it and our SLAs.</li>
+      <li>Before you submit a ticket, fill in its <b>contact reason</b>, <b>order number</b> (blank if there isn't one) and the <b>macro</b> you'd apply, as you would in Zendesk.</li>
       <li>Answers on a ticket lock when you press Submit and solve.</li>
       <li>You can work tickets in any order, but we'll see the order you chose.</li>
       <li>Tickets you don't reach aren't scored, so keep moving. When time runs out, the exercise ends.</li>
@@ -1304,7 +1323,7 @@ function triageView(){
      <div class="tbody">${esc(t.body)}</div>
     </div>
     <div class="tctrl">
-     <select data-pri="${t.id}" class="${p?"":"unset"}" aria-label="Priority for ticket ${dn(id)}"><option value="">Priority…</option>${PRI.map(x=>`<option${x===p?" selected":""}>${x}</option>`).join("")}</select>
+     ${slaHtml(id)}<select data-pri="${t.id}" class="${p?"":"unset"}" aria-label="Priority for ticket ${dn(id)}"><option value="">Priority…</option>${PRI.map(x=>`<option${x===p?" selected":""}>${x}</option>`).join("")}</select>
      <div class="moves"><button data-up="${i}" ${i===0?"disabled":""} aria-label="Move up">↑</button><button data-down="${i}" ${i===S.order.length-1?"disabled":""} aria-label="Move down">↓</button></div>
     </div></div>`}).join("");
   const left=S.order.filter(id=>!S.pri[id]).length;
@@ -1322,11 +1341,11 @@ function lookupHtml(q){
   q=String(q||"").trim().toLowerCase();
   if(q.length<2)return `<p class="muted" style="font-size:13px">Type an order number, company or person to see their orders and any tickets of theirs in your queue.</p>`;
   const refs=new Set([...S.set,...S.arrived].map(id=>ALL[id]?.order).filter(Boolean).concat(S.decoys||[],S.alertShown?ALERT_ORDERS[S.alert]||[]:[]));
-  const words=q.replace(/[^a-z0-9- ]/g," ").split(/\s+/).filter(w=>w.length>1);
+  const words=q.replace(/[^a-z0-9# -]/g," ").split(/\s+/).filter(w=>w.length>1);
   const hay=x=>x.toLowerCase();const match=t=>hay(t).includes(q)||words.length>1&&words.every(w=>hay(t).includes(w));
-  const ords=ORDERS.filter(o=>refs.has(o.so)&&match(o.so+" "+o.cust+" "+o.brand));
+  const ords=ORDERS.filter(o=>refs.has(o.so)&&match(o.so+" "+(o.shop||"")+" "+o.cust+" "+o.brand));
   const inQ=(S.stage==="work"?S.queue:S.order).filter(id=>{const t=ALL[id];return t&&match([t.order||"",t.from||"",t.org||"",t.subj||""].join(" "))||ords.some(o=>o.so===ALL[id]?.order);});
-  const card=o=>`<div class="order"><b>${o.so}${o.vip?` <span class="chip vip">VIP</span>`:""}</b><span>${esc(o.cust)}</span>${o.vip?`<span class="vipline">${esc(o.vip)}</span>`:""}<span class="muted">${esc(o.brand)} · ${esc(o.items)}</span><span>${esc(o.status)}</span>${o.track?`<span class="trackline">${esc(o.track)}</span>`:""}</div>`;
+  const card=o=>`<div class="order"><b>${o.so}${o.vip?` <span class="chip vip">VIP</span>`:""}</b>${o.shop?`<span class="muted">Shopify order ${esc(o.shop)}</span>`:""}<span>${esc(o.cust)}</span>${o.vip?`<span class="vipline">${esc(o.vip)}</span>`:""}<span class="muted">${esc(o.brand)} · ${esc(o.items)}</span><span>${esc(o.status)}</span>${o.track?`<span class="trackline">${esc(o.track)}</span>`:""}</div>`;
   const tix=inQ.length?`<p class="label" style="margin:12px 0 4px">Their tickets in your queue</p>${inQ.map(id=>`<div class="order"><b>${dn(id)}</b><span>${esc(ALL[id].subj)}</span><span class="muted">${esc(ALL[id].from)}${ALL[id].org?" · "+esc(ALL[id].org):""}</span></div>`).join("")}`:"";
   return (ords.length?`<p class="label" style="margin:4px 0">Orders</p>${ords.map(card).join("")}`:`<p class="muted" style="font-size:13px">No orders match "${esc(q)}". Check the spelling, or try the company name or order number.</p>`)+tix;
 }
@@ -1375,7 +1394,7 @@ function sideView(){
 function workView(){
   const q=S.queue.map(id=>{const t=byId(id),done=S.done.includes(id);return `<button class="qitem ${S.current===id?"active":""}" data-open="${id}">
    <span class="m"><span class="mono">${dn(id)}</span>${t.curve&&!done?`<span class="chip new">New</span>`:""}${done?`<span class="chip done">Solved</span>`:(S.pri[id]?`<span class="pri ${S.pri[id]}">${S.pri[id]}</span>`:"")}</span>
-   <span class="s">${esc(t.subj)}</span><span class="m">${esc(t.from)}</span></button>`}).join("");
+   <span class="s">${esc(t.subj)}</span><span class="m">${esc(t.from)}</span>${slaHtml(id)}</button>`}).join("");
   const remaining=S.queue.filter(id=>!S.done.includes(id)).length;
   return `<div class="desk">
    <nav class="queue" aria-label="Ticket queue"><h3><span>My open tickets</span><span class="muted">${remaining} left</span></h3>${q}</nav>
@@ -1384,10 +1403,32 @@ function workView(){
    <div class="jumpbar"><button class="btn" id="jumpTicket">Ticket</button><button class="btn" id="jumpSide">Lookup, policies &amp; FAQ</button></div>`;
 }
 
+// SLA: business hours 8am-5pm weekdays (and not the public holiday in the long-weekend scenario).
+const SLA_H={Urgent:1,High:6,Normal:24,Low:48},SLA_Q={Urgent:0.5,High:2,Normal:4,Low:8};
+const DAYN={Fri:5,Sat:6,Sun:7,Mon:8,Tue:9,Today:9};
+const nowMin=()=>9*1440+(S.scen==="mon"?480:540)+elapsed()/60;
+function recMin(id){if(S.recAt&&S.recAt[id]!=null)return S.recAt[id];const m=String(S.rec[id]||"").match(/^(\w+) (\d+):(\d+)(am|pm)$/);if(!m||DAYN[m[1]]==null)return null;let h=+m[2]%12;if(m[4]==="pm")h+=12;return DAYN[m[1]]*1440+h*60+ +m[3];}
+const bizDay=d=>{const w=d%7;return w>=1&&w<=5&&!(S.scen==="mon"&&d===8);};
+function bizMins(a,b){let t=0;for(let d=Math.floor(a/1440);d<=Math.floor(b/1440);d++){if(!bizDay(d))continue;const s0=d*1440+480,e0=d*1440+1020;t+=Math.max(0,Math.min(b,e0)-Math.max(a,s0));}return t;}
+function slaInfo(id){
+  const t=byId(id),p=S.pri[id];if(S.done.includes(id))return null;if(!p)return {txt:"Set a priority to see the reply target",cls:"muted"};
+  const r=recMin(id);if(r==null)return null;const target=((t.slot==="sales")?SLA_Q:SLA_H)[p]*60;const left=Math.round(target-bizMins(r,nowMin()));
+  const f=m=>{m=Math.abs(m);return m>=60?`${Math.floor(m/60)}h ${String(m%60).padStart(2,"0")}m`:`${m}m`;};
+  return left>=0?{txt:`First reply due in ${f(left)}`,cls:left<60?"sla-soon":"sla-ok"}:{txt:`First reply overdue by ${f(left)}`,cls:"sla-late"};
+}
+const slaHtml=id=>{const s2=slaInfo(id);return s2?`<span class="sla ${s2.cls}" data-sla="${id}">${s2.txt}</span>`:"";};
+// Contact reason, order number and macro on every ticket.
+const fieldsDone=(id,ans)=>!!(ans&&ans.tag&&ans.mac);
+function ticketReady(id){const t=ALL[id],ans=S.answers[id]||{};const hOk=ans.h!=null&&ans.h!==""&&(ans.h!=="o"||(ans.ho||"").trim());return hOk&&fieldsDone(id,ans)&&t.q.every((q,i)=>q.cat==="w"||q.cat==="p"?true:ans[i]!=null);}
+function fieldsHtml(id,ans,done){
+  return `<div class="zfields"><div class="field"><label for="tag${id}">Contact reason</label><select id="tag${id}" data-tag="${id}" ${done?"disabled":""}><option value="">Choose a reason…</option>${REASONS.map(x=>`<option ${ans.tag===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+   <div class="field"><label for="so${id}">Order number</label><input id="so${id}" data-so="${id}" ${done?"readonly":""} value="${esc(ans.so||"")}" placeholder="e.g. SO-12345" autocomplete="off"></div>
+   <div class="field"><label for="mac${id}">Macro</label><select id="mac${id}" data-mac="${id}" ${done?"disabled":""}><option value="">Choose a macro…</option>${MACROS.map(x=>`<option ${ans.mac===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div></div>`;
+}
 function ticketView(id){
   const t=byId(id),qs=t.q,done=S.done.includes(id),ans=S.answers[id]||{};
   const hOk=ans.h!=null&&ans.h!==""&&(ans.h!=="o"||(ans.ho||"").trim());
-  const ready=hOk&&qs.every((q,i)=>q.cat==="w"||q.cat==="p"?true:ans[i]!=null);
+  const ready=ticketReady(id);
   const hopts=t.h||[];
   const hhtml=`<div class="q"><label class="label" for="h${id}">How would you handle this ticket?</label>
     <select id="h${id}" data-h="${id}" class="hsel" ${done?"disabled":""}><option value="">Choose how you'd handle it…</option>${perm(id+"_h",hopts.length).map(j=>{const o=hopts[j];return `<option value="${j}" ${String(ans.h)===String(j)?"selected":""}>${esc(fmt(o[0],id))}</option>`}).join("")}<option value="o" ${ans.h==="o"?"selected":""}>${OTHER}</option></select>
@@ -1398,10 +1439,10 @@ function ticketView(id){
     :`<div class="q"><fieldset ${done?"disabled":""}><legend>${esc(fmt(q.p,id))}</legend>${perm(id+"_"+i,q.o.length).map(j=>{const o=q.o[j];return `<label class="opt ${ans[i]===j?"sel":""}"><input type="radio" name="q${id}_${i}" data-q="${id}" data-i="${i}" value="${j}" ${ans[i]===j?"checked":""}><span>${esc(fmt(o.t,id))}</span></label>`}).join("")}</fieldset></div>`).join("");
   const initials=t.from.split(/[\s@.]/).filter(Boolean).slice(0,2).map(s=>s[0].toUpperCase()).join("");
   return `<section class="ticket ${done?"locked":""}">
-   <div class="thead"><div class="tmeta"><span class="mono">${dn(id)}</span><span class="chip">${esc(t.brand)}</span><span class="chip">${esc(t.ch)}</span>${S.pri[id]?`<span class="pri ${S.pri[id]}">${S.pri[id]}</span>`:""}${done?`<span class="chip done">Solved</span>`:""}</div><h2>${esc(t.subj)}</h2></div>
+   <div class="thead"><div class="tmeta"><span class="mono">${dn(id)}</span><span class="chip">${esc(t.brand)}</span><span class="chip">${esc(t.ch)}</span>${S.pri[id]?`<span class="pri ${S.pri[id]}">${S.pri[id]}</span>`:""}${done?`<span class="chip done">Solved</span>`:""}${slaHtml(id)}</div><h2>${esc(t.subj)}</h2></div>
    <div class="convo"><div class="avatar">${esc(initials)}</div><div class="msg"><span class="who"><b>${esc(t.from)}</b>${t.org?" · "+esc(t.org):""} <span class="muted">· ${esc(S.rec[id]||"")}</span></span><div class="text">${esc(t.body)}</div></div></div>
-   ${t.draft?`<div class="copilot"><div class="copilot-head"><span class="copilot-badge">Copilot</span><b>Suggested reply</b><span class="muted">Generated by Zendesk Copilot. Check it before sending.</span></div><div class="text">${esc(t.draft)}</div></div>`:""}
-   <div class="quiz">${qhtml}
+   ${t.draft?`<div class="copilot"><div class="copilot-head">${t.draftFrom==="dash"?`<span class="copilot-badge">Dashboard</span><b>Message ready to send</b><span class="muted">From the support dashboard. Check it before sending.</span>`:`<span class="copilot-badge">Copilot</span><b>Suggested reply</b><span class="muted">Generated by Zendesk Copilot. Check it before sending.</span>`}</div><div class="text">${esc(t.draft)}</div></div>`:""}
+   <div class="quiz">${qhtml}${fieldsHtml(id,ans,done)}
     <div class="qfoot"><span class="muted">${done?"Submitted. You can't change this ticket now.":"Answers lock when you submit."}</span>
     ${done?"":`<button class="btn primary" id="submitT" ${ready?"":"disabled"}>Submit and solve</button>`}</div></div></section>`;
 }
@@ -1449,6 +1490,7 @@ function resultsView(r){
     <div class="muted" style="max-width:52ch">Auto-scored from their choices. Rate each written reply below and it's added to the overall score. ${r.complete?"Finished all tickets":"Ran out of time or finished early"} in ${Math.floor(r.secs/60)}m ${String(Math.round(r.secs%60)).padStart(2,"0")}s. Each candidate gets a different mix of tickets, one from every theme.</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="backStart">Back to assessor area</button>${r._fromCode&&canStore()&&!r._saved?`<button class="btn primary" id="saveCode">Save to results list</button>`:""}${r._saved&&r._fromCode?`<span class="chip done">Saved</span>`:""}${canStore()?`<button class="btn" id="hist">All saved results</button>`:""}</div></div>
    <div class="bars">${bar("Prioritisation",r.parts.prio,30,B&&B.prio)}${bar("Accuracy",r.parts.acc,25,B&&B.acc)}${bar("Judgement",r.parts.judg,25,B&&B.judg)}${bar("Adaptability",r.parts.adapt,20,B&&B.adapt)}</div>
+   ${r.zfScore&&r.zfScore.n?`<section class="panel"><h3>Zendesk fields on ${r.zfScore.n} ticket${r.zfScore.n>1?"s":""}</h3><p>Contact reason right on <b>${r.zfScore.tag}</b>, order number right on <b>${r.zfScore.so}</b>, macro right on <b>${r.zfScore.mac}</b>.</p><p class="muted" style="font-size:13px">Reasons and order numbers make up 20% of Accuracy; macros count towards Judgement. Details are under each ticket below.</p></section>`:""}
    ${followUpsHtml(r)}
    ${r._feedback?`<section class="panel"><h3>Candidate feedback</h3><p>Fairness: <b>${r._feedback.r}/5</b></p>${r._feedback.c?`<div class="tbody" style="max-width:none">${esc(r._feedback.c)}</div>`:""}</section>`:""}
    ${API_MODE&&r._id?hirePanel(r):""}
@@ -1592,11 +1634,13 @@ function respHtml(r){
     if(!done)return `<div class="resp-item">${head}</div>`;
     const h=a.h==="o"?line("Handling",`Other: ${esc(a.ho||"(left blank)")}`,null,esc(F(top(t.h)[0],id))):(()=>{const o=t.h[a.h];return line("Handling",o?esc(F(o[0],id)):"—",o?o[1]:null,o&&o[1]===2?"":esc(F(top(t.h)[0],id)));})();
     const qs=t.q.map((q,i)=>{
-      if(q.cat==="w"){const txt=a.w!=null?a.w:(t.draft||"");return line(t.draft?"Edited AI draft":"Written reply",`<div class="tbody" style="max-width:none;margin:0">${esc(txt||"(not written)")}</div>${t.draft&&draftUnchanged(t,a)?`<div class="bad">Sent unchanged</div>`:""}`,null,"");}
+      if(q.cat==="w"){const txt=a.w!=null?a.w:(t.draft||"");return line(t.draft?(t.draftFrom==="dash"?"Edited dashboard message":"Edited AI draft"):"Written reply",`<div class="tbody" style="max-width:none;margin:0">${esc(txt||"(not written)")}</div>${t.draft&&draftUnchanged(t,a)?`<div class="bad">Sent unchanged</div>`:""}`,null,"");}
       if(q.cat==="p"){const pr=proofResult(q,a[i]);const nm=k=>"Badge "+(k+1);
         return line("Proof check",`Selected: ${(Array.isArray(a[i])&&a[i].length)?a[i].map(nm).join(", "):"none"}`,pr.pts,pr.pts===2?"":`Errors were on ${Object.entries(q.errors).map(([k,v])=>`${nm(+k)} (${esc(v)})`).join("; ")}`);}
       const o=a[i]!=null?q.o[a[i]]:null;const b=top(q.o);return line(esc(F(q.p,id)),o?esc(F(o.t,id)):"—",o?o.pts:null,o&&o.pts===2?"":esc(F(b.t,id)));}).join("");
-    return `<div class="resp-item">${head}${h}${qs}</div>`;}).join("")}</div>`;
+    const fz=r.zf&&t.tagOk?(()=>{const tg=!!(a.tag&&t.tagOk.includes(a.tag)),so=soMatch(a.so,t.order),mc=!!(a.mac&&(t.mac||[]).includes(a.mac));
+      return `<div class="resp-line"><span class="label">Zendesk fields</span><div><div class="${tg?"good":"bad"}">Reason: ${esc(a.tag||"none")}${tg?"":` <span class="muted">(expected ${esc(t.tagOk.join(" or "))})</span>`}</div><div class="${so?"good":"bad"}">Order number: ${esc(a.so||"blank")}${so?"":` <span class="muted">(expected ${esc(t.order||"blank")})</span>`}</div><div class="${mc?"good":"bad"}">Macro: ${esc(a.mac||"none")}${mc?"":` <span class="muted">(expected ${esc((t.mac||[]).join(" or "))})</span>`}</div></div></div>`;})():"";
+    return `<div class="resp-item">${head}${h}${qs}${fz}</div>`;}).join("")}</div>`;
 }
 let HIST=[], histUnsub=null, histTimer=null, histNote="Loading saved results…";
 // On our own Cloudflare Worker, results are saved through its /api/results endpoint (window.__SIGNAL_API__ is set by the Worker).
@@ -1846,7 +1890,10 @@ function bind(){
   on("[data-open]","click",e=>{S.current=+e.currentTarget.dataset.open;render();});
   on("[data-q]","change",e=>{const id=+e.target.dataset.q,i=+e.target.dataset.i;(S.answers[id]??={})[i]=+e.target.value;render();});
   on("[data-h]","change",e=>{const a=(S.answers[+e.target.dataset.h]??={});a.h=e.target.value===""?null:(e.target.value==="o"?"o":+e.target.value);render();if(a.h==="o")$(`#ho${e.target.dataset.h}`)?.focus();});
-  on("[data-ho]","input",e=>{const id=+e.target.dataset.ho;(S.answers[id]??={}).ho=e.target.value;const b=$("#submitT");if(b){const ans=S.answers[id];b.disabled=!(e.target.value.trim()&&ALL[id].q.every((q,i)=>q.cat==="w"||q.cat==="p"||ans[i]!=null));}});
+  on("[data-ho]","input",e=>{const id=+e.target.dataset.ho;(S.answers[id]??={}).ho=e.target.value;const b=$("#submitT");if(b)b.disabled=!ticketReady(id);});
+  on("[data-tag]","change",e=>{(S.answers[+e.target.dataset.tag]??={}).tag=e.target.value;const b=$("#submitT");if(b)b.disabled=!ticketReady(+e.target.dataset.tag);});
+  on("[data-mac]","change",e=>{(S.answers[+e.target.dataset.mac]??={}).mac=e.target.value;const b=$("#submitT");if(b)b.disabled=!ticketReady(+e.target.dataset.mac);});
+  on("[data-so]","input",e=>{(S.answers[+e.target.dataset.so]??={}).so=e.target.value;});
   on("[data-pq]","change",e=>{const id=+e.target.dataset.pq,i=+e.target.dataset.i;const a=(S.answers[id]??={});
     a[i]=[...document.querySelectorAll(`input[data-pq="${id}"][data-i="${i}"]`)].filter(x=>x.checked).map(x=>+x.value).sort((m,n)=>m-n);
     e.target.closest(".proof-badge").classList.toggle("sel",e.target.checked);});
@@ -1871,7 +1918,7 @@ $("#finishBtn").addEventListener("click",()=>{
 });
 
 async function sha(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}catch(e){return "";}}
-function resetGame(){Object.assign(S,{alert:null,alertShown:false,alertAns:null,savedId:null,fbR:0,fbSent:false,fbMsg:"",writingMsg:"",ordQ:"",perm:{},integ:newInteg(),code:"",codeErr:"",start:0,order:[],pri:{},open:{},current:null,answers:{},done:[],seq:[],cb1:null,cb1Shown:false,cb2Shown:false,queue:[],sideTab:"orders",result:null,saved:null,ack:false,pinErr:"",pool:[],arrived:[],pending:[],nextDrop:300,set:[],num:{},rec:{},deadline:null,safety:null,follow:null,decoys:[],nextNum:4101});}
+function resetGame(){Object.assign(S,{recAt:{},alert:null,alertShown:false,alertAns:null,savedId:null,fbR:0,fbSent:false,fbMsg:"",writingMsg:"",ordQ:"",perm:{},integ:newInteg(),code:"",codeErr:"",start:0,order:[],pri:{},open:{},current:null,answers:{},done:[],seq:[],cb1:null,cb1Shown:false,cb2Shown:false,queue:[],sideTab:"orders",result:null,saved:null,ack:false,pinErr:"",pool:[],arrived:[],pending:[],nextDrop:300,set:[],num:{},rec:{},deadline:null,safety:null,follow:null,decoys:[],nextNum:4101});}
 // ---------- integrity tracking (signs of outside help) ----------
 // Records pasting, copying, leaving the page and time per ticket while the timer runs. Shown to assessors only.
 const live=()=>S.stage==="triage"||S.stage==="work";
@@ -1924,6 +1971,7 @@ function loop(){
   const left=Math.max(0,S.mins*60-elapsed());
   const el=$("#timer");el.textContent=`${String(Math.floor(left/60)).padStart(2,"0")}:${String(Math.floor(left%60)).padStart(2,"0")}`;
   el.classList.toggle("warn",left<=120);
+  if(Math.floor(elapsed())%20===0)document.querySelectorAll("[data-sla]").forEach(x=>{const s2=slaInfo(+x.dataset.sla);if(s2){x.textContent=s2.txt;x.className="sla "+s2.cls;}});
   checkCurveballs();
   if(left<=0) finish();
 }
@@ -1956,7 +2004,7 @@ function phoneMessage(){
 }
 function newTicket(){S.cb2Shown=true;dropTicket(S.follow);}
 function dropTicket(id){
-  const tk=byId(id);S.arrived.push(id);S.num[id]=S.nextNum++;S.rec[id]="Just now";
+  const tk=byId(id);S.arrived.push(id);S.num[id]=S.nextNum++;S.rec[id]="Just now";(S.recAt??={})[id]=nowMin();
   if(S.stage==="work"){S.queue.unshift(id);if(!S.current||S.done.includes(S.current))S.current=id;render();}
   else S.pending.push(id);
   document.querySelectorAll(".toast").forEach(x=>x.remove());
@@ -1989,6 +2037,8 @@ function proofResult(q,sel){
   const pts=!missed.length&&!wrong.length?2:(found.length>=err.length-1&&wrong.length<=1?1:0);
   return {pts,found,missed,wrong};
 }
+const soDigits=x=>(String(x||"").match(/\d{4,6}/)||[""])[0];
+function soMatch(input,order){const v=String(input||"").trim();if(!order)return !v||!/^#?s\s*o\b|^so-?\d/i.test(v);const shop=(ORDERS.find(o=>o.so===order)||{}).shop;return soDigits(v)===soDigits(order)||(!!shop&&v.toLowerCase().replace(/\s/g,"")===shop);}
 function scoreData(d){
   if(!KEY_READY)throw new Error("no_key");
   const order=d.order,set=d.set,n=order.length,A=d.answers||{},model=modelOrder(set);
@@ -2025,21 +2075,25 @@ function scoreData(d){
     if((gi.copies||[]).some(c=>c.blocked)||(gi.pastes||[]).some(p=>p.blocked&&p.len>=20))flags.push("Tried to copy the test or paste in an answer");
     else if((gi.pastes||[]).some(p=>p.field==="reply"&&p.len>=150))flags.push("Pasted a written reply in from elsewhere");}
   const safetyRank=order.indexOf(d.safety)+1;if(safetyRank>4)flags.push(`Ranked the safety incident (${dn(d.safety,d.num)}) at ${safetyRank} of ${n}`);
+  // Zendesk fields (newer results only): contact reason and order number count towards Accuracy (20%), the macro towards Judgement.
+  const zf={tag:0,so:0,mac:0,n:0};
+  if(d.zf)for(const id of Object.keys(A)){const t=ALL[id],a=A[id]||{};if(!t||!t.tagOk)continue;zf.n++;
+    if(a.tag&&t.tagOk.includes(a.tag))zf.tag++;if(soMatch(a.so,t.order))zf.so++;const mok=!!(a.mac&&(t.mac||[]).includes(a.mac));if(mok)zf.mac++;jMax+=1;jPts+=mok?1:0;}
   const accTotal=trapsAll.length||1;
-  const parts={prio,acc:25*traps.length/accTotal,judg:jMax?25*jPts/jMax:0,adapt:cMax?20*cPts/cMax:0};
+  const parts={prio,acc:d.zf?25*(0.8*traps.length/accTotal+0.2*(zf.n?(zf.tag+zf.so)/(2*zf.n):0)):25*traps.length/accTotal,judg:jMax?25*jPts/jMax:0,adapt:cMax?20*cPts/cMax:0};
   const written=set.filter(id=>ALL[id].q.some(q=>q.cat==="w")).map(id=>{const t=ALL[id],a=A[id];return {id,text:a?(a.w!=null?a.w:(t.draft||"")):"",reached:!!a,draft:!!t.draft,unchanged:!!(a&&t.draft&&draftUnchanged(t,a))};});
   const pid=set.find(id=>ALL[id].q.some(q=>q.cat==="p"));let proof=null;
   if(pid){const pq=ALL[pid].q.find(q=>q.cat==="p"),pa=A[pid];const n=Object.keys(pq.errors).length;
     if(!pa)proof="Not reached";else{const pr=proofResult(pq,pa[ALL[pid].q.indexOf(pq)]);proof=`${pr.found.length}/${n} found${pr.wrong.length?`, ${pr.wrong.length} wrongly flagged`:""}`;}}
   const signals=integritySignals(d);
   const flagTypes=[...new Set(flags.map(flagType))];
-  return {...d,signals,proof,flagTypes,writtenAll:written,written:(written.find(w=>!w.draft)||{}).text||"",parts,total:parts.prio+parts.acc+parts.judg+parts.adapt,flags,traps,trapsAll,review};
+  return {...d,zfScore:d.zf?zf:null,signals,proof,flagTypes,writtenAll:written,written:(written.find(w=>!w.draft)||{}).text||"",parts,total:parts.prio+parts.acc+parts.judg+parts.adapt,flags,traps,trapsAll,review};
 }
 
 function rawResult(){
   return {name:S.name,finishedAt:Date.now(),secs:Math.min(elapsed(),S.mins*60),mins:S.mins,order:[...S.order],pri:{...S.pri},
     answers:Object.fromEntries(S.done.map(id=>[id,S.answers[id]||{}])),seq:[...S.seq],integ:{pastes:S.integ.pastes,copies:S.integ.copies,away:S.integ.away,ticketSecs:S.integ.ticketSecs,triageSecs:S.integ.triageSecs,typing:S.integ.typing||{}},cb1:S.cb1,cb1Shown:S.cb1Shown,arrived:[...S.arrived],set:[...S.set],num:{...S.num},deadline:S.deadline,safety:S.safety,
-    alert:S.alert,alertShown:S.alertShown,alertAns:S.alertAns,scen:S.scen,complete:S.queue.length>0&&S.queue.every(x=>S.done.includes(x))};
+    alert:S.alert,alertShown:S.alertShown,alertAns:S.alertAns,zf:true,scen:S.scen,complete:S.queue.length>0&&S.queue.every(x=>S.done.includes(x))};
 }
 // Results code: lets a remote candidate send their answers when the page can't save them.
 function fnv(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");}
