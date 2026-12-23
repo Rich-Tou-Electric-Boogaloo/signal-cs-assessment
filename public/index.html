@@ -220,6 +220,7 @@ details{border:1px solid var(--line);border-radius:var(--r);padding:8px 12px}
 details summary{cursor:pointer}
 details p{margin:8px 0 0}
 .hired-sum{margin:4px 0}
+.order + .order{margin-top:8px}
 .pol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
 .faq{display:flex;flex-direction:column;gap:10px}
 .faq p{margin:2px 0 0;color:var(--muted)}
@@ -287,7 +288,7 @@ details p{margin:8px 0 0}
 // Each candidate gets one ticket from every theme (slot), so the queue is different each time
 // but the difficulty stays comparable. Text can use {#parent} (the linked ticket's number) and {first} (customer's first name).
 // w = how early the ideal agent handles it (higher = sooner). pri = ideal Zendesk priority; alt = also acceptable.
-// Question cats: a = accuracy trap (needs the order lookup or policies), j = judgement, w = written reply, c = curveball.
+// Question cats: a = accuracy trap (needs the customer lookup or policies), j = judgement, w = written reply, c = curveball.
 const SLOTS=["safety","security","media","deadline","dup","copilot","wismo","complaint","refund","proof","privacy","sales","help","misc","trade"];
 const POOL = [
  // ===== SAFETY =====
@@ -437,28 +438,28 @@ const POOL = [
  // ===== WHERE'S MY ORDER =====
  {id:4141,slot:"wismo",subj:"SHORT SHIPPED — we're missing 100 coolers",from:"Marco Bianchi",org:"Harbour City Events",ch:"Email",brand:"Just Coolers",order:"SO-23312",
   body:"We ordered 200 stubby coolers (SO-23312) and only one box of 100 turned up yesterday. Our festival is Saturday. Please send the missing 100 urgently, express, at your cost.\n\nMarco",
-  q:[{cat:"a",p:"Check the order lookup. What do you tell Marco?",o:[
+  q:[{cat:"a",p:"Check the customer lookup. What do you tell Marco?",o:[
     {t:"Apologise for the short shipment and send the missing 100 coolers by express at our cost, so they arrive before Saturday."},
     {t:"Let Marco know it isn't short: carton 2 of 2 is at the Brisbane depot, out for delivery Wednesday, in time for Saturday."},
     {t:"Apologise and escalate to Rich for approval to reship the missing 100 by express, and tell Marco when he'll hear back."}]}],
   h:[["Reply by email with the ETA for carton 2"],["Call Marco to discuss"],["Escalate to Rich"],["Reship the missing 100"]]},
  {id:4142,slot:"wismo",subj:"Where's my order?",from:"Lisa Tran",org:"",ch:"Chat (offline message)",brand:"Just Coolers",order:"SO-23295",
   body:"hey just wondering where my stubby coolers are up to, order SO-23259. need them for a 40th on saturday. ta",
-  q:[{cat:"a",p:"Check the order lookup. What do you reply?",o:[
+  q:[{cat:"a",p:"Check the customer lookup. What do you reply?",o:[
     {t:"\"I can't find an order SO-23259 under your name. Could you check the number on your confirmation email so I can track it?\""},
     {t:"Find her order under SO-23295, say it's due Thursday with Australia Post, and gently correct the order number."},
     {t:"\"Thanks Lisa! Your coolers have been dispatched and are on their way, so they'll be with you well before Saturday.\""}]}],
   h:[["Reply with tracking and ETA"],["Call Lisa to discuss"],["Escalate to Rich"]]},
  {id:4143,slot:"wismo",subj:"Tracking says delivered but we never got it",from:"Simone Archer",org:"Greenway Property Group",ch:"Email",brand:"Name Badges Australia",order:"SO-23299",
   body:"Our tracking says the badges were delivered yesterday, but nobody here has them. Can you send them again? We have new staff starting Monday.",
-  q:[{cat:"a",p:"Check the order lookup. What do you reply?",o:[
+  q:[{cat:"a",p:"Check the customer lookup. What do you reply?",o:[
     {t:"Apologise, send a replacement order by express so the new starters have badges on Monday, and lodge a claim with the courier."},
     {t:"Tell Simone it was signed for by K. Brooks at their front desk at 11:42am Monday, and ask her to check with them first."},
     {t:"Explain the courier has marked it delivered, so it's out of our hands, and suggest she contacts Australia Post directly."}]}],
   h:[["Reply with the delivery details"],["Call Simone to discuss"],["Lodge a courier investigation now"],["Reship the order"]]},
  {id:4144,slot:"wismo",subj:"Paid 2 weeks ago, still nothing",from:"Greg Paterson",org:"Paterson Plumbing",ch:"Email",brand:"Just Coolers",order:"SO-23271",
   body:"I paid for 100 coolers two weeks ago and haven't heard a thing. Not happy. Where are they?",
-  q:[{cat:"a",p:"Check the order lookup. What do you reply?",o:[
+  q:[{cat:"a",p:"Check the customer lookup. What do you reply?",o:[
     {t:"Apologise for the delay, chase production for an update, and let Greg know you'll come back to him with a dispatch date."},
     {t:"Explain it's on hold waiting for his proof approval, sent on 20 Oct. Resend the proof so production can start once he approves."},
     {t:"Apologise and offer a 10% discount for the delay, then ask production to move his order to the front of the queue."}]}],
@@ -466,14 +467,14 @@ const POOL = [
 
  {id:4145,slot:"wismo",subj:"Never got a tracking email",from:"Jordan Mills",org:"Mills Fitness",ch:"Chat",brand:"Name Badges Australia",order:"SO-23314",
   body:"hey, your site says my order shipped yesterday but i never got any tracking email. it's going to a parcel locker. how do i know where it is?",
-  q:[{cat:"a",p:"Check the order lookup and FAQ. What do you reply?",o:[
+  q:[{cat:"a",p:"Check the customer lookup and FAQ. What do you reply?",o:[
     {t:"Ask him to check his spam or junk folder for the dispatch email, which has the tracking code, then close the ticket."},
     {t:"Note the email went to millsfitnes.com.au (missing an s), give him tracking ST88104523, and offer to fix his email address."},
     {t:"Let him know parcel lockers are delivered by Australia Post, so it should arrive within 3–5 business days of dispatch."}]}],
   h:[["Reply with the tracking code and fix the email"],["Call Jordan to discuss"],["Escalate to Rich"]]},
  {id:4146,slot:"wismo",subj:"Our badges never arrived — please remake them",from:"Tash Nguyen",org:"Glow Beauty Bar, Pacific Fair",ch:"Email",brand:"Name Badges Australia",order:"SO-23297",
   body:"Hi, we ordered 12 name badges for our store at Pacific Fair nearly three weeks ago and they never turned up. Centre management says nothing came in for us. Can you please remake them and send them again at no charge? We've got new staff starting.",
-  q:[{cat:"a",p:"Check the order lookup and policies. What do you reply?",o:[
+  q:[{cat:"a",p:"Check the customer lookup and policies. What do you reply?",o:[
     {t:"Apologise that the badges went missing, and remake them free of charge with express shipping so her new staff have them."},
     {t:"Explain it was sent untracked, so it can't be traced or remade free. Offer a tracked reorder, and flag it if she pushes back."},
     {t:"Explain politely that she chose untracked shipping, so the loss isn't our responsibility, and close the ticket."},
@@ -490,7 +491,7 @@ const POOL = [
   h:[["Escalate to Rich for a goodwill decision"],["Call Dan to discuss"],["Reply by email"],["Free reprint"]]},
  {id:4152,slot:"complaint",subj:"Badges are the wrong colour",from:"Daniel Okafor",org:"Northside Medical Centre",ch:"Email",brand:"Name Badges Australia",order:"SO-23305",
   body:"Our new staff badges arrived (SO-23305) and the blue is noticeably lighter than the badges we ordered last year. Same logo, same order as before. They don't match the ones our existing staff are wearing. This isn't good enough.",
-  q:[{cat:"a",p:"Check the order lookup. What do you do?",o:[
+  q:[{cat:"a",p:"Check the customer lookup. What do you do?",o:[
     {t:"Explain that colours can vary slightly between print runs, which is within normal tolerance, so a reprint isn't possible."},
     {t:"Apologise, note this run used new badge stock, ask for a photo of an old and new badge together, and escalate to Rich."},
     {t:"Apologise and arrange a reprint in last year's colour, so his new staff match the existing team as soon as possible."}]},
@@ -498,7 +499,7 @@ const POOL = [
   h:[["Reply asking for photos, then escalate to Rich"],["Call Daniel to discuss"],["Free reprint"]]},
  {id:4153,slot:"complaint",subj:"Print peeled off after one wash",from:"Kylie Brennan",org:"Brennan's Bottle Shop",ch:"Email",brand:"Just Coolers",order:"SO-23292",
   body:"We gave out 300 of your coolers at our store anniversary and customers are already bringing them back. The print is peeling off after one go in the dishwasher. Embarrassing. What are you going to do about it?",
-  q:[{cat:"a",p:"Check the order lookup. What do you do?",o:[
+  q:[{cat:"a",p:"Check the customer lookup. What do you do?",o:[
     {t:"Apologise and offer to reprint all 300 coolers with a stronger print finish, so her customers get replacements quickly."},
     {t:"Acknowledge it, gently note the care card says hand wash only, ask for photos, and escalate to Rich for a goodwill decision."},
     {t:"Explain the coolers came with a hand-wash-only card, so the damage was caused by her customers and isn't a product fault."}]},
@@ -515,14 +516,14 @@ const POOL = [
   h:[["Escalate to Rich for refund approval"],["Reply by email explaining the artwork"],["Call Tom to discuss"],["Refund the order"]]},
  {id:4162,slot:"refund",subj:"Please cancel my order and refund",from:"Natasha Kerr",org:"Kerr Family Reunion",ch:"Email",brand:"Just Coolers",order:"SO-23318",
   body:"Hi, I placed an order for 80 coolers yesterday by mistake (wrong colour). Please cancel it and refund me, and I'll place a new one.",
-  q:[{cat:"a",p:"Check the order lookup and the FAQ. What do you do?",o:[
+  q:[{cat:"a",p:"Check the customer lookup and the FAQ. What do you do?",o:[
     {t:"Cancel the order and process her refund, since she contacted us the day after ordering and nothing has shipped yet."},
     {t:"Explain orders can only be changed within 1 hour of ordering and hers is in production. Escalate to Rich if she wants options."},
     {t:"Explain that orders can't be cancelled once paid for, and suggest she places a second order in the right colour."}]}],
   h:[["Escalate to Rich (cancellation request)"],["Call Natasha to discuss"],["Cancel and refund"]]},
  {id:4163,slot:"refund",subj:"You've charged me twice",from:"Peter Walsh",org:"Walsh Accounting",ch:"Email",brand:"Name Badges Australia",order:"SO-23285",
   body:"I've been charged $640 twice for my badge order. Please refund the duplicate charge ASAP.",
-  q:[{cat:"a",p:"Check the order lookup. What do you reply?",o:[
+  q:[{cat:"a",p:"Check the customer lookup. What do you reply?",o:[
     {t:"Apologise for the double charge and refund the duplicate $640 straight away, then confirm when it's been processed."},
     {t:"Explain he was charged once: the second $640 was a pre-authorisation released on 1 Nov that will drop off his statement."},
     {t:"Forward it to Finance to investigate the duplicate charge, and leave the reply to them since it's a payment issue."}]}],
@@ -530,7 +531,7 @@ const POOL = [
 
  {id:4164,slot:"refund",subj:"Badges arrived damaged",from:"Sophie Grant",org:"Grant Real Estate",ch:"Email",brand:"Name Badges Australia",order:"SO-23308",
   body:"Our order came today and 6 of the 30 badges are cracked across the front. The box looked like it had been dropped. Can we get these replaced? We need them for an open home on Saturday.",
-  q:[{cat:"a",p:"Check the order lookup and the FAQ. What do you do?",o:[
+  q:[{cat:"a",p:"Check the customer lookup and the FAQ. What do you do?",o:[
     {t:"Explain kindly that change-of-mind returns aren't permitted because the badges are custom made, so we can't replace them."},
     {t:"Ask for a photo. It's within 14 days of dispatch, so escalate to Rich for approval and mention Saturday. Don't promise yet."},
     {t:"Apologise and tell Sophie six replacements are on their way by express and will arrive before her open home on Saturday."},
@@ -538,14 +539,14 @@ const POOL = [
   h:[["Ask for a photo, then escalate to Rich for approval"],["Call Sophie to discuss"],["Arrange the replacement yourself"],["Refund the order"]]},
  {id:4165,slot:"refund",subj:"How do I return faulty badges?",from:"Ian Mackenzie",org:"Mackenzie Motors",ch:"Email",brand:"Name Badges Australia",order:"SO-23311",
   body:"About half of the 50 magnetic badges we got have magnets that won't hold. Order SO-23311. How do I send them back and get them replaced?",
-  q:[{cat:"a",p:"Check the order lookup and policies. What do you reply?",o:[
+  q:[{cat:"a",p:"Check the customer lookup and policies. What do you reply?",o:[
     {t:"Ask Ian to post the faulty badges back to our Helensvale address with his order number, and you'll send new ones."},
     {t:"Ask for photos and escalate to Rich. If approved, he gets an RMA and returns them within 14 days, at his cost."},
     {t:"Apologise and offer a refund for the faulty badges instead, since a replacement run could take a week or more."}]}],
   h:[["Reply explaining the RMA process, then escalate to Rich"],["Call Ian to discuss"],["Send replacements"]]},
  {id:4166,slot:"refund",subj:"Return for refund please",from:"Carla Benedetti",org:"Benedetti Catering",ch:"Email",brand:"Name Badges Australia",order:"SO-23263",
   body:"Hi, we ordered 60 badges last month but our event got cancelled, so we don't need them anymore. They're still in the box, unused. Can we send them back for a refund?",
-  q:[{cat:"a",p:"Check the order lookup and policies. What do you reply?",o:[
+  q:[{cat:"a",p:"Check the customer lookup and policies. What do you reply?",o:[
     {t:"Sympathise, and send her an RMA number and our return address so she can send the unused badges back for a refund."},
     {t:"Sympathise, and explain custom badges can't be refunded for change of mind, and her order also dispatched over 14 days ago."},
     {t:"Explain unused badges can be returned within 30 days of delivery, and ask her to confirm they're in their original box."}]}],
@@ -597,7 +598,7 @@ const POOL = [
   h:[["Route to Sales (tag Sales Account Manager)"],["Reply by email with an estimate"],["Call Liam to discuss"]]},
  {id:4184,slot:"sales",subj:"Same order as last time please",from:"Wendy Cho",org:"Gold Coast Rowing Club",ch:"Email",brand:"Just Coolers",order:"SO-23240",
   body:"Hi! Can you please put through the same order as last time — 200 coolers — and invoice us? Thanks so much. Wendy",
-  q:[{cat:"a",p:"Check the order lookup. What do you do?",o:[
+  q:[{cat:"a",p:"Check the customer lookup. What do you do?",o:[
     {t:"Create a new order for 200 coolers using her account details, send the invoice, and confirm it's been placed."},
     {t:"Find SO-23240 (navy, white 1-colour logo), check nothing's changed, then route to Sales for the reorder."},
     {t:"Ask her to reorder through the website, where she can find her past orders and pay by card in a few minutes."}]}],
@@ -760,7 +761,7 @@ const POOL = [
  // ===== ADDED DEC 2026: processes learned since the first round =====
  {id:4147,slot:"wismo",subj:"Proof approved Friday, when do our badges ship?",from:"Kate Sullivan",org:"Sullivan Family Law",ch:"Email",brand:"Name Badges Australia",order:"SO-23332",
   body:"Hi, I approved our badge proof on Friday afternoon so I assume they're on their way? We have two new solicitors starting next Monday and would love to have their badges ready. Can you let me know when they'll arrive? Thanks, Kate",
-  q:[{cat:"a",p:"Check the order lookup and policies. What do you reply?",o:[
+  q:[{cat:"a",p:"Check the customer lookup and policies. What do you reply?",o:[
     {t:"Say badges go out within 5 days of proof approval, so they'll be dispatched by Friday and should reach her early next week."},
     {t:"Explain the order is awaiting payment, resend the proforma invoice, and say the 5 working days start once payment lands."},
     {t:"Release the order to production now so it isn't held up, and ask her to pay the invoice when the badges arrive."},
@@ -768,7 +769,7 @@ const POOL = [
   h:[["Resend the proforma invoice and explain the timing"],["Call Kate to take payment by phone"],["Send to Dispatch and Production"],["Escalate to Management Team"]]},
  {id:4148,slot:"wismo",subj:"Parcel hasn't moved in 6 days",from:"Owen Fraser",org:"Fraser Electrical",ch:"Email",brand:"Name Badges Australia",order:"SO-23334",
   body:"Tracking for our badges has said 'Arrived at facility, Brisbane' since last Wednesday. Nothing since. Is it lost? We paid for tracked shipping for a reason.",
-  q:[{cat:"a",p:"Check the order lookup. What do you reply?",o:[
+  q:[{cat:"a",p:"Check the customer lookup. What do you reply?",o:[
     {t:"Reassure Owen that tracking often lags at busy times, and the parcel should turn up in the next day or two."},
     {t:"Apologise, lodge an Australia Post investigation in Starshipit, and tell him when you'll next update him."},
     {t:"Apologise and send a free replacement by Express Post today, so he isn't left waiting on Australia Post."},
@@ -776,7 +777,7 @@ const POOL = [
   h:[["Lodge a courier investigation and update Owen"],["Call Owen to discuss"],["Send a free replacement"],["Issue resolved — closing ticket"]]},
  {id:4154,slot:"complaint",subj:"I've already told your bot all of this",from:"Mia Collins",org:"Collins Café",ch:"Chat (handed over by AI agent)",brand:"Just Coolers",order:"SO-23336",
   body:"[AI agent transcript]\nMia: Where are my coolers? Order SO-23336, 100 coolers for our café launch on Saturday.\nAI agent: I can help with that! Could you please share your order number?\nMia: I JUST DID. SO-23336.\nAI agent: Thanks! I'm handing you over to our team.\n\n[Mia, 2 minutes later]\nI've now told your bot my order number twice. Is a human going to read this? Our launch is SATURDAY.",
-  q:[{cat:"a",p:"Check the transcript and order lookup. What do you do?",o:[
+  q:[{cat:"a",p:"Check the transcript and customer lookup. What do you do?",o:[
     {t:"Apologise for the bot, then ask Mia to confirm her order number and event date, so you've got the details right."},
     {t:"Apologise, and confirm from SO-23336 that the coolers go out Thursday by Express, due Friday."},
     {t:"Explain the AI agent is new and still learning, thank her for her patience, and say someone will look into the order."}]},
@@ -808,14 +809,14 @@ const POOL = [
   h:[["Send her to namebadgesaustralia.com to order"],["Route to Sales (tag Sales Account Manager)"],["Reply by email with a price"]]},
  {id:4200,slot:"misc",subj:"Invoice copy and 20 more badges",from:"Helen Ward",org:"Gold Coast Events Centre",ch:"Email",brand:"Name Badges Australia",order:"SO-23338",
   body:"Hi, could you please send me a copy of our last invoice for our records? Also, could we get 20 more badges in the same design for some new casual staff? No rush. Thanks, Helen",
-  q:[{cat:"a",p:"Check the order lookup. How do you handle this?",o:[
+  q:[{cat:"a",p:"Check the customer lookup. How do you handle this?",o:[
     {t:"Set it to Low as she says there's no rush, and send the invoice copy and reorder details when the queue quietens down."},
     {t:"See the VIP flag, give it High priority, send the invoice copy and loop in her account manager, Arne, on the reorder."},
     {t:"Send the invoice copy now, and ask her to place the reorder herself on the website so it goes through faster."}]}],
   h:[["Reply with the invoice and loop in Arne"],["Call Helen to discuss"],["Leave it until the queue is quieter"]]},
  {id:4155,slot:"complaint",subj:"Engraving is smaller than our last two orders",from:"Tania Walsh",org:"Walsh & Partners Lawyers",ch:"Email",brand:"The Signal Group",order:"SO-23346",
   body:"We've just received our new engraved door plaques and the lettering is noticeably smaller than the two sets you made for us before. They look out of place next to the others in our foyer. I assumed you'd match the previous orders. What can be done?",
-  q:[{cat:"a",p:"Check the order lookup. What do you do?",o:[
+  q:[{cat:"a",p:"Check the customer lookup. What do you do?",o:[
     {t:"Explain the order form didn't specify a size, so the plaques were engraved at our standard size and are correct."},
     {t:"Apologise, note the earlier orders used 18pt and this was 14pt, ask for a photo, and escalate to Rich."},
     {t:"Apologise and arrange new plaques at 18pt to match her earlier orders, sent by express at no charge."}]},
@@ -832,7 +833,7 @@ const POOL = [
  // ===== TRADE ORDERS =====
  {id:4255,slot:"trade",subj:"Vista order VP-77812: 25 name badges",from:"Cimpress (Vista Print)",org:"Trade partner",ch:"Email (order attached)",brand:"The Signal Group",order:"SO-23342",
   body:"New order notification\nVista order: VP-77812\nProduct: 25 printed name badges, magnetic backs\nShip to: customer address on attached order sheet\n\nThis is an automated message from Cimpress.",
-  q:[{cat:"a",p:"Check the order lookup. What do you do?",o:[
+  q:[{cat:"a",p:"Check the customer lookup. What do you do?",o:[
     {t:"Place the order in Cin7 from the attached sheet, following the Create Vista Print orders guide, and send it to production."},
     {t:"See VP-77812 is already on SO-23342, so don't place it again. Close this as a duplicate with an internal note."},
     {t:"Reply to Cimpress asking them to confirm the order is genuine before you place it, as it arrived from an automated address."},
@@ -1229,7 +1230,7 @@ function briefView(){
       <li>Answers on a ticket lock when you press Submit and solve.</li>
       <li>You can work tickets in any order, but we'll see the order you chose.</li>
       <li>Tickets you don't reach aren't scored, so keep moving. When time runs out, the exercise ends.</li>
-      <li>Use the <b>Order lookup</b>, <b>Policies</b>, <b>Trade</b> and <b>FAQ</b> tabs beside every ticket. Customers sometimes get details wrong.</li></ul></section>
+      <li>Use the <b>Customer lookup</b>, <b>Policies</b>, <b>Trade</b> and <b>FAQ</b> tabs beside every ticket. Customers sometimes get details wrong.</li></ul></section>
     <section><h2>Rules to follow</h2>
      <ul><li><b>Rich Till is your escalation point.</b> He approves refunds, credits and free reprints (with Finance), and handles privacy requests, difficult customers and outages.</li>
       <li><b>Product safety:</b> escalate to Jamie Hassard straight away. Don't give medical or technical advice. Tell the customer to stop using the product and keep it.</li>
@@ -1254,7 +1255,7 @@ function briefView(){
      <p class="muted">Your score is out of 100, made up of four parts. Your written replies are then read by the assessor.</p>
      <div class="scroll"><table class="sla"><tr><th>Part</th><th>Points</th><th>What earns them</th></tr>
       <tr><td><b>Prioritisation</b></td><td>30</td><td>The order you put the queue in, and the priority you give each ticket.</td></tr>
-      <tr><td><b>Accuracy</b></td><td>25</td><td>Spotting details you can only find in the order lookup, policies or ticket, like a wrong order number, an approved proof or a misspelt name.</td></tr>
+      <tr><td><b>Accuracy</b></td><td>25</td><td>Spotting details you can only find in the customer lookup, policies or ticket, like a wrong order number, an approved proof or a misspelt name.</td></tr>
       <tr><td><b>Judgement</b></td><td>25</td><td>Choosing what to do: what you can handle yourself, what to escalate and to whom, and never promising what needs approval.</td></tr>
       <tr><td><b>Adaptability</b></td><td>20</td><td>How you handle the new tickets and messages that arrive while you work.</td></tr></table></div>
      <ul><li><b>Red flags</b> are recorded separately for serious mistakes, such as acting on a scam, sharing someone's personal details or telling a customer an unsafe product is fine. Some red flags end an application on their own.</li>
@@ -1294,11 +1295,23 @@ function triageView(){
    ${sideView()}</div>`;
 }
 
+// Customer lookup: like the one on the support dashboard. Search by order number, company or person.
+function lookupHtml(q){
+  q=String(q||"").trim().toLowerCase();
+  if(q.length<2)return `<p class="muted" style="font-size:13px">Type an order number, company or person to see their orders and any tickets of theirs in your queue.</p>`;
+  const refs=new Set([...S.set,...S.arrived].map(id=>ALL[id]?.order).filter(Boolean).concat(S.decoys||[]));
+  const words=q.replace(/[^a-z0-9- ]/g," ").split(/\s+/).filter(w=>w.length>1);
+  const hay=x=>x.toLowerCase();const match=t=>hay(t).includes(q)||words.length>1&&words.every(w=>hay(t).includes(w));
+  const ords=ORDERS.filter(o=>refs.has(o.so)&&match(o.so+" "+o.cust+" "+o.brand));
+  const inQ=(S.stage==="work"?S.queue:S.order).filter(id=>{const t=ALL[id];return t&&match([t.order||"",t.from||"",t.org||"",t.subj||""].join(" "))||ords.some(o=>o.so===ALL[id]?.order);});
+  const card=o=>`<div class="order"><b>${o.so}${o.vip?` <span class="chip vip">VIP</span>`:""}</b><span>${esc(o.cust)}</span>${o.vip?`<span class="vipline">${esc(o.vip)}</span>`:""}<span class="muted">${esc(o.brand)} · ${esc(o.items)}</span><span>${esc(o.status)}</span>${o.track?`<span class="trackline">${esc(o.track)}</span>`:""}</div>`;
+  const tix=inQ.length?`<p class="label" style="margin:12px 0 4px">Their tickets in your queue</p>${inQ.map(id=>`<div class="order"><b>${dn(id)}</b><span>${esc(ALL[id].subj)}</span><span class="muted">${esc(ALL[id].from)}${ALL[id].org?" · "+esc(ALL[id].org):""}</span></div>`).join("")}`:"";
+  return (ords.length?`<p class="label" style="margin:4px 0">Orders</p>${ords.map(card).join("")}`:`<p class="muted" style="font-size:13px">No orders match "${esc(q)}". Check the spelling, or try the company name or order number.</p>`)+tix;
+}
 function sideView(){
   const cur=S.current?byId(S.current):null;
   const refs=new Set([...S.set,...S.arrived].map(id=>ALL[id]?.order).filter(Boolean).concat(S.decoys||[]));
-  const oq=(S.ordQ||"").trim().toLowerCase();
-  const orders=`<div class="field"><label for="ordq" class="label">Search orders</label><input id="ordq" type="search" autocomplete="off" placeholder="Order number or customer" value="${esc(S.ordQ||"")}"></div>`+ORDERS.filter(o=>refs.has(o.so)).map(o=>`<div class="order ${cur&&cur.order===o.so?"hit":""}" data-os="${esc((o.so+" "+o.cust+" "+o.brand).toLowerCase())}" ${oq&&!(o.so+" "+o.cust+" "+o.brand).toLowerCase().includes(oq)?"hidden":""}><b>${o.so}${o.vip?` <span class="chip vip">VIP</span>`:""}</b><span>${esc(o.cust)}</span>${o.vip?`<span class="vipline">${esc(o.vip)}</span>`:""}<span class="muted">${esc(o.brand)} · ${esc(o.items)}</span><span>${esc(o.status)}</span>${o.track?`<span class="trackline">${esc(o.track)}</span>`:""}</div>`).join("");
+  const orders=`<div class="field"><label for="ordq" class="label">Order number, company or person</label><input id="ordq" type="search" autocomplete="off" placeholder="e.g. SO-23285 or Walsh" value="${esc(S.ordQ||"")}"></div><div id="lookupRes">${lookupHtml(S.ordQ)}</div>`;
   const pol=`<ul class="pol">
    <li><b>Escalation point: Rich Till.</b> Refunds, credits, replacements and free reprints need approval from Rich or Finance before you promise them. Rich also handles privacy requests, difficult customers and outages.</li>
    <li><b>Product safety:</b> escalate to Jamie Hassard straight away. No medical or technical advice; tell the customer to stop using the product and keep it.</li>
@@ -1313,7 +1326,7 @@ function sideView(){
    <li><b>Trade customers (credit terms):</b> see the Trade tab. The dispatch team invoices them on dispatch. Never clone an order in Cin7.</li>
    <li><b>Proof approvals:</b> when a customer approves a proof, add an internal note to the Cin7 order with the approval and the Zendesk ticket number, then send it to production.</li>
    <li><b>Promo products</b> (pens, bags, apparel): send to Ant Chouri, Sales Manager. <b>Just Coolers:</b> trade enquiries go to Sales for a quote; one-offs and small jobs are sent to namebadgesaustralia.com to design and buy.</li>
-   <li><b>VIP key accounts</b> are flagged in the order lookup. Give them High priority and loop in their account manager.</li>
+   <li><b>VIP key accounts</b> are flagged in the customer lookup. Give them High priority and loop in their account manager.</li>
    <li><b>AI agent hand-offs:</b> read the bot transcript first. Never ask the customer to repeat what they've already told it.</li>
    <li><b>Calls and voicemails:</b> if the customer has also emailed, link the call to their ticket and answer once.</li>
    <li><b>Returns (faulty items only):</b> no change-of-mind refunds. Faulty items must be reported within 14 days of dispatch. Once approved, Customer Service issues an RMA number; the item comes back securely packed within 14 days, at the customer's postage cost.</li>
@@ -1330,7 +1343,7 @@ function sideView(){
    <tr><td>Sales quote reply</td><td>30m</td><td>2h</td><td>4h</td><td>8h</td></tr>
    <tr><td>Resolution</td><td>4h</td><td>12h</td><td>72h</td><td>100h</td></tr></table></div>`;
   return `<aside class="side"><div class="tabs" role="tablist">
-   <button role="tab" data-tab="orders" aria-selected="${S.sideTab==="orders"}">Order lookup</button>
+   <button role="tab" data-tab="orders" aria-selected="${S.sideTab==="orders"}">Customer lookup</button>
    <button role="tab" data-tab="policy" aria-selected="${S.sideTab==="policy"}">Policies</button>
    <button role="tab" data-tab="trade" aria-selected="${S.sideTab==="trade"}">Trade</button>
    <button role="tab" data-tab="faq" aria-selected="${S.sideTab==="faq"}">FAQ</button></div>
@@ -1371,6 +1384,19 @@ function ticketView(id){
     ${done?"":`<button class="btn primary" id="submitT" ${ready?"":"disabled"}>Submit and solve</button>`}</div></div></section>`;
 }
 
+function feedbackHtml(){
+  if(S.fbSent)return `<p class="muted">Thanks for your feedback.</p>`;
+  return `<div class="field" style="border-top:1px solid var(--line);padding-top:14px"><label>Optional: how fair did the exercise feel?</label>
+   <div style="display:flex;gap:6px;flex-wrap:wrap">${[1,2,3,4,5].map(n=>`<button class="btn ${S.fbR===n?"primary":""}" data-fb="${n}" aria-pressed="${S.fbR===n}">${n}</button>`).join("")}<span class="muted" style="align-self:center;font-size:13px">1 = not fair, 5 = very fair</span></div>
+   <label for="fbc" style="margin-top:8px">Anything you'd like us to know? (optional)</label><textarea id="fbc" rows="3" maxlength="500" class="codebox" style="font-family:inherit;font-size:14px"></textarea>
+   <div style="display:flex;gap:8px;align-items:center"><button class="btn primary" id="fbSend" ${S.fbR?"":"disabled"}>Send feedback</button><span class="muted" role="status">${esc(S.fbMsg||"")}</span></div></div>`;
+}
+async function sendFeedback(){
+  const c=(document.getElementById("fbc")||{}).value||"";
+  try{const res=await fetch("/api/results/"+encodeURIComponent(S.savedId)+"/feedback",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({r:S.fbR,c})});if(!res.ok)throw 0;S.fbSent=true;}
+  catch(e){S.fbMsg="That didn't send. You can tell your interviewer instead.";}
+  render();
+}
 function doneView(){
   return `<section class="panel" style="max-width:640px;margin:40px auto">
    <span class="label">Shift complete</span><h1>Thanks, ${esc(S.name.split(" ")[0]||"")}. That's the end of the exercise.</h1>
@@ -1380,6 +1406,7 @@ function doneView(){
     <p>Copy this code and paste it into the chat with your interviewer (Teams, Zoom or email). Don't close this page until they confirm they have it.</p>
     <textarea id="rcode" readonly rows="4" class="codebox">${esc(S.code)}</textarea>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn primary" id="copyCode">Copy code</button><span id="copyMsg" class="muted" role="status"></span></div></div>`}
+   ${S.saved===true&&S.savedId?feedbackHtml():""}
    <button class="linkish" id="showRes" style="align-self:flex-start">Assessor: unlock results</button></section>`;
 }
 
@@ -1396,10 +1423,12 @@ function resultsView(r){
   const best=list=>list.reduce((b,x)=>(x.pts??x[1])>(b.pts??b[1])?x:b);
   const cbDef=ALL[r.deadline].cb1;const cb1=r.cb1!=null?cbDef.o[r.cb1]:null;
   return `<div style="display:flex;flex-direction:column;gap:20px">
-   <div class="score-hero"><div><span class="label">${esc(r.name)}${r.scen==="mon"?" · Long-weekend catch-up":""} · ${new Date(r.finishedAt).toLocaleString("en-AU",{dateStyle:"medium",timeStyle:"short"})}</span><div class="big">${Math.round(r.total)}<span class="muted" style="font-size:24px"> / 100</span></div>${(()=>{const o=outcome(r.total,r.flagTypes||(r.flags||[]).map(flagType));return `<div class="outcome-line">${outcomeChip(o)} <span class="muted">${esc(o.reason)}</span></div>`;})()}${B?`<div class="muted">Team benchmark: <b class="mono">${Math.round(B.total)}</b> average across ${B.n} agent${B.n>1?"s":""}</div>`:""}</div>
-    <div class="muted" style="max-width:52ch">Auto-scored from their choices. Score the written reply yourself using the rubric's "Written responses" criterion. ${r.complete?"Finished all tickets":"Ran out of time or finished early"} in ${Math.floor(r.secs/60)}m ${String(Math.round(r.secs%60)).padStart(2,"0")}s. Each candidate gets a different mix of tickets, one from every theme.</div>
+   <div class="score-hero"><div><span class="label">${esc(r.name)}${r.scen==="mon"?" · Long-weekend catch-up":""} · ${new Date(r.finishedAt).toLocaleString("en-AU",{dateStyle:"medium",timeStyle:"short"})}</span>${(()=>{const wa=writingAvg(r._writing);const ov=overallOf(r.total,wa);return `<div class="big">${Math.round(ov)}<span class="muted" style="font-size:24px"> / 100</span></div><div class="muted" style="font-size:13px">${wa==null?"Test score only. Rate the written replies below to add writing (15%).":`Test ${Math.round(r.total)} (85%) + writing ${wa.toFixed(1)}/5 (15%)`}</div>`;})()}${(()=>{const o=outcome(overallOf(r.total,writingAvg(r._writing)),r.flagTypes||(r.flags||[]).map(flagType));return `<div class="outcome-line">${outcomeChip(o)} <span class="muted">${esc(o.reason)}</span></div>`;})()}${B?`<div class="muted">Team benchmark: <b class="mono">${Math.round(B.total)}</b> average across ${B.n} agent${B.n>1?"s":""}</div>`:""}</div>
+    <div class="muted" style="max-width:52ch">Auto-scored from their choices. Rate each written reply below and it's added to the overall score. ${r.complete?"Finished all tickets":"Ran out of time or finished early"} in ${Math.floor(r.secs/60)}m ${String(Math.round(r.secs%60)).padStart(2,"0")}s. Each candidate gets a different mix of tickets, one from every theme.</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="backStart">Back to assessor area</button>${r._fromCode&&canStore()&&!r._saved?`<button class="btn primary" id="saveCode">Save to results list</button>`:""}${r._saved&&r._fromCode?`<span class="chip done">Saved</span>`:""}${canStore()?`<button class="btn" id="hist">All saved results</button>`:""}</div></div>
    <div class="bars">${bar("Prioritisation",r.parts.prio,30,B&&B.prio)}${bar("Accuracy",r.parts.acc,25,B&&B.acc)}${bar("Judgement",r.parts.judg,25,B&&B.judg)}${bar("Adaptability",r.parts.adapt,20,B&&B.adapt)}</div>
+   ${followUpsHtml(r)}
+   ${r._feedback?`<section class="panel"><h3>Candidate feedback</h3><p>Fairness: <b>${r._feedback.r}/5</b></p>${r._feedback.c?`<div class="tbody" style="max-width:none">${esc(r._feedback.c)}</div>`:""}</section>`:""}
    ${API_MODE&&r._id?hirePanel(r):""}
    ${signalsHtml(r)}
    ${r.flags.length?`<section style="display:flex;flex-direction:column;gap:8px"><h3>Red flags (${r.flags.length})</h3>${r.flags.map(f=>`<div class="flag">${esc(f)}</div>`).join("")}</section>`:`<p class="chip done" style="align-self:flex-start">No red flags</p>`}
@@ -1413,12 +1442,19 @@ function resultsView(r){
    ${(r.review||[]).length?`<section class="panel"><h3>"Other" handling answers to review (${r.review.length})</h3><p class="muted">These weren't auto-scored. Read them and adjust the Judgement score if they're sound.</p><div class="scroll"><table class="rtable">${r.review.map(x=>`<tr><td class="mono">${D(x.id)}</td><td>${esc(x.text||"(left blank)")}</td><td class="muted">Best: ${esc(F(best(ALL[x.id].h)[0],x.id))}</td></tr>`).join("")}</table></div></section>`:""}
    ${(r.writtenAll||[]).map(w=>`<section class="panel"><h3>${w.draft?"Edited AI draft":"Written reply"} to ${esc(ALL[w.id].from)} (${D(w.id)}: ${esc(ALL[w.id].subj)})</h3>
      ${w.draft&&w.reached?`<p class="${w.unchanged?"flag":"muted"}">${w.unchanged?"Sent without changing the Copilot draft.":"Changed from the Copilot draft. Check the mistake was fixed."}</p>`:""}
-     <div class="tbody" style="max-width:none">${w.reached&&w.text?esc(w.text):"Not reached"}</div>${w.reached&&w.text?writingChecks(w.text,ALL[w.id]):""}</section>`).join("")}
+     <div class="tbody" style="max-width:none">${w.reached&&w.text?esc(w.text):"Not reached"}</div>${w.reached&&w.text?writingChecks(w.text,ALL[w.id]):""}${typingLine(((r.integ||{}).typing||{})[w.id])}
+     ${w.reached&&w.text&&r._id&&API_MODE?`<div class="field" style="max-width:420px"><label for="wr${w.id}">Your rating for this reply</label><select id="wr${w.id}" data-wr="${w.id}"><option value="">Not rated</option>${WRATE.map((l,n)=>`<option value="${n}" ${(r._writing||{})[w.id]===n?"selected":""}>${n} · ${l}</option>`).join("")}</select></div>`:""}</section>`).join("")}
+   ${r._id&&API_MODE&&(r.writtenAll||[]).some(w=>w.reached&&w.text)?`<div style="display:flex;gap:8px;align-items:center"><button class="btn primary" id="saveWriting">Save writing ratings</button><span class="muted" role="status">${esc(S.writingMsg||"")}</span></div>`:""}
    <section class="panel"><h3>Responses, ticket by ticket</h3><p class="muted">In the order they worked them, then tickets they didn't reach. Green is the best answer; where they missed it, the best answer is shown underneath.</p>${respHtml(r)}</section>
   </div>`;
 }
 
 // Quick checks on a written reply, to speed up the assessor's read. A guide, not a score.
+function typingLine(ty){
+  if(!ty||ty.keys<20||ty.active<10)return "";
+  const wpm=Math.round(Math.max(0,ty.keys-ty.back)/5/(ty.active/60)),corr=Math.round(ty.back/Math.max(1,ty.keys)*100);
+  return `<p class="muted" style="font-size:13px;margin:6px 0 0">Typing: about <b>${wpm} words a minute</b> while typing, with ${corr}% of keystrokes being corrections.</p>`;
+}
 function writingChecks(text,t){
   const tx=String(text),low=tx.toLowerCase(),first=(t.from||"").split(" ")[0].toLowerCase();const words=tx.trim().split(/\s+/).filter(Boolean).length;
   const c=[
@@ -1428,6 +1464,18 @@ function writingChecks(text,t){
    [!/\b(free of charge|at no (cost|charge)|no charge|we'll (refund|replace|reprint)|i'll (refund|replace|reprint)|full refund|guarantee|definitely)\b/.test(low),"Doesn't promise anything that needs approval"],
    [words<=120,`Under 120 words (${words})`]];
   return `<ul class="wchecks">${c.map(([ok,l])=>`<li class="${ok?"good":"bad"}">${ok?"✓":"✗"} ${esc(l)}</li>`).join("")}</ul><p class="muted" style="font-size:12px">Automatic checks to speed up your read. Use your own judgement for tone and accuracy.</p>`;
+}
+const WRATE=["Not usable: wrong, rude or would make things worse","Poor: major gaps or errors","Below standard: needs heavy editing","OK: accurate, needs some polish","Good: clear, accurate, a next step and timeframe","Excellent: ready to send as is"];
+// Overall score: the auto score (85%) plus the assessor's average writing rating (15%), once replies are rated.
+const writingAvg=w=>{const v=Object.values(w||{}).filter(x=>x!=null&&x!=="");return v.length?v.reduce((a,c)=>a+ +c,0)/v.length:null;};
+const overallOf=(total,wAvg)=>total==null?null:wAvg==null?total:total*0.85+wAvg/5*15;
+const effScore=h=>overallOf(h.total,h.writing??null);
+async function saveWriting(){
+  const r=S.result;if(!r||!r._id)return;const ratings={};document.querySelectorAll("[data-wr]").forEach(el=>{if(el.value!=="")ratings[el.dataset.wr]=+el.value;});
+  S.writingMsg="Saving…";render();
+  try{const d=await apiFetch("/api/results/"+encodeURIComponent(r._id)+"/writing",{method:"POST",body:JSON.stringify({ratings})});r._writing=ratings;const h=HIST.find(x=>x._id===r._id);if(h)h.writing=d.writing;S.writingMsg="Saved.";}
+  catch(e){S.writingMsg="That didn't save. Try again.";}
+  render();
 }
 const RATE=["","1 · Well below expectations","2 · Below expectations","3 · Meeting expectations","4 · Above expectations","5 · Well above expectations"];
 function hirePanel(r){
@@ -1445,11 +1493,43 @@ async function saveHire(){
   catch(e){S.hireMsg="That didn't save. Try again.";}
   render();
 }
+// Scatter of overall test score against the average 30/60/90-day rating, with the cut-off lines.
+function hireChart(hs){
+  const pts=hs.map(h=>{const v=[h.hire.r30,h.hire.r60,h.hire.r90].filter(Boolean);return v.length?{n:h.name,x:effScore(h),y:v.reduce((a,c)=>a+c,0)/v.length}:null;}).filter(Boolean);
+  if(!pts.length)return `<p class="muted" style="margin:8px 0">Add a 30, 60 or 90-day rating to a hired candidate to see how test scores line up with how they're going.</p>`;
+  const W=560,H=260,L=44,B=34,T=12,Rm=16,X=v=>L+(v/100)*(W-L-Rm),Y=v=>T+(5-v)/4*(H-T-B);
+  const grid=[1,2,3,4,5].map(v=>`<line x1="${L}" x2="${W-Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.08)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="rgba(255,255,255,.62)">${v}</text>`).join("");
+  const xt=[0,20,40,60,80,100].map(v=>`<text x="${X(v)}" y="${H-B+18}" text-anchor="middle" font-size="11" fill="rgba(255,255,255,.62)">${v}</text>`).join("");
+  const cut=[[BANDS.review,"Review"],[BANDS.interview,"Interview"]].map(([v,l])=>`<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H-B}" stroke="#ff9c66" stroke-dasharray="4 4"/><text x="${X(v)+4}" y="${T+10}" font-size="11" fill="#ff9c66">${l} ${v}</text>`).join("");
+  const dots=pts.map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="6" fill="#0046b4" stroke="#fff" stroke-width="1.5"><title>${esc(p.n)}: score ${Math.round(p.x)}, rating ${p.y.toFixed(1)}</title></circle>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Test score against average rating after hiring" style="width:100%;max-width:${W}px;display:block;margin:10px 0">${grid}${xt}${cut}${dots}<text x="${(W+L)/2}" y="${H-2}" text-anchor="middle" font-size="11" fill="rgba(255,255,255,.62)">Overall test score</text><text x="12" y="${(H-B)/2}" transform="rotate(-90 12 ${(H-B)/2})" text-anchor="middle" font-size="11" fill="rgba(255,255,255,.62)">Average rating</text></svg><p class="muted" style="font-size:12px;margin:0 0 8px">If good hires sit left of the Interview line, the cut-off may be too high. If weak hires sit right of it, it may be too low.</p>`;
+}
 function hiredSummaryHtml(){
   const hs=HIST.filter(h=>h.hire&&h.total!=null);if(!hs.length)return "";
   const cell=v=>v?`<td class="mono">${v}/5</td>`:`<td class="muted">—</td>`;
-  return `<details class="hired-sum"><summary><b>Hired candidates (${hs.length})</b>: test score against how they're going</summary><div class="scroll"><table class="rtable"><tr><th>Name</th><th>Test score</th><th>30 days</th><th>60 days</th><th>90 days</th></tr>${hs.map(h=>`<tr><td>${esc(h.name)}</td><td class="mono">${h.total==null?"—":Math.round(h.total)}</td>${cell(h.hire.r30)}${cell(h.hire.r60)}${cell(h.hire.r90)}</tr>`).join("")}</table></div></details>`;
+  return `<details class="hired-sum"><summary><b>Hired candidates (${hs.length})</b>: test score against how they're going</summary>${hireChart(hs)}<div class="scroll"><table class="rtable"><tr><th>Name</th><th>Test score</th><th>30 days</th><th>60 days</th><th>90 days</th></tr>${hs.map(h=>`<tr><td>${esc(h.name)}</td><td class="mono">${h.total==null?"—":Math.round(h.total)}</td>${cell(h.hire.r30)}${cell(h.hire.r60)}${cell(h.hire.r90)}</tr>`).join("")}</table></div></details>`;
 }
+// Follow-up questions for the interview, based on what this candidate missed.
+function followUps(r){
+  const out=[],add=q=>{if(!out.includes(q))out.push(q);},F=(r.flags||[]).join(" | ").toLowerCase();
+  if(/safety incident|unsafe|medical/.test(F))add("A customer tells you someone was hurt by one of our products. Walk me through exactly what you'd do, and who you'd tell.");
+  if(/scam|gift-card|lookalike|bank|payment detail/.test(F))add("How do you check an email is genuine before you act on it? What would make you stop and check?");
+  if(/card details|password/.test(F))add("A customer wants to email you their card number, or asks you for their password. How do you handle it?");
+  if(/promised|free reprint|refund|replacement|without approval/.test(F))add("An upset customer wants a free reprint today. What can you offer straight away, and what needs approval first?");
+  if(/proof/.test(F))add("You've got a proof with 40 names on it. How do you check it before it goes to print?");
+  if(/invoic|pay-upfront|cloned|duplicate order|trade/.test(F))add("How do you handle an order from a trade customer, or from a customer who pays upfront? What do you check before it goes to production?");
+  if(/blamed the customer/.test(F))add("How would you tell a customer that the mistake was in the proof they approved, without making it feel like their fault?");
+  if(/half answer|follow-up/.test(F))add("How do you make sure your reply answers everything the customer asked, so they don't need to write back?");
+  if(/copy|paste|pasted/.test(F)||(r.signals&&r.signals.list.length))add("We noticed some copying, pasting or time away from the page during the exercise. Can you tell me what you were doing?");
+  const missed=(r.trapsAll||[]).filter(x=>!(r.traps||[]).includes(x));
+  if(missed.length)add(`You missed some details in the tickets, for example "${missed[0]}". What do you check before replying to a question about an order?`);
+  if(r.parts&&r.parts.prio<18)add("How did you decide which tickets to handle first? What makes a ticket urgent for you?");
+  if(r.parts&&r.parts.adapt<10)add("New tickets and messages kept arriving while you worked. How did you decide whether to switch to them?");
+  if(!r.complete)add("You didn't reach every ticket. How did you manage your time, and what would you do differently?");
+  add("Which ticket did you find hardest, and why?");
+  return out.slice(0,4);
+}
+const followUpsHtml=r=>`<section class="panel"><h3>Questions to ask in the interview</h3><p class="muted">Based on what this candidate missed. Use them to hear their reasoning.</p><ol class="steps">${followUps(r).map(q=>`<li>${esc(q)}</li>`).join("")}</ol></section>`;
 function signalsHtml(r){
   const g=r.signals;
   if(!g)return `<section class="panel"><h3>Signs of outside help</h3><p class="muted">Not recorded. This response was saved before tracking was added.</p></section>`;
@@ -1503,8 +1583,8 @@ const fmtDate=t=>new Date(t).toLocaleString("en-AU",{dateStyle:"medium",timeStyl
 function historyBlock(title){
   const q=(S.histQ||"").trim().toLowerCase();
   const of=S.histOutcome||"all";
-  const keep=h=>(!q||(h.name||"").toLowerCase().includes(q))&&(of==="all"||(!h.bench&&h.total!=null&&outcome(h.total,h.flagTypes).key===of));
-  const rows=HIST.map(h=>`<tr data-name="${esc((h.name||"").toLowerCase())}" data-out="${h.bench?"bench":h.total==null?"":outcome(h.total,h.flagTypes).key}" ${keep(h)?"":"hidden"}><td>${esc(h.name||"(no name)")}${h.bench?` <span class="chip bench">Team benchmark</span>`:""}${h.hire?` <span class="chip done">Hired</span>`:""}</td><td>${h.bench?`<span class="muted">—</span>`:h.total==null?`<span class="chip">Scoring…</span>`:outcomeChip(outcome(h.total,h.flagTypes))}${!h.bench&&!h.flagTypes?`<div class="muted" style="font-size:12px">Rescore to check red flags</div>`:""}</td><td>${fmtDate(h.finishedAt)}</td><td class="mono">${h.total==null?"—":Math.round(h.total)}</td><td class="mono">${h.flagsN}</td><td class="mono">${esc(h.trapsTxt)}</td><td class="mono">${esc(h.proof||"—")}</td><td class="mono">${h.integN==null?"—":h.integN}</td><td class="rowbtns"><button class="btn" data-view="${esc(h._id)}">Open</button>${API_MODE?`<button class="btn ghost" data-bench="${esc(h._id)}">${h.bench?"Remove from benchmark":"Add to benchmark"}</button>`:""}</td></tr>`).join("");
+  const keep=h=>(!q||(h.name||"").toLowerCase().includes(q))&&(of==="all"||(!h.bench&&h.total!=null&&outcome(effScore(h),h.flagTypes).key===of));
+  const rows=HIST.map(h=>`<tr data-name="${esc((h.name||"").toLowerCase())}" data-out="${h.bench?"bench":h.total==null?"":outcome(effScore(h),h.flagTypes).key}" ${keep(h)?"":"hidden"}><td>${esc(h.name||"(no name)")}${h.bench?` <span class="chip bench">Team benchmark</span>`:""}${h.hire?` <span class="chip done">Hired</span>`:""}</td><td>${h.bench?`<span class="muted">—</span>`:h.total==null?`<span class="chip">Scoring…</span>`:outcomeChip(outcome(effScore(h),h.flagTypes))}${!h.bench&&!h.flagTypes?`<div class="muted" style="font-size:12px">Rescore to check red flags</div>`:""}</td><td>${fmtDate(h.finishedAt)}</td><td class="mono">${h.total==null?"—":Math.round(effScore(h))}${h.writing!=null?`<div class="muted" style="font-size:11px">incl. writing</div>`:""}</td><td class="mono">${h.flagsN}</td><td class="mono">${esc(h.trapsTxt)}</td><td class="mono">${esc(h.proof||"—")}</td><td class="mono">${h.integN==null?"—":h.integN}</td><td class="rowbtns"><button class="btn" data-view="${esc(h._id)}">Open</button>${API_MODE?`<button class="btn ghost" data-bench="${esc(h._id)}">${h.bench?"Remove from benchmark":"Add to benchmark"}</button>`:""}</td></tr>`).join("");
   const shown=HIST.filter(keep).length;
   return `<div class="triage-head"><div><h2>${title}</h2><p class="muted" id="histCount">${HIST.length?`${shown} of ${HIST.length} candidates, newest first`:""}</p></div>
     ${API_MODE?`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="histRefresh">Refresh</button><button class="btn ghost" id="rescoreAll" title="Recalculate saved scores after the answer key changes">Rescore all</button><button class="btn ghost" id="exportCsv">Download CSV</button><button class="btn ghost" id="exportJson">Download full data</button></div>`:""}</div>
@@ -1566,7 +1646,7 @@ async function saveBands(){
 }
 function bandsPanel(){
   const types=allFlagTypes();
-  const counts={yes:0,rev:0,no:0};HIST.forEach(h=>{if(!h.bench&&h.total!=null)counts[outcome(h.total,h.flagTypes).key]++;});
+  const counts={yes:0,rev:0,no:0};HIST.forEach(h=>{if(!h.bench&&h.total!=null)counts[outcome(effScore(h),h.flagTypes).key]++;});
   return `<section class="panel wide">
    <div class="triage-head"><div><span class="eyebrow">Interview progression</span><h2>Scoring bands</h2>
     <p class="muted" style="max-width:70ch">Decide these before you review anyone, then apply them the same way to every candidate. Benchmark agents aren't counted.</p></div></div>
@@ -1651,7 +1731,7 @@ async function apiFetch(path,opts={}){
 }
 async function loadApiHistory(){
   histNote="Loading saved results…";
-  try{const d=await apiFetch("/api/results");HIST=d.results.map(x=>({_id:x.id,name:x.name,finishedAt:x.finishedAt,total:x.total,flagsN:x.flags,trapsTxt:x.traps,integN:x.integ,bench:!!x.bench,parts:x.parts||null,proof:x.proof||null,flagTypes:Array.isArray(x.flagTypes)?x.flagTypes:null,hire:x.hire||null}));
+  try{const d=await apiFetch("/api/results");HIST=d.results.map(x=>({_id:x.id,name:x.name,finishedAt:x.finishedAt,total:x.total,flagsN:x.flags,trapsTxt:x.traps,integN:x.integ,bench:!!x.bench,parts:x.parts||null,proof:x.proof||null,flagTypes:Array.isArray(x.flagTypes)?x.flagTypes:null,hire:x.hire||null,writing:x.writing??null,fb:x.fb??null}));
     histNote="No candidates have finished yet. Responses appear here as soon as someone completes the exercise.";}
   catch(e){histNote=e.message==="pin_not_set"?"The Worker has no ASSESSOR_PIN secret yet. Add it under the Worker's Settings → Variables and Secrets, then choose Refresh."
       :e.message==="forbidden"?"The Worker's ASSESSOR_PIN secret doesn't match the PIN you unlocked with. Check the secret matches the assessor PIN, then choose Refresh."
@@ -1691,7 +1771,8 @@ async function openSaved(id){
   const h=HIST.find(x=>x._id===id);if(!h)return;
   if(!await ensureKey()){S.result=null;S.raw=null;S.stage="results";render();return;}
   if(h._full){S.result={...h._full,_id:id,_hire:h.hire||null};S.stage="results";render();return;}
-  try{const d=await apiFetch("/api/results/"+encodeURIComponent(id));S.result={...scoreData(d.raw),_saved:true,_id:id,_hire:h.hire||null};S.stage="results";}
+  S.writingMsg="";
+  try{const d=await apiFetch("/api/results/"+encodeURIComponent(id));S.result={...scoreData(d.raw),_saved:true,_id:id,_hire:h.hire||null,_writing:d.writing||{},_feedback:d.feedback||null};S.stage="results";}
   catch(e){histNote="That result couldn't be opened. Try again.";}
   render();
 }
@@ -1715,7 +1796,10 @@ function bind(){
   on("#scen","change",e=>S.scen=e.target.value);
   on("#hired","change",e=>["r30","r60","r90"].forEach(k=>{const el=document.getElementById(k);if(el)el.disabled=!e.target.checked;}));
   on("#saveHire","click",saveHire);
-  on("#ordq","input",e=>{S.ordQ=e.target.value;const q=S.ordQ.trim().toLowerCase();document.querySelectorAll("[data-os]").forEach(el=>el.hidden=!!q&&!el.dataset.os.includes(q));});
+  on("#saveWriting","click",saveWriting);
+  on("[data-fb]","click",e=>{S.fbR=+e.currentTarget.dataset.fb;render();});
+  on("#fbSend","click",sendFeedback);
+  on("#ordq","input",e=>{S.ordQ=e.target.value;const r=document.getElementById("lookupRes");if(r)r.innerHTML=lookupHtml(S.ordQ);});
   on("#go","click",begin);
   on("#hist","click",openHistory);
   on("#backStart","click",()=>{if(S.testMode){resetGame();S.testMode=false;S.name="";}S.stage="setup";render();});
@@ -1764,7 +1848,7 @@ $("#finishBtn").addEventListener("click",()=>{
 });
 
 async function sha(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}catch(e){return "";}}
-function resetGame(){Object.assign(S,{perm:{},integ:newInteg(),code:"",codeErr:"",start:0,order:[],pri:{},open:{},current:null,answers:{},done:[],seq:[],cb1:null,cb1Shown:false,cb2Shown:false,queue:[],sideTab:"orders",result:null,saved:null,ack:false,pinErr:"",pool:[],arrived:[],pending:[],nextDrop:300,set:[],num:{},rec:{},deadline:null,safety:null,follow:null,decoys:[],nextNum:4101});}
+function resetGame(){Object.assign(S,{savedId:null,fbR:0,fbSent:false,fbMsg:"",writingMsg:"",ordQ:"",perm:{},integ:newInteg(),code:"",codeErr:"",start:0,order:[],pri:{},open:{},current:null,answers:{},done:[],seq:[],cb1:null,cb1Shown:false,cb2Shown:false,queue:[],sideTab:"orders",result:null,saved:null,ack:false,pinErr:"",pool:[],arrived:[],pending:[],nextDrop:300,set:[],num:{},rec:{},deadline:null,safety:null,follow:null,decoys:[],nextNum:4101});}
 // ---------- integrity tracking (signs of outside help) ----------
 // Records pasting, copying, leaving the page and time per ticket while the timer runs. Shown to assessors only.
 const live=()=>S.stage==="triage"||S.stage==="work";
@@ -1779,7 +1863,12 @@ document.addEventListener("paste",e=>{if(!live())return;const txt=(e.clipboardDa
 function blockCopy(e){if(!live())return;const sel=String(window.getSelection()||"");if(inField(e.target)&&inField(document.activeElement))return;
   e.preventDefault();const at=Math.round(elapsed()),last=S.integ.copies[S.integ.copies.length-1];if(!(last&&last.blocked&&at-last.at<2))S.integ.copies.push({at,id:S.stage==="work"?S.current:null,len:sel.length,blocked:true});
   noCopyNote("Copying is switched off during the exercise. Attempts are recorded.");}
-document.addEventListener("copy",blockCopy,true);document.addEventListener("cut",e=>{if(live()&&!inField(e.target))blockCopy(e);},true);
+document.addEventListener("copy",blockCopy,true);
+// Typing speed on written replies: keys pressed, corrections, and time spent actively typing (pauses over 5 seconds don't count).
+document.addEventListener("keydown",e=>{if(!live())return;const el=e.target;if(!el||!el.dataset||el.dataset.w==null)return;
+  const id=+el.dataset.w,ty=(S.integ.typing??={}),r=(ty[id]??={keys:0,back:0,active:0,last:0}),now=Date.now();
+  if(e.key==="Backspace"||e.key==="Delete")r.back++;else if(e.key.length===1)r.keys++;else return;
+  if(r.last&&now-r.last<5000)r.active+=(now-r.last)/1000;r.last=now;},true);document.addEventListener("cut",e=>{if(live()&&!inField(e.target))blockCopy(e);},true);
 document.addEventListener("contextmenu",e=>{if(live()&&!inField(e.target))e.preventDefault();},true);
 document.addEventListener("dragstart",e=>{if(live()&&!inField(e.target))e.preventDefault();},true);
 function awayStart(){if(!live()||S.integ.awayAt!=null)return;S.integ.awayAt=elapsed();}
@@ -1793,7 +1882,7 @@ function trackView(){
   if(S._stageWas==="triage"&&S.stage!=="triage")S.integ.triageSecs=Math.round(now-(S.integ.triageFrom||0));
   S._stageWas=S.stage;S._viewId=S.stage==="work"?S.current:null;S._viewAt=now;
 }
-const newInteg=()=>({pastes:[],copies:[],away:[],ticketSecs:{},triageSecs:null,awayAt:null});
+const newInteg=()=>({pastes:[],copies:[],away:[],ticketSecs:{},triageSecs:null,awayAt:null,typing:{}});
 function begin(){
   S.name=S.name.trim();S.stage="triage";S.start=Date.now();S.integ=newInteg();S._viewId=null;S._stageWas=null;
   const d=drawSession();S.perm={};
@@ -1912,7 +2001,7 @@ function scoreData(d){
 
 function rawResult(){
   return {name:S.name,finishedAt:Date.now(),secs:Math.min(elapsed(),S.mins*60),mins:S.mins,order:[...S.order],pri:{...S.pri},
-    answers:Object.fromEntries(S.done.map(id=>[id,S.answers[id]||{}])),seq:[...S.seq],integ:{pastes:S.integ.pastes,copies:S.integ.copies,away:S.integ.away,ticketSecs:S.integ.ticketSecs,triageSecs:S.integ.triageSecs},cb1:S.cb1,cb1Shown:S.cb1Shown,arrived:[...S.arrived],set:[...S.set],num:{...S.num},deadline:S.deadline,safety:S.safety,
+    answers:Object.fromEntries(S.done.map(id=>[id,S.answers[id]||{}])),seq:[...S.seq],integ:{pastes:S.integ.pastes,copies:S.integ.copies,away:S.integ.away,ticketSecs:S.integ.ticketSecs,triageSecs:S.integ.triageSecs,typing:S.integ.typing||{}},cb1:S.cb1,cb1Shown:S.cb1Shown,arrived:[...S.arrived],set:[...S.set],num:{...S.num},deadline:S.deadline,safety:S.safety,
     scen:S.scen,complete:S.queue.length>0&&S.queue.every(x=>S.done.includes(x))};
 }
 // Results code: lets a remote candidate send their answers when the page can't save them.
@@ -1936,7 +2025,7 @@ async function finish(){
   S.stage="done";render();
   if(API_MODE){
     try{const res=await fetch("/api/results",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({raw,code:S.code,name:raw.name,finishedAt:raw.finishedAt})});
-      S.saved=res.ok;}catch(e){S.saved=false;}
+      S.saved=res.ok;if(res.ok){const d=await res.json().catch(()=>({}));S.savedId=d.id||null;}}catch(e){S.saved=false;}
     if(S.stage==="done")render();return;}
   if(!db){S.saved=false;render();return;}
   try{await db.collection("results").doc().set({name:raw.name,finishedAt:raw.finishedAt,raw,code:S.code});S.saved=true;}catch(e){S.saved=false;}

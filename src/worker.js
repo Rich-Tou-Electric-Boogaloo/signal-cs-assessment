@@ -24,6 +24,14 @@ function health(env) {
   });
 }
 
+// Workers KV metadata is capped at 1024 bytes: drop the longest optional fields until it fits.
+function fitMeta(meta) {
+  const m = { ...meta };
+  while (JSON.stringify(m).length > 1000 && Array.isArray(m.flagTypes) && m.flagTypes.length) m.flagTypes = m.flagTypes.slice(0, -1);
+  if (JSON.stringify(m).length > 1000) m.name = String(m.name || "").slice(0, 40);
+  return m;
+}
+
 function cleanFlagTypes(f) {
   if (!Array.isArray(f)) return null;
   return f.slice(0, 20).map(x => String(x).slice(0, 120));
@@ -69,7 +77,7 @@ async function setBenchmark(req, env, id) {
   if (body.total != null) meta.total = Math.round(Number(body.total) || 0);
   if (body.proof !== undefined) meta.proof = body.proof == null ? null : String(body.proof).slice(0, 40);
   if (body.flagTypes !== undefined) meta.flagTypes = cleanFlagTypes(body.flagTypes);
-  await env.RESULTS.put(key, value, { metadata: meta });
+  await env.RESULTS.put(key, value, { metadata: fitMeta(meta) });
   return json({ ok: true });
 }
 
@@ -90,7 +98,43 @@ async function setScore(req, env, id) {
     parts: cleanParts(body.parts),
     proof: body.proof == null ? null : String(body.proof).slice(0, 40),
     flagTypes: cleanFlagTypes(body.flagTypes) };
-  await env.RESULTS.put(key, value, { metadata: meta });
+  await env.RESULTS.put(key, value, { metadata: fitMeta(meta) });
+  return json({ ok: true });
+}
+
+// Save the assessor's 0-5 ratings for each written reply (assessor only).
+async function setWriting(req, env, id) {
+  if (!configuredPin(env)) return json({ error: "pin_not_set" }, 403);
+  if (!isAssessor(req, env)) return json({ error: "forbidden" }, 403);
+  let body;
+  try { body = await req.json(); } catch { return json({ error: "bad_json" }, 400); }
+  const key = "r:" + id;
+  const { value, metadata } = await env.RESULTS.getWithMetadata(key);
+  if (value == null) return json({ error: "not_found" }, 404);
+  const ratings = {};
+  for (const [k, v] of Object.entries((body && body.ratings) || {}).slice(0, 10)) { const n = Math.round(Number(v)); if (/^\d+$/.test(k) && n >= 0 && n <= 5) ratings[k] = n; }
+  const vals = Object.values(ratings);
+  const writing = vals.length ? Math.round(vals.reduce((a, c) => a + c, 0) / vals.length * 10) / 10 : null;
+  const data = JSON.parse(value); data.writing = ratings;
+  const meta = { ...(metadata || {}) }; if (writing == null) delete meta.writing; else meta.writing = writing;
+  await env.RESULTS.put(key, JSON.stringify(data), { metadata: fitMeta(meta) });
+  return json({ ok: true, writing });
+}
+
+// A candidate's optional feedback on the exercise. No PIN: allowed once, within 6 hours of finishing.
+async function setFeedback(req, env, id) {
+  let body;
+  try { body = await req.json(); } catch { return json({ error: "bad_json" }, 400); }
+  const r = Math.round(Number(body && body.r));
+  if (!(r >= 1 && r <= 5)) return json({ error: "bad_rating" }, 400);
+  const key = "r:" + id;
+  const { value, metadata } = await env.RESULTS.getWithMetadata(key);
+  if (value == null) return json({ error: "not_found" }, 404);
+  const data = JSON.parse(value);
+  if (data.feedback) return json({ error: "already_sent" }, 409);
+  if (Date.now() - Number((metadata || {}).finishedAt || 0) > 6 * 3600 * 1000) return json({ error: "too_late" }, 403);
+  data.feedback = { r, c: String((body && body.c) || "").slice(0, 500), at: Date.now() };
+  await env.RESULTS.put(key, JSON.stringify(data), { metadata: fitMeta({ ...(metadata || {}), fb: r }) });
   return json({ ok: true });
 }
 
@@ -114,7 +158,7 @@ async function setHire(req, env, id) {
   const hire = body && body.hired ? { hired: true, r30: rate(body.r30), r60: rate(body.r60), r90: rate(body.r90) } : null;
   const meta = { ...(metadata || {}) };
   if (hire) meta.hire = hire; else delete meta.hire;
-  await env.RESULTS.put(key, value, { metadata: meta });
+  await env.RESULTS.put(key, value, { metadata: fitMeta(meta) });
   return json({ ok: true, hire });
 }
 
@@ -148,7 +192,7 @@ async function saveResult(req, env) {
   // Candidates only send their answers. Any score they send is ignored: the assessor's browser scores the
   // answers with the answer key (GET /api/key) and saves the score through POST /api/results/:id/score.
   const meta = { name: String(body.name || "").slice(0, 80), finishedAt, total: null };
-  await env.RESULTS.put("r:" + id, JSON.stringify({ raw: body.raw, code: String(body.code || "") }), { metadata: meta });
+  await env.RESULTS.put("r:" + id, JSON.stringify({ raw: body.raw, code: String(body.code || "") }), { metadata: fitMeta(meta) });
   return json({ ok: true, id });
 }
 
@@ -192,6 +236,8 @@ export default {
     const sm = url.pathname.match(/^\/api\/results\/([^/]+)\/score$/);
     if (sm && req.method === "POST") { if (!env.RESULTS) return json({ error: "storage_not_set_up" }, 500); return setScore(req, env, decodeURIComponent(sm[1])); }
     if (url.pathname === "/api/key" && req.method === "GET") return getKey(req, env);
+    const wm = url.pathname.match(/^\/api\/results\/([^/]+)\/(writing|feedback)$/);
+    if (wm && req.method === "POST") { if (!env.RESULTS) return json({ error: "storage_not_set_up" }, 500); return (wm[2] === "writing" ? setWriting : setFeedback)(req, env, decodeURIComponent(wm[1])); }
     const hm = url.pathname.match(/^\/api\/results\/([^/]+)\/hire$/);
     if (hm && req.method === "POST") { if (!env.RESULTS) return json({ error: "storage_not_set_up" }, 500); return setHire(req, env, decodeURIComponent(hm[1])); }
     if (url.pathname.startsWith("/api/results") && req.method === "GET") return readResults(req, env, url);
