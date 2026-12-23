@@ -16,7 +16,7 @@ img{max-width:100%}
 </style>
 <title>Signal Support Desk Challenge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap">
 <style>
 /* Layout: an agent workspace — dark nav bar on top, queue on the left, ticket in the middle, reference panel on the right; stacks on phones. */
 :root{
@@ -28,19 +28,18 @@ img{max-width:100%}
   --accent:#0046b4; --on-accent:#ffffff; --accent-ink:#8fb0e6; --accent-soft:rgba(0,70,180,.32); --hot:#ff5a00; --hot-ink:#ff9c66;
   --urgent:#ff4b55; --urgent-soft:rgba(255,75,85,.16); --high:#ff9c66; --high-soft:rgba(255,90,0,.16); --normal:#8fb0e6; --low:rgba(255,255,255,.66);
   --ok:#3ccf8e; --ok-soft:rgba(60,207,142,.15); --pick:rgba(0,70,180,.32); --r:10px;
-  --f-body:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --f-body:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:var(--f-body);
   color-scheme:dark;
 }
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
 h1,h2,h3{font-weight:700;color:var(--ink);letter-spacing:-.01em}
-h1 em,h2 em{font-style:normal;color:var(--hot-ink)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--nav)}
 *{box-sizing:border-box}
 button,select,textarea,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
-.mono{font-family:var(--f-mono);font-size:.85em;font-variant-numeric:tabular-nums}
+.mono{font-variant-numeric:tabular-nums}
 
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--nav);color:var(--nav-fg);
   padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
@@ -65,12 +64,10 @@ h2{font-size:20px}
 h3{font-size:16px}
 p{margin:0}
 .muted{color:var(--muted)}
-.label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
-.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--hot-ink)}
-.eyebrow::after{content:"";display:block;width:32px;height:3px;background:var(--hot);margin-top:8px}
+.label{font-size:13px;color:var(--muted);font-weight:600}
+.eyebrow{font-size:13px;font-weight:600;color:var(--muted)}
 .brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .brief .panel h3{display:flex;gap:10px;align-items:baseline}
-.brief .num{font-family:var(--f-mono);color:var(--hot-ink);font-size:14px}
 .brief ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .wide{grid-column:1/-1}
 .ack{display:flex;gap:10px;align-items:flex-start;font-weight:600}
@@ -90,7 +87,7 @@ p{margin:0}
 @media (max-width:760px){.resp-line{grid-template-columns:minmax(0,1fr);gap:2px}}
 .copilot{margin:0 18px;border:1px solid var(--accent-ink);border-radius:var(--r);background:var(--accent-soft);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .copilot-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
-.copilot-badge{background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:var(--r)}
+.copilot-badge{background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;padding:2px 8px;border-radius:var(--r)}
 .copilot .text{white-space:pre-wrap}
 .proof{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .proof-badge{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:var(--r);padding:8px;background:var(--surface-2);cursor:pointer;font-size:13px}
@@ -155,7 +152,7 @@ p{margin:0}
 .tmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
 .tsubj{font-weight:600;background:none;border:0;padding:0;text-align:left}
 
-.tbody{background:var(--surface-2);border-left:3px solid var(--line);padding:10px 12px;border-radius:0 6px 6px 0;margin-top:6px;max-width:75ch;white-space:pre-wrap}
+.tbody{background:var(--surface-2);padding:10px 12px;border-radius:8px;margin-top:6px;max-width:75ch;white-space:pre-wrap}
 .tctrl{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .tctrl select{border:1px solid var(--line);border-radius:var(--r);padding:6px 8px;background:var(--surface-2)}
 .tctrl select.unset{border-color:var(--high)}
@@ -1203,24 +1200,24 @@ function setupView(){
 function briefView(){
   return `<div style="display:flex;flex-direction:column;gap:16px">
    <section class="panel">
-    <span class="eyebrow">Your briefing · read before you start</span>
-    <h1>Welcome${S.name.trim()?", "+esc(S.name.trim().split(" ")[0]):""}. Today you're a Customer Service Officer at <em>The Signal Group</em>.</h1>
+    <h1>${S.name.trim()?"Hi "+esc(S.name.trim().split(" ")[0])+", here's your briefing":"Your briefing"}</h1>
+    <p style="max-width:70ch;margin:0">Today you're a Customer Service Officer at The Signal Group. Please read this before you start.</p>
     <p class="muted" style="max-width:70ch">The Signal Group runs Just Coolers (custom printed stubby coolers) and Name Badges Australia (printed, engraved and magnetic name badges). We're based in Helensvale on the Gold Coast, and our support team works in Zendesk. ${S.scen==="mon"?"It's Tuesday, 8:00am, after a long weekend (Monday was a public holiday). Nobody has been on since Friday evening, so everything that came in, including voicemails, is waiting in your queue.":"It's Tuesday, 9:00am, and a colleague has called in sick. Their queue of open tickets is now yours."}</p>
    </section>
    <div class="brief">
-    <section class="panel"><h3><span class="num">01</span>What you need to do</h3>
+    <section class="panel"><h3>What you need to do</h3>
      <ul><li><b>Step 1, triage.</b> Read every ticket in the queue. Put them in the order you'd handle them (1 = first) and give each a Zendesk priority: Urgent, High, Normal or Low.</li>
       <li><b>Step 2, work your tickets.</b> Open each ticket and choose what you'd do. One ticket also asks you to write a reply in your own words.</li>
       <li><b>Every queue includes a proof to check</b> against the customer's name list before it goes out. Badge errors are expensive, so check every letter.</li>
       <li><b>Handle interruptions.</b> New tickets and messages will land in your queue about every five minutes. Decide where each one fits, then carry on.</li></ul></section>
-    <section class="panel"><h3><span class="num">02</span>The parameters</h3>
+    <section class="panel"><h3>How it works</h3>
      <ul><li>You have <b>${S.mins} minutes</b>. The timer starts when you press Start and can't be paused.</li>
       <li>Once you lock your triage you can't go back and change it.</li>
       <li>Answers on a ticket lock when you press Submit and solve.</li>
       <li>You can work tickets in any order, but we'll see the order you chose.</li>
       <li>Tickets you don't reach aren't scored, so keep moving. When time runs out, the exercise ends.</li>
       <li>Use the <b>Order lookup</b>, <b>Policies</b>, <b>Trade</b> and <b>FAQ</b> tabs beside every ticket. Customers sometimes get details wrong.</li></ul></section>
-    <section class="panel"><h3><span class="num">03</span>Rules of engagement</h3>
+    <section class="panel"><h3>Rules to follow</h3>
      <ul><li><b>Rich Till is your escalation point.</b> He approves refunds, credits and free reprints (with Finance), and handles privacy requests, difficult customers and outages.</li>
       <li><b>Product safety:</b> escalate to Jamie Hassard straight away. Don't give medical or technical advice. Tell the customer to stop using the product and keep it.</li>
       <li><b>Media or legal enquiries:</b> forward to Mel Liu. Agents never comment.</li>
@@ -1234,13 +1231,13 @@ function briefView(){
       <li><b>Help Center FAQ:</b> the FAQ tab beside every ticket has our dispatch times, shipping, returns, cancellations and login help. Use it.</li>
       <li><b>Help Center:</b> link an article when it answers the question, for example How to Order Online or Artwork approval process.</li>
       <li><b>Tone:</b> professional but casual. Use the customer's first name.</li></ul></section>
-    <section class="panel"><h3><span class="num">04</span>Service levels (SLAs)</h3>
+    <section class="panel"><h3>Service levels (SLAs)</h3>
      <p class="muted">How quickly each priority must get a first reply and be resolved. Sales quotes run on a tighter first-reply target.</p>
      <div class="scroll"><table class="sla"><tr><th></th><th>Urgent</th><th>High</th><th>Normal</th><th>Low</th></tr>
       <tr><td>First reply</td><td>1h</td><td>6h</td><td>24h</td><td>48h</td></tr>
       <tr><td>Sales quote first reply</td><td>30m</td><td>2h</td><td>4h</td><td>8h</td></tr>
       <tr><td>Total resolution</td><td>4h</td><td>12h</td><td>72h</td><td>100h</td></tr></table></div></section>
-    <section class="panel wide"><h3><span class="num">05</span>How you'll be scored</h3>
+    <section class="panel wide"><h3>How you'll be scored</h3>
      <p class="muted">Your score is out of 100, made up of four parts. Your written replies are then read by the assessor.</p>
      <div class="scroll"><table class="sla"><tr><th>Part</th><th>Points</th><th>What earns them</th></tr>
       <tr><td><b>Prioritisation</b></td><td>30</td><td>The order you put the queue in, and the priority you give each ticket.</td></tr>
