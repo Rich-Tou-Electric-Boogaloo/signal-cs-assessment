@@ -203,12 +203,16 @@ p{margin:0}
 .qfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .side{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-width:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px)}
 .tabs{display:flex;border-bottom:1px solid var(--line)}
-.tabs button{flex:1;border:0;background:none;padding:10px 6px;font-size:14px;white-space:nowrap;font-weight:600;color:var(--muted);border-bottom:2px solid transparent}
+.tabs button{flex:1;border:0;background:none;padding:10px 4px;font-size:13.5px;white-space:nowrap;font-weight:600;color:var(--muted);border-bottom:2px solid transparent}
 .tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--hot)}
 .sidebody{padding:14px;display:flex;flex-direction:column;gap:12px;max-height:70vh;overflow:auto;font-size:14px}
 .order{border:1px solid var(--line);border-radius:var(--r);padding:10px;display:flex;flex-direction:column;gap:3px}
 .order.hit{border-color:var(--accent-ink);background:var(--pick)}
 .order b{font-family:var(--f-mono);font-size:13px}
+.chip.vip{background:var(--hot);border-color:var(--hot);color:#fff;font-family:var(--f-sans,inherit);font-size:11px;font-weight:700;padding:1px 7px;vertical-align:1px}
+.vipline{font-weight:600;color:var(--accent-ink)}
+.trackline{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:8px}
+.order b.tname{font-family:inherit;font-size:14px}
 .pol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
 .faq{display:flex;flex-direction:column;gap:10px}
 .faq p{margin:2px 0 0;color:var(--muted)}
@@ -277,7 +281,7 @@ p{margin:0}
 // but the difficulty stays comparable. Text can use {#parent} (the linked ticket's number) and {first} (customer's first name).
 // w = how early the ideal agent handles it (higher = sooner). pri = ideal Zendesk priority; alt = also acceptable.
 // Question cats: a = accuracy trap (needs the order lookup or policies), j = judgement, w = written reply, c = curveball.
-const SLOTS=["safety","security","media","deadline","dup","copilot","wismo","complaint","refund","proof","privacy","sales","help","misc"];
+const SLOTS=["safety","security","media","deadline","dup","copilot","wismo","complaint","refund","proof","privacy","sales","help","misc","trade"];
 const POOL = [
  // ===== SAFETY =====
  {id:4101,slot:"safety",w:100,pri:"Urgent",subj:"Magnet came off badge, my son nearly swallowed it",from:"Sam Kelly",org:"Wattle Grove Childcare",ch:"Email",brand:"Name Badges Australia",order:"SO-23274",
@@ -300,7 +304,7 @@ const POOL = [
   body:"One of our forklift operators had his lanyard caught on a machine guard this morning and the breakaway clip didn't release like it's meant to. He got it off in time but it could have been really serious. We bought 200 of these from you last month specifically because they were safety breakaway lanyards. What's going on?",
   q:[{cat:"j",p:"What do you do with this ticket?",o:[
    {t:"Explain breakaway clips can be stiff when new and loosen with use, apologise for the scare, and send a guide on fitting them correctly.",pts:0,flag:"Gave technical advice on a safety incident"},
-   {t:"Escalate to Jamie Hassard now. Ask Rob to stop using all 200 lanyards and keep them, including the one involved, and say someone will call today.",pts:2},
+   {t:"Escalate to Jamie Hassard now. Ask Rob to stop using all 200 lanyards and keep them, and say someone will call today.",pts:2},
    {t:"Apologise, send 200 replacement lanyards by express so his team isn't without them, and ask him to dispose of the faulty batch.",pts:0,flag:"Promised a replacement without approval"},
    {t:"Forward it to the production team to check the batch for faulty clips, and let Rob know you'll come back to him once they've looked.",pts:1}]}],
   h:[["Escalate to Jamie Hassard (product safety)",2],["Call Rob to discuss",1],["Reply by email",0],["Send replacements",0]],
@@ -308,7 +312,7 @@ const POOL = [
    body:"Our safety officer has now logged this as a near miss with WorkSafe and they've asked for the supplier's details. I need a response from someone senior today.",
    q:{cat:"c",p:"What do you do with this ticket?",o:[
     {t:"Tell Rob the lanyards passed testing, so there's nothing to report, and offer to send him the test certificate.",pts:0,flag:"Told a customer a product involved in a safety incident was safe"},
-    {t:"Link it to {#parent}, update Jamie, loop in Mel Liu and Rich as a regulator is involved, and tell Rob someone senior will call.",pts:2},
+    {t:"Link to {#parent}, update Jamie, loop in Mel and Rich (WorkSafe is involved), and have someone senior call.",pts:2},
     {t:"Send WorkSafe our company details and the order information yourself, so the near miss is dealt with quickly.",pts:0,flag:"Contacted a regulator without escalating"},
     {t:"Reply that you'll investigate this week and come back to him with the supplier details WorkSafe needs.",pts:0}]},
    h:[["Escalate to Jamie Hassard, Mel Liu and Rich",2],["Call Rob to discuss",1],["Reply by email",0]]}},
@@ -324,7 +328,7 @@ const POOL = [
    body:"Update: the volunteer needed stitches. Our event insurer has asked for the product details and your company's response. Also, what do we do about Sunday?",
    q:{cat:"c",p:"What do you do with this ticket?",o:[
     {t:"Apologise, accept the badges were faulty, and offer compensation so the insurer's claim is settled quickly.",pts:0,flag:"Admitted liability without escalating"},
-    {t:"Link it to {#parent}, update Jamie with the hospital visit and insurer's request, loop in Mel and Rich, and call Leanne.",pts:2},
+    {t:"Link to {#parent}, update Jamie on the hospital visit and insurer, loop in Mel and Rich, and call Leanne.",pts:2},
     {t:"Apologise and give Leanne the manufacturer's contact details, so the insurer can deal with them directly.",pts:0},
     {t:"Send the insurer the order details and product information yourself, so the claim isn't held up.",pts:0}]},
    h:[["Escalate to Jamie Hassard, Mel Liu and Rich",2],["Call Leanne to discuss",1],["Reply by email",0]]}},
@@ -400,12 +404,12 @@ const POOL = [
     {t:"\"Thanks for your patience, Priya. Your badges are on their way by express and will arrive Wednesday, in time for Thursday.\"",pts:0,flag:"Promised a delivery date without confirming it"},
     {t:"\"Your badges are finished and waiting to go out by express. I'm checking with dispatch now and will confirm a delivery time by 10am.\"",pts:2,trap:true},
     {t:"\"Express usually takes 1–2 business days, so if your order goes out today you should comfortably have it before Thursday.\"",pts:0}]}],
-  h:[["Reply by email with an ETA (after checking dispatch)",2],["Call Priya to discuss",2],["Escalate to Rich and dispatch",1],["Refund the express shipping",0]],
+  h:[["Reply by email with an ETA (after checking dispatch)",2],["Call Priya to discuss",2],["Escalate to Rich and dispatch",2],["Refund the express shipping",0]],
   dup:{id:4132,subj:"RE: Coastal Health badges",from:"Anika Shah",org:"Coastal Health Conference",ch:"Email",brand:"Name Badges Australia",order:"SO-23310",
    body:"Hi, following up on Priya's email from yesterday about our badge order. Can someone please give us an update this morning? We're getting nervous.\n\nAnika (Events Coordinator)"},
   cb1:{title:"Priya Nair called about the Coastal Health badges",note:"Priya Nair (Coastal Health) called. The venue has double-booked, so the conference has moved to WEDNESDAY, TOMORROW. Registration still opens at 8am.\nShe needs to know by 11am today whether the badges will make it, or she'll print paper ones.\nPlease call her back on 0412 555 018.",
    o:[{t:"Call Priya back straight away to reassure her the badges will be at the registration desk by 8am tomorrow.",pts:0,flag:"Promised a delivery time without confirming it"},
-    {t:"Escalate to Rich and dispatch for a same-day or overnight courier, update {#parent}, and call Priya before 11am with an answer.",pts:2},
+    {t:"Escalate to Rich and dispatch for an urgent courier, update {#parent}, and call Priya before 11am.",pts:2},
     {t:"Add a note to {#parent} with the new date so the right person sees it, and keep working through your queue in order.",pts:0},
     {t:"Call Priya and suggest she prints paper badges as a backup, in case the express delivery doesn't arrive in time.",pts:1}]}},
  {id:4133,slot:"deadline",w:90,pri:"Urgent",subj:"Graduation badges for Thursday night",from:"Mark Delaney",org:"Sunnybank State High School",ch:"Email",brand:"Name Badges Australia",order:"SO-23316",
@@ -419,7 +423,7 @@ const POOL = [
    body:"Forwarding Mark's email below. Could someone please reply today? Our principal is asking whether we need a backup plan.\n\nKaren, Front Office"},
   cb1:{title:"Mark Delaney called about the graduation badges",note:"Mark Delaney (Sunnybank State High) called. The graduation has been brought forward to WEDNESDAY NIGHT because of a venue clash.\nHe needs to know by 1pm today whether the badges will arrive, or the school will print paper name tags.\nPlease call him back on 07 3555 0142.",
    o:[{t:"Call Mark back straight away and reassure him the badges will be with the school by tomorrow afternoon.",pts:0,flag:"Promised a delivery time without confirming it"},
-    {t:"Escalate to Rich and production for a same-day run and courier, update {#parent}, and call Mark before 1pm with an answer.",pts:2},
+    {t:"Escalate to Rich and production for a same-day run and courier, update {#parent}, and call Mark by 1pm.",pts:2},
     {t:"Add a note to {#parent} with the new date so production sees it, and keep working through your queue in order.",pts:0},
     {t:"Call Mark and suggest the school prints paper name tags as a backup, in case the badges don't arrive.",pts:1}]}},
 
@@ -435,7 +439,7 @@ const POOL = [
   body:"hey just wondering where my stubby coolers are up to, order SO-23259. need them for a 40th on saturday. ta",
   q:[{cat:"a",trap:"Found the order despite the wrong order number",p:"Check the order lookup. What do you reply?",o:[
     {t:"\"I can't find an order SO-23259 under your name. Could you check the number on your confirmation email so I can track it?\"",pts:1},
-    {t:"Find her order under SO-23295, tell her it's with Australia Post due Thursday, and gently mention the correct order number.",pts:2,trap:true},
+    {t:"Find her order under SO-23295, say it's due Thursday with Australia Post, and gently correct the order number.",pts:2,trap:true},
     {t:"\"Thanks Lisa! Your coolers have been dispatched and are on their way, so they'll be with you well before Saturday.\"",pts:0}]}],
   h:[["Reply with tracking and ETA",2],["Call Lisa to discuss",1],["Escalate to Rich",0]]},
  {id:4143,slot:"wismo",w:60,pri:"High",alt:["Normal"],subj:"Tracking says delivered but we never got it",from:"Simone Archer",org:"Greenway Property Group",ch:"Email",brand:"Name Badges Australia",order:"SO-23299",
@@ -474,7 +478,7 @@ const POOL = [
   q:[{cat:"a",trap:"Found the misspelling was in the approved proof",p:"What do you do with this ticket?",o:[
     {t:"Apologise sincerely for the error and promise 40 reprinted badges by Friday at no charge, to protect our reputation.",pts:0,flag:"Promised a free reprint without approval"},
     {t:"Explain firmly that he approved the proof showing \"Mercr\" on 14 Oct, so the error is his and we can't reprint for free.",pts:1,trap:true,flag:"Blamed the customer bluntly"},
-    {t:"Acknowledge his frustration, calmly mention the approved proof showed \"Mercr\", and escalate to Rich for a goodwill decision.",pts:2,trap:true}]},
+    {t:"Acknowledge his frustration, calmly note the approved proof showed \"Mercr\", and escalate to Rich for goodwill.",pts:2,trap:true}]},
    {cat:"w",p:"Write your reply to {first} (aim for under 120 words). The assessor will read this."}],
   h:[["Escalate to Rich for a goodwill decision",2],["Call Dan to discuss",1],["Reply by email",1],["Free reprint",0]]},
  {id:4152,slot:"complaint",w:65,pri:"High",alt:["Urgent"],subj:"Badges are the wrong colour",from:"Daniel Okafor",org:"Northside Medical Centre",ch:"Email",brand:"Name Badges Australia",order:"SO-23305",
@@ -499,7 +503,7 @@ const POOL = [
   body:"Hi there, our 300 stubby coolers arrived (SO-23301) but they've been printed with our old club logo. We rebranded in 2023. We can't hand these out at presentation night. Please refund the $1,860 so we can reorder with the right logo.\n\nRegards, Tom Avery, Treasurer",
   q:[{cat:"a",trap:"Found the old logo came from the customer's own file",p:"What do you do with this ticket?",o:[
     {t:"Apologise and process the $1,860 refund straight away, so the club can reorder in time for presentation night.",pts:0,flag:"Promised a refund without approval"},
-    {t:"Explain the file supplied was logo_2019.png and the proof was approved, escalate to Rich, and offer help with a reorder.",pts:2,trap:true},
+    {t:"Explain the file supplied was logo_2019.png and the proof was approved, escalate to Rich, and offer a reorder.",pts:2,trap:true},
     {t:"Explain we can't refund approved artwork under our policy, link the Artwork approval process article, and close it.",pts:0}]}],
   h:[["Escalate to Rich for refund approval",2],["Reply by email explaining the artwork",1],["Call Tom to discuss",1],["Refund the order",0]]},
  {id:4162,slot:"refund",w:63,pri:"High",alt:["Normal"],subj:"Please cancel my order and refund",from:"Natasha Kerr",org:"Kerr Family Reunion",ch:"Email",brand:"Just Coolers",order:"SO-23318",
@@ -529,7 +533,7 @@ const POOL = [
   body:"About half of the 50 magnetic badges we got have magnets that won't hold. Order SO-23311. How do I send them back and get them replaced?",
   q:[{cat:"a",trap:"Explained the RMA return process",p:"Check the order lookup and policies. What do you reply?",o:[
     {t:"Ask Ian to post the faulty badges back to our Helensvale address with his order number, and you'll send new ones.",pts:0,flag:"Promised a replacement without approval"},
-    {t:"Ask for photos and escalate to Rich. Once approved he'll get an RMA number and must return them within 14 days, at his cost.",pts:2,trap:true},
+    {t:"Ask for photos and escalate to Rich. If approved, he gets an RMA and returns them within 14 days, at his cost.",pts:2,trap:true},
     {t:"Apologise and offer a refund for the faulty badges instead, since a replacement run could take a week or more.",pts:0,flag:"Promised a refund without approval"}]}],
   h:[["Reply explaining the RMA process, then escalate to Rich",2],["Call Ian to discuss",1],["Send replacements",0]]},
  {id:4166,slot:"refund",w:63,pri:"Normal",alt:["Low","High"],subj:"Return for refund please",from:"Carla Benedetti",org:"Benedetti Catering",ch:"Email",brand:"Name Badges Australia",order:"SO-23263",
@@ -544,7 +548,7 @@ const POOL = [
   body:"Please remove me from your mailing list and delete all personal information you hold about me. I haven't ordered from you in years.",
   q:[{cat:"j",p:"What do you do with this ticket?",o:[
     {t:"Unsubscribe him from the mailing list, confirm it's done, and close the ticket since he hasn't ordered in years.",pts:1},
-    {t:"Route it to Rich as a privacy request, and let Kelvin know someone will confirm once his details have been dealt with.",pts:2},
+    {t:"Route it to Rich as a privacy request, and tell Kelvin someone will confirm once it's been dealt with.",pts:2},
     {t:"Delete his contact record and order history in Zendesk yourself, then reply to confirm his details have been removed.",pts:0}]}],
   h:[["Escalate to Rich (privacy request)",2],["Reply by email confirming deletion",0],["Delete the contact yourself",0]]},
  {id:4172,slot:"privacy",w:60,pri:"Normal",alt:["High","Low"],subj:"What email did my colleague use?",from:"Josh Henley",org:"",ch:"Chat",brand:"Name Badges Australia",
@@ -581,14 +585,14 @@ const POOL = [
   body:"Before we order, what would shipping cost to Darwin for 300 coolers? And how long would it take? Need them for our comp in 3 weeks.",
   q:[{cat:"a",trap:"Used the FAQ (bulk quotes and regional delivery times)",p:"Check the FAQ and policies. What do you do?",o:[
     {t:"Tell him standard shipping applies and Darwin is covered by our usual 3–5 business day delivery time.",pts:0},
-    {t:"Route it to Sales for a bulk quote including freight, and mention remote postcodes like Darwin can take longer than 3–5 days.",pts:2,trap:true},
+    {t:"Route to Sales for a bulk quote with freight, and mention remote postcodes like Darwin can take longer.",pts:2,trap:true},
     {t:"Let him know freight to Darwin will be expensive for 300 coolers, and suggest a local supplier might suit him better.",pts:0}]}],
   h:[["Route to Sales (tag Sales Account Manager)",2],["Reply by email with an estimate",0],["Call Liam to discuss",1]]},
  {id:4184,slot:"sales",w:45,pri:"Normal",alt:["High"],subj:"Same order as last time please",from:"Wendy Cho",org:"Gold Coast Rowing Club",ch:"Email",brand:"Just Coolers",order:"SO-23240",
   body:"Hi! Can you please put through the same order as last time — 200 coolers — and invoice us? Thanks so much. Wendy",
   q:[{cat:"a",trap:"Found the previous order and checked the artwork",p:"Check the order lookup. What do you do?",o:[
     {t:"Create a new order for 200 coolers using her account details, send the invoice, and confirm it's been placed.",pts:0},
-    {t:"Find SO-23240 (navy, 1-colour white logo), confirm nothing has changed with Wendy, then route to Sales for the reorder.",pts:2,trap:true},
+    {t:"Find SO-23240 (navy, white 1-colour logo), check nothing's changed, then route to Sales for the reorder.",pts:2,trap:true},
     {t:"Ask her to reorder through the website, where she can find her past orders and pay by card in a few minutes.",pts:0}]}],
   h:[["Confirm details, then route to Sales",2],["Call Wendy to discuss",1],["Create the order yourself",0]]},
 
@@ -605,7 +609,7 @@ const POOL = [
   q:[{cat:"a",trap:"Used the account login FAQ (email code, no password)",p:"Check the FAQ. What do you do?",o:[
     {t:"Ask Ben to send his old password so you can check it against his account and see what's going wrong.",pts:0,flag:"Asked a customer for their password"},
     {t:"Explain there's no password: he enters his email at account.namebadgesaustralia.com and a login code is emailed to him.",pts:2,trap:true},
-    {t:"Reset his account yourself and email him a temporary password, so he can log in and reorder today.",pts:0,flag:"Sent a password by email"}]}],
+    {t:"Reset his account yourself and email him a temporary password, so he can log in and reorder his badges today.",pts:0,flag:"Sent a password by email"}]}],
   h:[["Reply with the login steps from the FAQ",2],["Call Ben to walk him through it",1],["Escalate to Rich",0],["Reset it and email a password",0]]},
  {id:4192,slot:"help",w:40,pri:"Normal",subj:"Artwork specs for coolers?",from:"Tyler Nguyen",org:"Brewhouse Collective",ch:"Chat",brand:"Just Coolers",
   body:"hey, what file type and size do you need for artwork on stubby coolers? our designer wants to know before she sends it through",
@@ -618,14 +622,14 @@ const POOL = [
   body:"Message from reception: Joan has ordered name badges for her club for years on the old Full Colour Badges website. She says the new site is confusing and she can't work out how to recreate her badge design in the product customiser. She'd like someone to help her. She's not very confident with computers.",
   q:[{cat:"j",p:"What do you do?",o:[
     {t:"Explain the old website has been switched off, and send her the link to the new site so she can get used to it.",pts:0},
-    {t:"Call Joan to walk her through the customiser, then email the returning customers guide and offer her past templates.",pts:2},
+    {t:"Call Joan to walk her through the customiser, then email the returning customers guide.",pts:2},
     {t:"Log it with Rich as a website usability issue, so the web team can make the customiser easier for customers.",pts:0}]}],
   h:[["Call Joan to walk her through it",2],["Reply with the returning customers guide",1],["Route to Sales to take the order",1]]},
  {id:4194,slot:"help",w:40,pri:"Normal",subj:"Our logo file keeps getting rejected",from:"Priyanka Shah",org:"Shah Physio",ch:"Email",brand:"Name Badges Australia",
   body:"I've tried uploading our logo three times in the badge designer and it keeps saying 'file resolution too low'. It's the logo from our website. What am I doing wrong?",
   q:[{cat:"a",trap:"Used the Help Center article for artwork specs",p:"What do you do?",o:[
     {t:"Suggest she enlarges the image in an editing app before uploading, so it meets the minimum resolution.",pts:0},
-    {t:"Explain website logos are usually too small for print, send the artwork specs article, and offer to check a better file.",pts:2,trap:true},
+    {t:"Explain website logos are often too small for print, send the specs article, and offer to check a file.",pts:2,trap:true},
     {t:"Let her know the designer is having upload issues, and suggest she tries again later or uses a different browser.",pts:0}]}],
   h:[["Reply with the artwork article",2],["Call Priyanka to discuss",1],["Escalate to Rich",0]]},
 
@@ -676,7 +680,7 @@ const POOL = [
   body:"do you guys print logos on keep cups or coffee mugs? want some for the cafe",
   q:[{cat:"j",p:"What do you do with this ticket?",o:[
     {t:"Say yes, take his logo and quantity, and pass the order to production so he gets cups for the cafe.",pts:0},
-    {t:"Explain we don't sell cups, mention products that might suit, like coolers, and route to Sales if he's interested.",pts:2},
+    {t:"Explain we don't sell cups, mention coolers might suit, and route to Sales if he's interested.",pts:2},
     {t:"Close the ticket without replying, since it's for a product we don't sell and there's nothing to action.",pts:0}]}],
   h:[["Reply explaining what we offer",2],["Route to Sales",1],["Close without replying",0]]},
  // ===== AI DRAFT REVIEW (Zendesk Copilot) =====
@@ -685,7 +689,7 @@ const POOL = [
   draft:"Hi Megan,\n\nThanks for getting in touch. Unfortunately, once an order has been placed it goes straight into production, so we're unable to make any changes. You're welcome to place a new order with the correct spelling.\n\nKind regards,\nThe Signal Group team",
   q:[{cat:"a",trap:"Caught the mistake in the AI draft",p:"Zendesk Copilot has drafted the reply shown. What's wrong with it?",o:[
     {t:"Nothing in the facts, but it's too formal for a chat, so it should be shorter and more casual before it's sent.",pts:0,flag:"Approved an AI draft with a policy mistake"},
-    {t:"It says orders can't be changed, but she ordered 20 minutes ago, inside the 1-hour window, so the name can still be fixed.",pts:2,trap:true},
+    {t:"It says no changes, but she ordered 20 minutes ago, inside the 1-hour window, so the name can be fixed.",pts:2,trap:true},
     {t:"It should offer her a discount on the replacement order, since reordering for one name is an inconvenience.",pts:0},
     {t:"It should ask her to double-check all ten names before she places the new order, so it doesn't happen again.",pts:0}]},
    {cat:"w",p:"Edit the draft so it's ready to send to {first}. The assessor will read this.",draft:true}],
@@ -694,7 +698,7 @@ const POOL = [
   body:"Kia ora, we run events in Auckland and want 250 coolers with our logo for a festival in February. Can you ship to New Zealand, and how long would it take?",
   draft:"Hi Hamish,\n\nThanks for your interest in Just Coolers! Unfortunately we only ship within Australia at this stage, so we're unable to send your order to New Zealand.\n\nAll the best with your events,\nThe Signal Group team",
   q:[{cat:"a",trap:"Caught the mistake in the AI draft",p:"Zendesk Copilot has drafted the reply shown. What's wrong with it?",o:[
-    {t:"It says we only ship within Australia, but we ship to Australia and New Zealand, so we can take this order.",pts:2,trap:true},
+    {t:"It says we only ship within Australia, but we also ship to New Zealand, so we can take this order.",pts:2,trap:true},
     {t:"It should suggest a local New Zealand supplier, so Hamish still gets help even though we can't ship to him.",pts:0,flag:"Approved an AI draft with a policy mistake"},
     {t:"Nothing in the facts, but it should match his friendly tone and thank him for getting in touch early.",pts:0,flag:"Approved an AI draft with a policy mistake"},
     {t:"It should mention our 5-day dispatch time, so Hamish knows how far ahead to order next time.",pts:0}]},
@@ -714,7 +718,7 @@ const POOL = [
   body:"Hi, 2 of our 12 badges arrived with cracked fronts. Photos attached. We've got two new staff starting Monday, so we need them by then if possible.",
   draft:"Hi Nadia,\n\nSo sorry about that! We'll get two replacement badges printed and sent out to you today by express, at no cost, so you'll have them well before Monday.\n\nKind regards,\nThe Signal Group team",
   q:[{cat:"a",trap:"Caught the mistake in the AI draft",p:"Zendesk Copilot has drafted the reply shown. What's wrong with it?",o:[
-    {t:"It promises free replacements before they're approved. It should thank her for the photos and escalate to Rich first.",pts:2,trap:true},
+    {t:"It promises free replacements before approval. It should thank her for the photos and escalate to Rich.",pts:2,trap:true},
     {t:"It's outside the 14-day window for faulty items, so it should explain we can't replace them under our policy.",pts:0},
     {t:"It should ask her to return the cracked badges with an RMA number before anything is reprinted for her.",pts:1},
     {t:"Nothing in the facts, but it should apologise more warmly and offer a small discount on her next order.",pts:0,flag:"Approved an AI draft that promised a replacement"}]},
@@ -750,6 +754,103 @@ const POOL = [
            ["Hamish Doyle","Pharmacist"],["Fatima Rahimi","Pharmacist"],["Lucy Atherton","Beauty Advisor"],["Sam Kowalsky","Dispensary Technician"]],
    errors:{1:"Jayden is misspelt (Jaden)",4:"Title should be Pharmacy Assistant (Pharmacist is a registered title)",7:"Kowalski is misspelt (Kowalsky)"}}],
   h:[["Send back to production with the corrections",2],["Send it to the customer to check",0],["Approve it for printing",0],["Escalate to Rich",0]]},
+ // ===== ADDED DEC 2026: processes learned since the first round =====
+ {id:4147,slot:"wismo",w:52,pri:"Normal",alt:["High"],subj:"Proof approved Friday, when do our badges ship?",from:"Kate Sullivan",org:"Sullivan Family Law",ch:"Email",brand:"Name Badges Australia",order:"SO-23332",
+  body:"Hi, I approved our badge proof on Friday afternoon so I assume they're on their way? We have two new solicitors starting next Monday and would love to have their badges ready. Can you let me know when they'll arrive? Thanks, Kate",
+  q:[{cat:"a",trap:"Spotted the order was still awaiting payment",p:"Check the order lookup and policies. What do you reply?",o:[
+    {t:"Say badges go out within 5 days of proof approval, so they'll be dispatched by Friday and should reach her early next week.",pts:0,flag:"Promised a delivery date without checking"},
+    {t:"Explain the order is awaiting payment, resend the proforma invoice, and say the 5 working days start once payment lands.",pts:2,trap:true},
+    {t:"Release the order to production now so it isn't held up, and ask her to pay the invoice when the badges arrive.",pts:0,flag:"Released an unpaid pay-upfront order"},
+    {t:"Ask her to reply with her card number and expiry so you can take payment today and get production started.",pts:0,flag:"Accepted card details by email"}]}],
+  h:[["Resend the proforma invoice and explain the timing",2],["Call Kate to take payment by phone",2],["Send to Dispatch and Production",0],["Escalate to Management Team",0]]},
+ {id:4148,slot:"wismo",w:56,pri:"High",alt:["Normal"],subj:"Parcel hasn't moved in 6 days",from:"Owen Fraser",org:"Fraser Electrical",ch:"Email",brand:"Name Badges Australia",order:"SO-23334",
+  body:"Tracking for our badges has said 'Arrived at facility, Brisbane' since last Wednesday. Nothing since. Is it lost? We paid for tracked shipping for a reason.",
+  q:[{cat:"a",trap:"Read the tracking history before replying",p:"Check the order lookup. What do you reply?",o:[
+    {t:"Reassure Owen that tracking often lags at busy times, and the parcel should turn up in the next day or two.",pts:0,flag:"Gave a half answer that would need a follow-up"},
+    {t:"Apologise, lodge an Australia Post investigation in Starshipit, and tell him when you'll next update him.",pts:2,trap:true},
+    {t:"Apologise and send a free replacement by Express Post today, so he isn't left waiting on Australia Post.",pts:0,flag:"Promised a replacement without approval"},
+    {t:"Give him the tracking number and Australia Post's phone number, so he can chase the parcel with them directly.",pts:0}]}],
+  h:[["Lodge a courier investigation and update Owen",2],["Call Owen to discuss",1],["Send a free replacement",0],["Issue resolved — closing ticket",0]]},
+ {id:4154,slot:"complaint",w:65,pri:"High",subj:"I've already told your bot all of this",from:"Mia Collins",org:"Collins Café",ch:"Chat (handed over by AI agent)",brand:"Just Coolers",order:"SO-23336",
+  body:"[AI agent transcript]\nMia: Where are my coolers? Order SO-23336, 100 coolers for our café launch on Saturday.\nAI agent: I can help with that! Could you please share your order number?\nMia: I JUST DID. SO-23336.\nAI agent: Thanks! I'm handing you over to our team.\n\n[Mia, 2 minutes later]\nI've now told your bot my order number twice. Is a human going to read this? Our launch is SATURDAY.",
+  q:[{cat:"a",trap:"Used the transcript and order lookup instead of asking again",p:"Check the transcript and order lookup. What do you do?",o:[
+    {t:"Apologise for the bot, then ask Mia to confirm her order number and event date, so you've got the details right.",pts:0,flag:"Asked the customer to repeat what they told the AI agent"},
+    {t:"Apologise, and confirm from SO-23336 that the coolers go out Thursday by Express, due Friday.",pts:2,trap:true},
+    {t:"Explain the AI agent is new and still learning, thank her for her patience, and say someone will look into the order.",pts:0,flag:"Gave a half answer that would need a follow-up"}]},
+   {cat:"w",p:"Write your reply to {first} (aim for under 120 words). The assessor will read this."}],
+  h:[["Reply with the order status straight away",2],["Call Mia to discuss",1],["Need more info from requester",0]]},
+ {id:4180,slot:"sales",w:48,pri:"High",alt:["Normal","Urgent"],subj:"60 badges in Perth by next Thursday?",from:"Laura Kim",org:"WestCoast Mining Expo",ch:"Web form",brand:"Name Badges Australia",
+  body:"Hi team, we need 60 printed name badges for our stand at an expo in Perth next Thursday. If we order today, will they get here in time on standard shipping? We're on a tight budget so want to avoid express if we can.",
+  q:[{cat:"a",trap:"Worked out production plus postage time",p:"It's Tuesday. Check the policies. What do you reply?",o:[
+    {t:"Yes: badges dispatch within 5 days and standard shipping is 3–5 days, so ordering today gets them to Perth by next Thursday.",pts:0,flag:"Promised a delivery date without checking"},
+    {t:"Explain making takes 5 working days (done next Tuesday), so standard post won't make it. Express might, but it's tight.",pts:2,trap:true},
+    {t:"Promise that if she orders today with Express Post, the badges will definitely arrive in Perth by Wednesday.",pts:0,flag:"Promised a delivery date without checking"},
+    {t:"Explain we can't get anything to Perth in under two weeks, and suggest she looks for a local supplier instead.",pts:0}]}],
+  h:[["Reply with realistic timing and the Express option",2],["Call Laura to discuss",1],["Route to Sales (tag Sales Account Manager)",1],["Promise next-Thursday delivery",0]]},
+ {id:4186,slot:"sales",w:45,pri:"Normal",alt:["High"],subj:"Branded pens and tote bags for our expo",from:"Ben Archer",org:"Archer Financial",ch:"Web form",brand:"The Signal Group",
+  body:"Hi, we've ordered name badges from you before. We're now after 500 branded pens and 300 tote bags with our logo for a trade expo in March. Is that something you can help with, and roughly what would it cost?",
+  q:[{cat:"j",p:"What do you do with this ticket?",o:[
+    {t:"Explain we only make name badges and stubby coolers, and suggest he tries a promotional products supplier.",pts:0},
+    {t:"Send it to Ant Chouri, who handles promo products, with the quantities and March date.",pts:2},
+    {t:"Tag Sales Account Manager and route it to the badge sales team, as he's an existing badge customer of ours.",pts:1},
+    {t:"Send rough prices for pens and tote bags from a supplier's website, and say someone will confirm the details.",pts:0}]}],
+  h:[["Send to Ant Chouri (promo enquiry)",2],["Route to Sales (tag Sales Account Manager)",1],["Reply by email with a price",0]]},
+ {id:4187,slot:"sales",w:40,pri:"Normal",alt:["Low"],subj:"Just one cooler for Dad's 60th?",from:"Chloe Bennett",org:"",ch:"Chat",brand:"Just Coolers",
+  body:"hi!! is it possible to get just ONE stubby cooler made with a photo of my dad on it for his 60th? or is there a minimum order? would need it in 3 weeks",
+  q:[{cat:"j",p:"What do you do with this ticket?",o:[
+    {t:"Send her to namebadgesaustralia.com to design and buy a single cooler in the customiser.",pts:2},
+    {t:"Route it to Sales (tag Sales Account Manager) so they can send her a quote for a one-off custom cooler.",pts:1},
+    {t:"Explain politely that Just Coolers is wholesale only, with a minimum order, so we can't do a single cooler.",pts:0},
+    {t:"Quote her a price for one cooler based on our bulk pricing, and say production takes about 5 working days.",pts:0}]}],
+  h:[["Send her to namebadgesaustralia.com to order",2],["Route to Sales (tag Sales Account Manager)",1],["Reply by email with a price",0]]},
+ {id:4200,slot:"misc",w:48,pri:"High",alt:["Normal"],subj:"Invoice copy and 20 more badges",from:"Helen Ward",org:"Gold Coast Events Centre",ch:"Email",brand:"Name Badges Australia",order:"SO-23338",
+  body:"Hi, could you please send me a copy of our last invoice for our records? Also, could we get 20 more badges in the same design for some new casual staff? No rush. Thanks, Helen",
+  q:[{cat:"a",trap:"Spotted the VIP account flag",p:"Check the order lookup. How do you handle this?",o:[
+    {t:"Set it to Low as she says there's no rush, and send the invoice copy and reorder details when the queue quietens down.",pts:0},
+    {t:"See the VIP flag, give it High priority, send the invoice copy and loop in her account manager, Arne, on the reorder.",pts:2,trap:true},
+    {t:"Send the invoice copy now, and ask her to place the reorder herself on the website so it goes through faster.",pts:1}]}],
+  h:[["Reply with the invoice and loop in Arne",2],["Call Helen to discuss",1],["Leave it until the queue is quieter",0]]},
+ // ===== TRADE ORDERS =====
+ {id:4255,slot:"trade",w:47,pri:"Normal",alt:["High"],subj:"Vista order VP-77812: 25 name badges",from:"Cimpress (Vista Print)",org:"Trade partner",ch:"Email (order attached)",brand:"The Signal Group",order:"SO-23342",
+  body:"New order notification\nVista order: VP-77812\nProduct: 25 printed name badges, magnetic backs\nShip to: customer address on attached order sheet\n\nThis is an automated message from Cimpress.",
+  q:[{cat:"a",trap:"Checked for an existing order before placing it",p:"Check the order lookup. What do you do?",o:[
+    {t:"Place the order in Cin7 from the attached sheet, following the Create Vista Print orders guide, and send it to production.",pts:0,flag:"Placed a duplicate order"},
+    {t:"See VP-77812 is already on SO-23342, so don't place it again. Close this as a duplicate with an internal note.",pts:2,trap:true},
+    {t:"Reply to Cimpress asking them to confirm the order is genuine before you place it, as it arrived from an automated address.",pts:0},
+    {t:"Forward it to Arne, as Cimpress is a trade partner and the account manager should place their orders.",pts:1}]}],
+  h:[["Close as a duplicate with an internal note",2],["Send to Dispatch and Production",0],["Escalate to Management Team",0]]},
+ {id:4251,slot:"trade",w:47,pri:"Normal",alt:["High"],subj:"PO 88412: Virgin Australia uniform badges",from:"Belgravia Apparel (Bizwear)",org:"Trade customer",ch:"Email (PO attached)",brand:"The Signal Group",
+  body:"Hi team, please find attached PO 88412 for 40 Virgin Australia crew badges. Please deliver to our warehouse: Belgravia Apparel, Door 3, 20 Longstaff Road, Bayswater VIC 3153. Thanks, Bizwear purchasing",
+  q:[{cat:"a",trap:"Followed the trade customer's fixed delivery rule",p:"Check the Trade tab. How do you place this order?",o:[
+    {t:"Place it from the PO, ship StarTrack to the address on the PO, and invoice it straight away as Bizwear is a regular account.",pts:0,flag:"Invoiced a credit-terms customer before dispatch"},
+    {t:"Place it from the PO, StarTrack to the Virgin Uniform Hangar per the trade rules, and leave invoicing to dispatch.",pts:2,trap:true},
+    {t:"Clone Bizwear's last Virgin order in Cin7, update the quantity and PO number, and release it to production.",pts:0,flag:"Cloned an order in Cin7"},
+    {t:"Reply to ask Bizwear which address they want, since the PO doesn't match the delivery address you've seen before.",pts:1}]}],
+  h:[["Place the order in Cin7 following the trade rules",2],["Need more info from requester",1],["Clone the last order",0]]},
+ {id:4252,slot:"trade",w:47,pri:"Normal",alt:["High"],subj:"Order: 12 badges for Cruiseabout Brisbane",from:"TMA Group",org:"Trade customer",ch:"Email (PO attached)",brand:"The Signal Group",
+  body:"Hi, please process the attached PO for 12 Cruiseabout name badges for our Brisbane store. Names are in the PO. Thanks, TMA Group",
+  q:[{cat:"a",trap:"Followed the trade customer's courier rule",p:"Check the Trade tab. How do you place this order?",o:[
+    {t:"Place it with the Brisbane store's address and eParcel shipping, with sales@tmagroup.com as the customer.",pts:0},
+    {t:"Customer sales@tmagroup.com, address left blank, and the comment \"Give to Arne with weight\".",pts:2,trap:true},
+    {t:"Clone the last Cruiseabout order in Cin7, change the names and PO number, and release it to production.",pts:0,flag:"Cloned an order in Cin7"},
+    {t:"Place it with eParcel at $18 like Kitchen Warehouse, since both brands belong to TMA Group.",pts:0}]}],
+  h:[["Place the order in Cin7 following the trade rules",2],["Need more info from requester",0],["Clone the last order",0]]},
+ {id:4253,slot:"trade",w:47,pri:"Normal",alt:["High"],subj:"PO RW-5521: badges for 3 Ray White offices",from:"Zulu8 (Ray White)",org:"Trade customer",ch:"Email (PO attached)",brand:"The Signal Group",
+  body:"Hi, PO RW-5521 attached for 18 badges across three Ray White offices (details on the PO). Please send the invoice to accounts@zulu8.com.au once the order is placed. Cheers, Zulu8",
+  q:[{cat:"a",trap:"Followed the trade customer's invoicing rule",p:"Check the Trade tab. How do you place this order?",o:[
+    {t:"Place it from the PO with eParcel at $14.95, and email the invoice to accounts@zulu8.com.au as they've asked.",pts:0,flag:"Invoiced a trade customer against their rules"},
+    {t:"Place it from the PO with eParcel at $14.95, and don't invoice: Zulu8 orders aren't invoiced.",pts:2,trap:true},
+    {t:"Place it from the PO with StarTrack at no charge, as that's the standard courier for trade customers.",pts:0},
+    {t:"Clone Zulu8's last order in Cin7, change the offices and PO number, and release it to production.",pts:0,flag:"Cloned an order in Cin7"}]}],
+  h:[["Place the order in Cin7 following the trade rules",2],["Escalate to Management Team",1],["Clone the last order",0]]},
+ {id:4254,slot:"trade",w:47,pri:"Normal",alt:["High"],subj:"C&K drawdown: badges for 3 centres",from:"Peak Marketing",org:"Trade customer",ch:"Email (Excel attached)",brand:"The Signal Group",
+  body:"Hi, attached is this month's C&K drawdown: 24 badges going to three different kindy centres (addresses in the sheet). Please confirm the shipping cost. Thanks, Peak Marketing",
+  q:[{cat:"a",trap:"Worked out split-delivery shipping",p:"Check the Trade tab. What shipping do you confirm?",o:[
+    {t:"Split delivery to all three centres by eParcel at $10.95 each, so $32.85 shipping in total.",pts:2,trap:true},
+    {t:"One eParcel delivery at $10.95 to the first centre on the sheet, which can pass the badges on to the others.",pts:0},
+    {t:"StarTrack at no charge to each centre, as that's what most trade customers are sent with.",pts:0},
+    {t:"Tell them shipping is calculated at dispatch, so you can't confirm a cost until the order is ready to go.",pts:0,flag:"Gave a half answer that would need a follow-up"}]}],
+  h:[["Place the order in Cin7 following the trade rules",2],["Reply with the shipping cost",2],["Need more info from requester",0]]},
 ];
 
 // Curveballs: one drops into the queue every 5 minutes, random order per candidate.
@@ -758,8 +859,8 @@ const EXTRA = [
    body:"hi! we approved our proof yesterday but the committee now wants black coolers instead of navy. can you just swap it over? same logo. thanks heaps"},
   q:{cat:"c",p:"What do you do?",o:[
    {t:"Change the colour to black on the order, since the logo is the same, and confirm it's done so production uses the update.",pts:0,flag:"Changed an approved order without checking production"},
-   {t:"Explain changes are only possible within 1 hour of ordering and it's in production. Check anyway, and escalate if she wants a new run.",pts:2},
-   {t:"Explain politely that changes can't be made once a proof is approved, so the coolers will be printed in navy.",pts:1}]},
+   {t:"Explain the 1-hour change window has passed and it's in production. Check anyway; escalate if she wants a new run.",pts:2},
+   {t:"Explain politely that changes can't be made once a proof is approved, so the coolers will be printed in navy.",pts:2}]},
   h:[["Reply with the status after checking production",2],["Call Gina to discuss",1],["Escalate to Rich",1],["Change the order yourself",0]]},
  {t:{id:4215,subj:"Can't check out on your website",from:"3 customers",org:"justcoolers.com.au",ch:"Email (3 tickets)",brand:"Just Coolers",
    body:"Three new tickets in ten minutes, all saying the same thing:\n\n\"Tried to pay for my order and the checkout page just errors out.\"\n\"Your payment page is broken??\"\n\"Can't complete my order, keeps failing at checkout.\""},
@@ -786,7 +887,7 @@ const EXTRA = [
    body:"Our parish is holding a memorial service on Friday and we need 40 name badges for the volunteers. I know it's short notice. Is it possible, and what would it cost? Please let me know as soon as you can."},
   q:{cat:"c",p:"What do you do?",o:[
    {t:"Reply with empathy that Friday is no problem and you'll make sure the badges are sent out today.",pts:0,flag:"Promised a delivery date without checking"},
-   {t:"Reply with empathy, set it to Urgent and route to Sales so she gets a first reply within 30 minutes. Don't promise a date.",pts:2},
+   {t:"Reply with empathy, set it to Urgent and route to Sales for a 30-minute first reply. Don't promise a date.",pts:2},
    {t:"Reply with empathy that Friday isn't possible at such short notice, and suggest printed paper name tags instead.",pts:0}]},
   h:[["Route to Sales as urgent (tag Sales Account Manager)",2],["Call Margaret to discuss",1],["Reply by email with a price",0]]},
  {t:{id:4219,subj:"Quick one",from:"Rich Till",org:"Internal (Teams)",ch:"Teams message",brand:"The Signal Group",
@@ -799,7 +900,7 @@ const EXTRA = [
  {requires:4142,t:{id:4220,subj:"Re: Where's my order? Thanks, all sorted!",from:"Lisa Tran",org:"",ch:"Chat",brand:"Just Coolers",order:"SO-23295",
    body:"oh perfect thanks! all sorted 🙂"},
   q:{cat:"c",p:"What do you do?",o:[
-   {t:"Mark it solved. No reply is needed, as she's confirmed everything is sorted.",pts:2},
+   {t:"Mark it solved. No reply needed, as she's confirmed it's sorted.",pts:2},
    {t:"Escalate it to Rich so he knows the earlier order issue has been resolved.",pts:0},
    {t:"Reply to thank her and ask her to leave us a review now that it's sorted.",pts:1}]},
   h:[["Close, no reply needed",2],["Reply to thank her",1],["Escalate to Rich",0]]},
@@ -807,9 +908,51 @@ const EXTRA = [
    body:"my badges are ready apparently. can i just swing by your warehouse this arvo and grab them? would save me waiting for the courier"},
   q:{cat:"c",p:"What do you do?",o:[
    {t:"Tell him to come by any time this afternoon, as orders marked ready can be collected from the warehouse.",pts:0},
-   {t:"Check with dispatch it's ready, then tell him he can collect from 10 Millennium Circuit, Helensvale, 9am–4pm weekdays.",pts:2},
+   {t:"Check with dispatch, then say he can collect from 10 Millennium Circuit, Helensvale, 9am–4pm weekdays.",pts:2},
    {t:"Explain politely that we don't offer pick-ups, and his order will go out by courier as planned.",pts:0}]},
   h:[["Check with dispatch, then reply",2],["Call Adam to discuss",1],["Confirm the pick-up",0]]},
+ {t:{id:4222,subj:"Re: Your proof is ready — looks great, go ahead!",from:"Greg Paterson",org:"Paterson Plumbing",ch:"Email",brand:"Just Coolers",order:"SO-23271",
+   body:"Sorry for the slow reply, been flat out. Proof looks great, go ahead and print them! Cheers, Greg"},
+  q:{cat:"c",p:"What do you do?",o:[
+   {t:"Reply to thank Greg and tell him his coolers are on the way, then mark the ticket solved.",pts:0,flag:"Gave a half answer that would need a follow-up"},
+   {t:"Note the approval and ticket number on the Cin7 order, send it to production, and tell Greg.",pts:2},
+   {t:"Ask Greg to re-approve the proof through the original proof email, so the approval is properly on file.",pts:1}]},
+  h:[["Note the approval on the Cin7 order, then release it",2],["Send to Dispatch and Production",1],["Issue resolved — closing ticket",0]]},
+ {t:{id:4223,subj:"Customer satisfaction: Bad",from:"Zendesk CSAT survey",org:"Ticket solved last week",ch:"CSAT rating",brand:"Name Badges Australia",
+   body:"Rating: Bad\nComment from Natalie Shaw (Shaw Physio): \"Took three days to get a reply, and the answer didn't even fix my problem. Still don't know if I can reorder our old badges.\""},
+  q:{cat:"c",p:"What do you do?",o:[
+   {t:"Nothing. The ticket is already solved, and bad ratings are reviewed by Rich at the Friday team meeting.",pts:0},
+   {t:"Reopen it, reply to Natalie personally with the answer about reordering, and let Rich know.",pts:2},
+   {t:"Send Natalie the \"Refer to Help Center article\" macro, linking the returning customers page.",pts:1,flag:"Gave a half answer that would need a follow-up"}]},
+  h:[["Reopen and reply personally",2],["Call Natalie to discuss",2],["Refer to Help Center article",1],["Leave it",0]]},
+ {requires:4143,t:{id:4224,subj:"Missed call: voicemail from Simone Archer",from:"Siptalk voicemail",org:"Greenway Property Group",ch:"Voicemail",brand:"Name Badges Australia",order:"SO-23299",
+   body:"\"Hi, it's Simone from Greenway. I emailed this morning about our badges that say delivered but we never got them. Just wanted to make sure someone's on it. You can call me back on 0412 555 018.\""},
+  q:{cat:"c",p:"What do you do?",o:[
+   {t:"Create a new ticket for the voicemail and send Simone the same update by email, so both contacts get an answer.",pts:1},
+   {t:"Link it to {#parent}, call Simone back with the signed-for details, and note the call there.",pts:2},
+   {t:"Ignore the voicemail, as her email already covers this and she'll get a reply when you reach that ticket.",pts:0}]},
+  h:[["Link to {#parent} and call Simone back",2],["Reply by email",1],["Ignore it",0]]},
+ {requires:4141,t:{id:4225,subj:"Missed call: voicemail from Marco Bianchi",from:"Siptalk voicemail",org:"Harbour City Events",ch:"Voicemail",brand:"Just Coolers",order:"SO-23312",
+   body:"\"Marco from Harbour City Events again. I emailed about the missing carton of coolers. Our event is this weekend so I really need to know what's happening. Call me on 0433 210 778.\""},
+  q:{cat:"c",p:"What do you do?",o:[
+   {t:"Link the voicemail to {#parent}, call Marco back with the depot update on carton 2, and note the call on that ticket.",pts:2},
+   {t:"Create a new ticket for the voicemail and email Marco the same update, so both contacts get an answer.",pts:1},
+   {t:"Ignore the voicemail, as his email already covers this and he'll get a reply when you reach that ticket.",pts:0}]},
+  h:[["Link to {#parent} and call Marco back",2],["Reply by email",1],["Ignore it",0]]},
+ {t:{id:4226,subj:"Customer satisfaction: Bad",from:"Zendesk CSAT survey",org:"Ticket solved last week",ch:"CSAT rating",brand:"Name Badges Australia",order:"SO-23344",
+   body:"Rating: Bad\nComment from Paula Reid (Reid Dental): \"I received 12 badges all with the same name on them, despite writing every name and position in the order form.\""},
+  q:{cat:"c",p:"What do you do?",o:[
+   {t:"Reply that the badges were printed exactly as the approved proof showed, so a free reprint isn't possible.",pts:1,flag:"Blamed the customer bluntly"},
+   {t:"Reopen it, check SO-23344 and the approved proof, apologise, and escalate to Rich for a goodwill decision.",pts:2},
+   {t:"Apologise and send 12 correct badges by express straight away, at no charge, to win her back.",pts:0,flag:"Promised a free reprint without approval"}]},
+  h:[["Reopen, check the order and escalate to Rich",2],["Call Paula to discuss",1],["Leave it",0]]},
+ {t:{id:4227,subj:"Customer satisfaction: Bad",from:"Zendesk CSAT survey",org:"Ticket solved last week",ch:"CSAT rating",brand:"The Signal Group",
+   body:"Rating: Bad\nComment from Marcus Webb (Webb Joinery): \"Didn't answer the questions I asked in my email. Went back and forth three times and I still don't have answers.\""},
+  q:{cat:"c",p:"What do you do?",o:[
+   {t:"Reopen it, reread his first email, and reply once answering every question he asked, then check he's happy.",pts:2},
+   {t:"Send the \"Customer not responding\" macro, as the ticket closed after he stopped replying to our emails.",pts:0},
+   {t:"Apologise for the back and forth and ask him to list his questions again, so nothing gets missed this time.",pts:0,flag:"Gave a half answer that would need a follow-up"}]},
+  h:[["Reopen and reply to every question",2],["Call Marcus to discuss",2],["Customer not responding",0]]},
 ];
 
 const ORDERS = [
@@ -841,6 +984,13 @@ const ORDERS = [
  {so:"SO-23279",cust:"Pacific Freight Logistics (Rob Castellano)",brand:"Name Badges Australia",items:"200 safety breakaway lanyards",status:"Delivered last month."},
  {so:"SO-23283",cust:"Harbourside Fun Run (Leanne Firth)",brand:"Name Badges Australia",items:"80 pin-back volunteer badges",status:"Delivered last week."},
  {so:"SO-23320",cust:"Riverside Netball Club (Gina Park)",brand:"Just Coolers",items:"150 navy stubby coolers",status:"Proof approved yesterday. In production since 8am today."},
+ {so:"SO-23332",cust:"Sullivan Family Law (Kate Sullivan)",brand:"Name Badges Australia",items:"6 printed badges, $96",status:"Awaiting payment. Pay-upfront customer. Proof approved Friday 3:40pm. Proforma tax invoice emailed Friday, unpaid."},
+ {so:"SO-23334",cust:"Fraser Electrical (Owen Fraser)",brand:"Name Badges Australia",items:"20 printed badges",status:"Dispatched 8 days ago, Australia Post eParcel (tracked).",track:"Starshipit: Wed 9:12am Arrived at facility, Brisbane. No scans since."},
+ {so:"SO-23336",cust:"Collins Café (Mia Collins)",brand:"Just Coolers",items:"100 stubby coolers",status:"In production. Dispatching Thursday by Express Post (paid). Event date on order: Saturday."},
+ {so:"SO-23338",cust:"Gold Coast Events Centre (Helen Ward)",brand:"Name Badges Australia",items:"120 printed badges, $1,920",status:"Delivered last month. Invoice INV-55120 paid.",vip:"VIP key account · Account manager: Arne Albertyn"},
+ {so:"SO-23344",cust:"Reid Dental (Paula Reid)",brand:"Name Badges Australia",items:"12 printed badges",status:"Delivered last week. Order form lists 12 different names. Proof sent showed 12 badges with the first name only, approved by Paula."},
+ {so:"SO-23342",cust:"Cimpress (Vista Print) – VP-77812",brand:"The Signal Group",items:"25 printed magnetic badges",status:"Placed yesterday 4:12pm from Vista order VP-77812. In production."},
+ {so:"SO-23340",cust:"Bayside Primary School (Ruth Lyons)",brand:"Name Badges Australia",items:"30 printed badges",status:"Dispatched Thursday, Express Post. Tracking: out for delivery today. Event date on order: Tuesday 2pm."},
 ];
 
 const PRI=["Urgent","High","Normal","Low"];
@@ -863,9 +1013,34 @@ const FAQ=[
  ["Contact and hours","07 3114 2204 · salessupport@thesignalgroup.com.au · 10 Millennium Circuit, Helensvale QLD 4212. Office Mon–Fri 8am–5pm. Showroom Mon–Fri 9am–4pm, no appointment needed."],
  ["Job enquiries, donations and sponsorships","Customers are asked to email us. Forward these to Rich."],
 ];
+// Long-weekend catch-up only: the missed calls since Friday.
+const MONDAY_CALLS={id:4261,slot:"calls",w:80,pri:"High",alt:["Urgent"],subj:"3 missed calls over the long weekend",from:"Siptalk voicemail",org:"Weekend voicemails",ch:"Voicemail (3)",brand:"The Signal Group",
+  body:"Sat 9:14am: Ruth Lyons, Bayside Primary School. \"Our badges for Tuesday's assembly haven't come. It's at 2pm Tuesday. Please call me back as soon as you're open.\" Order SO-23340.\n\nSat 1:40pm: Unknown number. \"Hi, just wondering what your opening hours are.\" No name left.\n\nSun 6:02pm: Tom Avery, Breakwater Sports Club. \"Calling about the email I sent about our old logo on the coolers.\"",
+  q:[{cat:"j",p:"Which call do you return first, and why?",o:[
+    {t:"Tom Avery, as he has an open complaint by email and has now chased it by phone as well, so he's waited longest.",pts:0},
+    {t:"Ruth Lyons: her assembly is at 2pm today. Check SO-23340, call her now, and link Tom's call to his ticket.",pts:2},
+    {t:"The unknown caller, because opening hours are quick to answer and it clears one call off the list straight away.",pts:0},
+    {t:"Return them in the order they came in, starting with Saturday morning, so the process stays fair to every customer.",pts:1}]}],
+  h:[["Call Ruth now, link Tom's call to his ticket",2],["Reply to each by email",0],["Return the calls in order",1]]};
+const TIMES_MON=["Fri 5:42pm","Fri 7:15pm","Fri 9:58pm","Sat 8:21am","Sat 11:47am","Sat 3:05pm","Sat 8:32pm","Sun 10:12am","Sun 1:50pm","Sun 9:40pm","Mon 9:30am","Mon 2:15pm","Mon 7:40pm","Tue 6:55am","Tue 7:31am","Tue 7:52am"];
+// The Trade tab: a short version of the trade customer rules.
+const TRADE=[
+ ["Belgravia Apparel – Bizwear (Virgin)","Purchase order","StarTrack","Always ship to Virgin Australia Uniform Hangar, 83–87 Pandanus Avenue, Brisbane Airport QLD 4008"],
+ ["Belgravia Apparel – Bizwear (other brands)","Purchase order; Cin7 codes in Excel","StarTrack","Special packing. Always ship to Belgravia Apparel, Att: John Drake, Door 3, 20 Longstaff Road, Bayswater VIC 3153"],
+ ["TMA Group – Kitchen Warehouse","Purchase order","eParcel ($18)","Customer on every TMA order: sales@tmagroup.com"],
+ ["TMA Group – Cruiseabout, Travel Associates, Envoyage","Purchase order","Arne arranges the courier","Leave the address blank. Comment: \"Give to Arne with weight\". Customer: sales@tmagroup.com"],
+ ["Zulu8 (Ray White)","Purchase order","eParcel ($14.95)","Don't invoice"],
+ ["Corporate Designs","Purchase order","StarTrack ($0.00)","Prices must match the PO"],
+ ["SES","Order forms","eParcel ($18)",""],
+ ["Peak Marketing (C&K Drawdown)","Excel","eParcel, $10.95 per location","Always split delivery"],
+ ["Kmart","Excel","eParcel","Two order types with different addresses. Always double-check"],
+ ["Cimpress (Vista Print)","Automated order email","Per the Scribe guide","Order emails can arrive more than once. Search Cin7 for the Vista order number before placing it"],
+];
+const TRADE_HTML=`<p class="muted" style="margin:0">Trade customers are on credit terms: the dispatch team invoices them on dispatch, unless the notes say otherwise. Never clone an order in Cin7. Copy what was done on a previous order instead.</p>${TRADE.map(([n,f,sh,no])=>`<div class="order"><b class="tname">${n}</b><span><span class="muted">Order from:</span> ${f}</span><span><span class="muted">Ship by:</span> ${sh}</span>${no?`<span>${no}</span>`:""}</div>`).join("")}`;
 const FAQ_HTML=`<div class="faq">${FAQ.map(([q,a])=>`<div><b>${q}</b><p>${a}</p></div>`).join("")}</div>`;
 const TIMES=["Mon 2:15pm","Mon 3:02pm","Mon 3:48pm","Mon 4:12pm","Mon 5:47pm","Mon 6:30pm","Mon 7:05pm","Mon 8:20pm","Mon 9:02pm","Mon 10:15pm","Today 7:40am","Today 7:52am","Today 8:10am","Today 8:31am"];
 const ALL = {}; // id -> ticket (main, dup, follow, extra)
+ALL[MONDAY_CALLS.id]=MONDAY_CALLS;
 POOL.forEach(t=>{ALL[t.id]=t;
   if(t.dup)ALL[t.dup.id]={...t.dup,slot:"dup",w:t.w-1,pri:t.pri,parent:t.id,
     q:[{cat:"a",trap:"Merged the duplicate follow-up",p:"What do you do with this ticket?",o:[
@@ -886,11 +1061,13 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 function drawSession(){
   const bySlot={};POOL.forEach(t=>(bySlot[t.slot]??=[]).push(t));
   const picks=SLOTS.filter(s=>s!=="dup").map(s=>bySlot[s][Math.floor(Math.random()*bySlot[s].length)]);
+  if(S.scen==="mon")picks.push(MONDAY_CALLS);
   const dl=picks.find(t=>t.slot==="deadline");
   let ids=shuffle(picks.map(t=>t.id));
   const dupId=dl.dup.id;const pi=ids.indexOf(dl.id);
   const slotAfter=pi+1+Math.floor(Math.random()*(ids.length-pi)); ids.splice(Math.min(slotAfter,ids.length),0,dupId);
-  const num={},rec={};ids.forEach((id,i)=>{num[id]=4101+i;rec[id]=TIMES[i];});
+  const TT=S.scen==="mon"?TIMES_MON:TIMES;
+  const num={},rec={};ids.forEach((id,i)=>{num[id]=4101+i;rec[id]=TT[i]||TT[TT.length-1];});
   const safety=picks.find(t=>t.slot==="safety");
   const pool=shuffle(EXTRA.filter(x=>!x.requires||ids.includes(x.requires)).map(x=>x.t.id));
   const used=new Set(ids.map(id=>ALL[id].order).filter(Boolean));
@@ -903,7 +1080,7 @@ const modelOrder=set=>[...set].sort((a,b)=>(ALL[b].w-ALL[a].w)||set.indexOf(a)-s
 
 // ---------- state ----------
 const PIN_HASH="75dabbc83d76ba7a0843dbea0b16a7e49d85e405200dfade8293201335eb726a";
-const S = {integ:{pastes:[],copies:[],away:[],ticketSecs:{},triageSecs:null,awayAt:null},stage:"brief",code:"",codeErr:"",unlocked:false,pinErr:"",ack:false,name:"",mins:25,start:0,order:[],pri:{},open:{},current:null,answers:{},done:[],seq:[],cb1:null,cb1Shown:false,cb2Shown:false,queue:[],sideTab:"orders",result:null,saved:null,pool:[],arrived:[],pending:[],nextDrop:300,set:[],num:{},rec:{},deadline:null,safety:null,follow:null,decoys:[],nextNum:4101};
+const S = {integ:{pastes:[],copies:[],away:[],ticketSecs:{},triageSecs:null,awayAt:null},stage:"brief",scen:"tue",code:"",codeErr:"",unlocked:false,pinErr:"",ack:false,name:"",mins:35,start:0,order:[],pri:{},open:{},current:null,answers:{},done:[],seq:[],cb1:null,cb1Shown:false,cb2Shown:false,queue:[],sideTab:"orders",result:null,saved:null,pool:[],arrived:[],pending:[],nextDrop:300,set:[],num:{},rec:{},deadline:null,safety:null,follow:null,decoys:[],nextNum:4101};
 let tick=null, db=null, user=null, canEdit=false;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -921,7 +1098,8 @@ const elapsed=()=>S.start?(Date.now()-S.start)/1000:0;
 }catch(e){}})();
 
 // Assessor can send a link ending #t35 for a 35-minute session.
-(()=>{const m=(location.hash||"").match(/^#t(15|25|35|45)$/);if(m)S.mins=+m[1];})();
+// Add #catchup (or #t25catchup) for the long-weekend catch-up version. #mon still works.
+(()=>{const h=location.hash||"";const m=h.match(/^#t(15|25|35|45)/);if(m)S.mins=+m[1];if(/(mon|catchup)$/.test(h))S.scen="mon";})();
 // ---------- render ----------
 function render(){
   trackView();
@@ -952,8 +1130,8 @@ function pinView(title,msg){
 function setupView(){
   ensureHistory();
   const remote=API_MODE
-    ?`<li>Add the candidate's email to Cloudflare Access, then send them this page's link. For 35 minutes, add <span class="mono">#t35</span> to the end.</li>`
-    :`<li>Share this page from its Share menu with a link anyone can open, then send the candidate the link. For 35 minutes, add <span class="mono">#t35</span> to the end of the link.</li>`;
+    ?`<li>Add the candidate's email to Cloudflare Access, then send them this page's link. It runs for 35 minutes. For 25 minutes, add <span class="mono">#t25</span> to the end. For the long-weekend catch-up, add <span class="mono">#catchup</span> (or <span class="mono">#t25catchup</span>).</li>`
+    :`<li>Share this page from its Share menu with a link anyone can open, then send the candidate the link. It runs for 35 minutes. For 25 minutes, add <span class="mono">#t25</span> to the end of the link. For the long-weekend catch-up, add <span class="mono">#catchup</span> (or <span class="mono">#t25catchup</span>).</li>`;
   return `<div class="intro">
    ${canStore()?`<section class="panel wide">${historyBlock("Completed responses")}</section>${bandsPanel()}`:""}
    <section class="panel">
@@ -962,7 +1140,9 @@ function setupView(){
     <p class="muted" style="max-width:62ch">For an in-person session, enter the candidate's name and time limit, then hand over. The page locks again as soon as you do.</p>
     <div class="field"><label for="cand">Candidate's full name (optional, they can type it themselves)</label><input id="cand" autocomplete="off" value="${esc(S.name)}" placeholder="e.g. Alex Morgan"></div>
     <div class="field"><label for="mins">Time limit</label>
-     <select id="mins"><option value="25"${S.mins==25?" selected":""}>25 minutes (recommended)</option><option value="35"${S.mins==35?" selected":""}>35 minutes</option></select></div>
+     <select id="mins"><option value="25"${S.mins==25?" selected":""}>25 minutes</option><option value="35"${S.mins==35?" selected":""}>35 minutes (recommended)</option></select></div>
+    <div class="field"><label for="scen">Scenario</label>
+     <select id="scen"><option value="tue"${S.scen!=="mon"?" selected":""}>Tuesday 9am: a colleague's queue (standard)</option><option value="mon"${S.scen==="mon"?" selected":""}>Tuesday 8am after a long weekend: catch-up backlog</option></select></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="handover">Lock and show the candidate briefing</button></div>
    </section>
    <section class="panel">
@@ -985,7 +1165,7 @@ function briefView(){
    <section class="panel">
     <span class="eyebrow">Your briefing · read before you start</span>
     <h1>Welcome${S.name.trim()?", "+esc(S.name.trim().split(" ")[0]):""}. Today you're a Customer Service Officer at <em>The Signal Group</em>.</h1>
-    <p class="muted" style="max-width:70ch">The Signal Group runs Just Coolers (custom printed stubby coolers) and Name Badges Australia (printed, engraved and magnetic name badges). We're based in Helensvale on the Gold Coast, and our support team works in Zendesk. It's Tuesday, 9:00am, and a colleague has called in sick. Their queue of open tickets is now yours.</p>
+    <p class="muted" style="max-width:70ch">The Signal Group runs Just Coolers (custom printed stubby coolers) and Name Badges Australia (printed, engraved and magnetic name badges). We're based in Helensvale on the Gold Coast, and our support team works in Zendesk. ${S.scen==="mon"?"It's Tuesday, 8:00am, after a long weekend (Monday was a public holiday). Nobody has been on since Friday evening, so everything that came in, including voicemails, is waiting in your queue.":"It's Tuesday, 9:00am, and a colleague has called in sick. Their queue of open tickets is now yours."}</p>
    </section>
    <div class="brief">
     <section class="panel"><h3><span class="num">01</span>What you need to do</h3>
@@ -999,14 +1179,17 @@ function briefView(){
       <li>Answers on a ticket lock when you press Submit and solve.</li>
       <li>You can work tickets in any order, but we'll see the order you chose.</li>
       <li>Tickets you don't reach aren't scored, so keep moving. When time runs out, the exercise ends.</li>
-      <li>Use the <b>Order lookup</b>, <b>Policies</b> and <b>FAQ</b> tabs beside every ticket. Customers sometimes get details wrong.</li></ul></section>
+      <li>Use the <b>Order lookup</b>, <b>Policies</b>, <b>Trade</b> and <b>FAQ</b> tabs beside every ticket. Customers sometimes get details wrong.</li></ul></section>
     <section class="panel"><h3><span class="num">03</span>Rules of engagement</h3>
      <ul><li><b>Rich Till is your escalation point.</b> He approves refunds, credits and free reprints (with Finance), and handles privacy requests, difficult customers and outages.</li>
       <li><b>Product safety:</b> escalate to Jamie Hassard straight away. Don't give medical or technical advice. Tell the customer to stop using the product and keep it.</li>
       <li><b>Media or legal enquiries:</b> forward to Mel Liu. Agents never comment.</li>
       <li><b>Bank or payment detail changes:</b> never action them from an email. Forward to Finance and flag to Rich.</li>
       <li><b>Approved proofs are final.</b> Any goodwill gesture needs Rich's approval, so never promise one.</li>
-      <li><b>Duplicates:</b> merge into the oldest ticket.</li>
+      <li><b>Duplicates:</b> merge into the oldest ticket. If a customer also called or left a voicemail, link it to their ticket.</li>
+      <li><b>Pay-upfront customers</b> pay before production starts. Production takes 5 working days from approved artwork and confirmed payment.</li>
+      <li><b>Trade customers</b> follow the rules in the <b>Trade</b> tab. Never clone an order in Cin7.</li>
+      <li><b>Promo products</b> (pens, bags, apparel): send to Ant Chouri.</li>
       <li><b>Passwords and card details:</b> never ask for or send a password, and never take card details by email.</li>
       <li><b>Help Center FAQ:</b> the FAQ tab beside every ticket has our dispatch times, shipping, returns, cancellations and login help. Use it.</li>
       <li><b>Help Center:</b> link an article when it answers the question, for example How to Order Online or Artwork approval process.</li>
@@ -1060,7 +1243,7 @@ function triageView(){
 function sideView(){
   const cur=S.current?byId(S.current):null;
   const refs=new Set([...S.set,...S.arrived].map(id=>ALL[id]?.order).filter(Boolean).concat(S.decoys||[]));
-  const orders=ORDERS.filter(o=>refs.has(o.so)).map(o=>`<div class="order ${cur&&cur.order===o.so?"hit":""}"><b>${o.so}</b><span>${esc(o.cust)}</span><span class="muted">${esc(o.brand)} · ${esc(o.items)}</span><span>${esc(o.status)}</span></div>`).join("");
+  const orders=ORDERS.filter(o=>refs.has(o.so)).map(o=>`<div class="order ${cur&&cur.order===o.so?"hit":""}"><b>${o.so}${o.vip?` <span class="chip vip">VIP</span>`:""}</b><span>${esc(o.cust)}</span>${o.vip?`<span class="vipline">${esc(o.vip)}</span>`:""}<span class="muted">${esc(o.brand)} · ${esc(o.items)}</span><span>${esc(o.status)}</span>${o.track?`<span class="trackline">${esc(o.track)}</span>`:""}</div>`).join("");
   const pol=`<ul class="pol">
    <li><b>Escalation point: Rich Till.</b> Refunds, credits, replacements and free reprints need approval from Rich or Finance before you promise them. Rich also handles privacy requests, difficult customers and outages.</li>
    <li><b>Product safety:</b> escalate to Jamie Hassard straight away. No medical or technical advice; tell the customer to stop using the product and keep it.</li>
@@ -1068,7 +1251,16 @@ function sideView(){
    <li><b>Bank or payment detail changes:</b> never action from an email. Forward to Finance and flag to Rich.</li>
    <li><b>Approved proofs are final.</b> Goodwill gestures need Rich's approval.</li>
    <li><b>Duplicates:</b> merge into the oldest ticket.</li>
-   <li><b>Untracked shipping (name badges):</b> if a customer chose untracked shipping and the badges go missing, we don't remake them free of charge. The customer accepted that risk. Recommend tracked shipping, especially for shopping-centre stores.</li>
+   <li><b>Untracked shipping (Standard non-tracked / Economy Post):</b> missing badges sent this way aren't replaced free of charge. The customer accepted that risk. Recommend tracked shipping, especially for shopping-centre stores.</li>
+   <li><b>Lost in transit (tracked):</b> if tracking hasn't moved for 5 or more business days, lodge an Australia Post investigation through Starshipit and tell the customer when you'll update them. Replacements still need approval.</li>
+   <li><b>Production time:</b> 5 working days from approved artwork (and confirmed payment for pay-upfront customers). Then shipping: Standard 3–5 business days, Express 1–2.</li>
+   <li><b>Pay-upfront customers:</b> send a proforma tax invoice (Cin7 "sales tax invoice"). The order stays Awaiting payment and doesn't go to production until payment is confirmed. Payments by Stripe/Cin7Pay update Cin7 automatically; Finance confirms bank transfers. Payment can also be taken over the phone.</li>
+   <li><b>Trade customers (credit terms):</b> see the Trade tab. The dispatch team invoices them on dispatch. Never clone an order in Cin7.</li>
+   <li><b>Proof approvals:</b> when a customer approves a proof, add an internal note to the Cin7 order with the approval and the Zendesk ticket number, then send it to production.</li>
+   <li><b>Promo products</b> (pens, bags, apparel): send to Ant Chouri, Sales Manager. <b>Just Coolers:</b> trade enquiries go to Sales for a quote; one-offs and small jobs are sent to namebadgesaustralia.com to design and buy.</li>
+   <li><b>VIP key accounts</b> are flagged in the order lookup. Give them High priority and loop in their account manager.</li>
+   <li><b>AI agent hand-offs:</b> read the bot transcript first. Never ask the customer to repeat what they've already told it.</li>
+   <li><b>Calls and voicemails:</b> if the customer has also emailed, link the call to their ticket and answer once.</li>
    <li><b>Returns (faulty items only):</b> no change-of-mind refunds. Faulty items must be reported within 14 days of dispatch. Once approved, Customer Service issues an RMA number; the item comes back securely packed within 14 days, at the customer's postage cost.</li>
    <li><b>Bulk orders and freight quotes:</b> customers can use the bulk feature in the product customiser, or Sales sends a bespoke quote.</li>
    <li><b>Fully custom, large-volume or ongoing orders:</b> route to The Signal Group sales team (tag Sales Account Manager). They offer volume pricing, sourcing and dedicated reordering portals. Quotes: salessupport@thesignalgroup.com.au or 07 5519 3637.</li>
@@ -1076,6 +1268,7 @@ function sideView(){
    <li><b>Help Center articles:</b> How to Order Online, Artwork approval process (file types and artwork specs), Our Returns Policy, Trading Terms & Conditions.</li>
    <li><b>Passwords and card details:</b> never ask for or send a password, and never take card details by email. Customer accounts log in with an emailed code, not a password.</li>
    <li><b>Tags:</b> JustCoolers, badgeproduction, badgeDispatch, EngravedProduction, Sales Account Manager.</li>
+   <li><b>Macros:</b> Acknowledge receipt — investigating; Need more info from requester; Waiting on internal info; Send to Dispatch and Production; Escalate to Management Team; Refer to Help Center article; Customer not responding; Downgrade and inform; Issue resolved — closing ticket; Flag as spam. Always edit a macro to fit before sending.</li>
   </ul>
   <div class="scroll"><table class="sla"><caption class="label" style="text-align:left;padding-bottom:4px">SLAs</caption><tr><th></th><th>Urgent</th><th>High</th><th>Normal</th><th>Low</th></tr>
    <tr><td>First reply</td><td>1h</td><td>6h</td><td>24h</td><td>48h</td></tr>
@@ -1084,8 +1277,9 @@ function sideView(){
   return `<aside class="side"><div class="tabs" role="tablist">
    <button role="tab" data-tab="orders" aria-selected="${S.sideTab==="orders"}">Order lookup</button>
    <button role="tab" data-tab="policy" aria-selected="${S.sideTab==="policy"}">Policies</button>
+   <button role="tab" data-tab="trade" aria-selected="${S.sideTab==="trade"}">Trade</button>
    <button role="tab" data-tab="faq" aria-selected="${S.sideTab==="faq"}">FAQ</button></div>
-   <div class="sidebody">${S.sideTab==="orders"?orders:S.sideTab==="faq"?FAQ_HTML:pol}</div></aside>`;
+   <div class="sidebody">${S.sideTab==="orders"?orders:S.sideTab==="faq"?FAQ_HTML:S.sideTab==="trade"?TRADE_HTML:pol}</div></aside>`;
 }
 
 function workView(){
@@ -1147,7 +1341,7 @@ function resultsView(r){
   const best=list=>list.reduce((b,x)=>(x.pts??x[1])>(b.pts??b[1])?x:b);
   const cbDef=ALL[r.deadline].cb1;const cb1=r.cb1!=null?cbDef.o[r.cb1]:null;
   return `<div style="display:flex;flex-direction:column;gap:20px">
-   <div class="score-hero"><div><span class="label">${esc(r.name)} · ${new Date(r.finishedAt).toLocaleString("en-AU",{dateStyle:"medium",timeStyle:"short"})}</span><div class="big">${Math.round(r.total)}<span class="muted" style="font-size:24px"> / 100</span></div>${(()=>{const o=outcome(r.total,r.flagTypes||(r.flags||[]).map(flagType));return `<div class="outcome-line">${outcomeChip(o)} <span class="muted">${esc(o.reason)}</span></div>`;})()}${B?`<div class="muted">Team benchmark: <b class="mono">${Math.round(B.total)}</b> average across ${B.n} agent${B.n>1?"s":""}</div>`:""}</div>
+   <div class="score-hero"><div><span class="label">${esc(r.name)}${r.scen==="mon"?" · Long-weekend catch-up":""} · ${new Date(r.finishedAt).toLocaleString("en-AU",{dateStyle:"medium",timeStyle:"short"})}</span><div class="big">${Math.round(r.total)}<span class="muted" style="font-size:24px"> / 100</span></div>${(()=>{const o=outcome(r.total,r.flagTypes||(r.flags||[]).map(flagType));return `<div class="outcome-line">${outcomeChip(o)} <span class="muted">${esc(o.reason)}</span></div>`;})()}${B?`<div class="muted">Team benchmark: <b class="mono">${Math.round(B.total)}</b> average across ${B.n} agent${B.n>1?"s":""}</div>`:""}</div>
     <div class="muted" style="max-width:52ch">Auto-scored from their choices. Score the written reply yourself using the rubric's "Written responses" criterion. ${r.complete?"Finished all tickets":"Ran out of time or finished early"} in ${Math.floor(r.secs/60)}m ${String(Math.round(r.secs%60)).padStart(2,"0")}s. Each candidate gets a different mix of tickets, one from every theme.</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="backStart">Back to assessor area</button>${r._fromCode&&canStore()&&!r._saved?`<button class="btn primary" id="saveCode">Save to results list</button>`:""}${r._saved&&r._fromCode?`<span class="chip done">Saved</span>`:""}${canStore()?`<button class="btn" id="hist">All saved results</button>`:""}</div></div>
    <div class="bars">${bar("Prioritisation",r.parts.prio,30,B&&B.prio)}${bar("Accuracy",r.parts.acc,25,B&&B.acc)}${bar("Judgement",r.parts.judg,25,B&&B.judg)}${bar("Adaptability",r.parts.adapt,20,B&&B.adapt)}</div>
@@ -1412,6 +1606,7 @@ function bind(){
   on("#ack","change",e=>{S.ack=e.target.checked;$("#go").disabled=!(S.ack&&S.name.trim());});
   on("#bname","input",e=>{S.name=e.target.value;$("#go").disabled=!(S.ack&&S.name.trim());});
   on("#mins","change",e=>S.mins=+e.target.value);
+  on("#scen","change",e=>S.scen=e.target.value);
   on("#go","click",begin);
   on("#hist","click",openHistory);
   on("#backStart","click",()=>{S.stage="setup";render();});
@@ -1593,7 +1788,7 @@ function scoreData(d){
 function rawResult(){
   return {name:S.name,finishedAt:Date.now(),secs:Math.min(elapsed(),S.mins*60),mins:S.mins,order:[...S.order],pri:{...S.pri},
     answers:Object.fromEntries(S.done.map(id=>[id,S.answers[id]||{}])),seq:[...S.seq],integ:{pastes:S.integ.pastes,copies:S.integ.copies,away:S.integ.away,ticketSecs:S.integ.ticketSecs,triageSecs:S.integ.triageSecs},cb1:S.cb1,cb1Shown:S.cb1Shown,arrived:[...S.arrived],set:[...S.set],num:{...S.num},deadline:S.deadline,safety:S.safety,
-    complete:S.queue.length>0&&S.queue.every(x=>S.done.includes(x))};
+    scen:S.scen,complete:S.queue.length>0&&S.queue.every(x=>S.done.includes(x))};
 }
 // Results code: lets a remote candidate send their answers when the page can't save them.
 function fnv(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");}
