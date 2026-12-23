@@ -72,6 +72,23 @@ async function setBenchmark(req, env, id) {
   return json({ ok: true });
 }
 
+// Record whether a candidate was hired and how they rated at 30, 60 and 90 days (assessor only).
+async function setHire(req, env, id) {
+  if (!configuredPin(env)) return json({ error: "pin_not_set" }, 403);
+  if (!isAssessor(req, env)) return json({ error: "forbidden" }, 403);
+  let body;
+  try { body = await req.json(); } catch { return json({ error: "bad_json" }, 400); }
+  const key = "r:" + id;
+  const { value, metadata } = await env.RESULTS.getWithMetadata(key);
+  if (value == null) return json({ error: "not_found" }, 404);
+  const rate = v => { const n = Math.round(Number(v)); return n >= 1 && n <= 5 ? n : null; };
+  const hire = body && body.hired ? { hired: true, r30: rate(body.r30), r60: rate(body.r60), r90: rate(body.r90) } : null;
+  const meta = { ...(metadata || {}) };
+  if (hire) meta.hire = hire; else delete meta.hire;
+  await env.RESULTS.put(key, value, { metadata: meta });
+  return json({ ok: true, hire });
+}
+
 // Every saved result in full, for download (assessor only).
 async function exportAll(req, env) {
   if (!configuredPin(env)) return json({ error: "pin_not_set" }, 403);
@@ -151,6 +168,8 @@ export default {
     if (url.pathname === "/api/export" && req.method === "GET") { if (!env.RESULTS) return json({ error: "storage_not_set_up" }, 500); return exportAll(req, env); }
     const bm = url.pathname.match(/^\/api\/results\/([^/]+)\/benchmark$/);
     if (bm && req.method === "POST") { if (!env.RESULTS) return json({ error: "storage_not_set_up" }, 500); return setBenchmark(req, env, decodeURIComponent(bm[1])); }
+    const hm = url.pathname.match(/^\/api\/results\/([^/]+)\/hire$/);
+    if (hm && req.method === "POST") { if (!env.RESULTS) return json({ error: "storage_not_set_up" }, 500); return setHire(req, env, decodeURIComponent(hm[1])); }
     if (url.pathname.startsWith("/api/results") && req.method === "GET") return readResults(req, env, url);
     if (url.pathname.startsWith("/api/")) return json({ error: "not_found" }, 404);
 
