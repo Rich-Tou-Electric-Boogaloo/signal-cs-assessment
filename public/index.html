@@ -70,6 +70,14 @@ p{margin:0}
 .brief .panel h3{display:flex;gap:10px;align-items:baseline}
 .brief ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .wide{grid-column:1/-1}
+.doc{max-width:780px;margin:8px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:36px 44px 32px}
+.doc-head{display:flex;flex-direction:column;gap:12px;padding-bottom:24px}
+.doc section{padding:24px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.doc h2{font-size:19px}
+.doc ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px}
+.doc .doc-start{flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:0}
+.doc-foot{max-width:780px;margin:10px auto 0}
+@media (max-width:760px){.doc{padding:22px 18px}.doc .doc-start{flex-direction:column;align-items:stretch}}
 .ack{display:flex;gap:10px;align-items:flex-start;font-weight:600}
 .ack input{margin-top:4px;accent-color:var(--accent-ink);width:18px;height:18px}
 .startbar{background:var(--nav);color:var(--nav-fg);padding:20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -1121,7 +1129,7 @@ function render(){
   trackView();
   document.body.classList.toggle("nocopy",S.stage==="triage"||S.stage==="work");
   const app=$("#app");
-  $("#stageLabel").textContent={setup:"Assessor setup",brief:"Your briefing",history:"Saved results",triage:"Step 1 of 2 · Triage the queue",work:"Step 2 of 2 · Work your tickets",done:"Finished",results:"Assessor results"}[S.stage];
+  $("#stageLabel").textContent={setup:"Assessor setup",brief:"Assessment briefing",history:"Saved results",triage:"Step 1 of 2 · Triage the queue",work:"Step 2 of 2 · Work your tickets",done:"Finished",results:"Assessor results"}[S.stage];
   $("#whoLabel").textContent=S.name?("Agent: "+S.name):"";
   $("#timer").hidden=!(S.stage==="triage"||S.stage==="work");
   $("#finishBtn").hidden=S.stage!=="work";
@@ -1198,26 +1206,25 @@ function setupView(){
 }
 
 function briefView(){
-  return `<div style="display:flex;flex-direction:column;gap:16px">
-   <section class="panel">
-    <h1>${S.name.trim()?"Hi "+esc(S.name.trim().split(" ")[0])+", here's your briefing":"Your briefing"}</h1>
+  return `<article class="doc">
+   <header class="doc-head">
+    <h1>Customer service team assessment briefing</h1>
     <p style="max-width:70ch;margin:0">Today you're a Customer Service Officer at The Signal Group. Please read this before you start.</p>
     <p class="muted" style="max-width:70ch">The Signal Group runs Just Coolers (custom printed stubby coolers) and Name Badges Australia (printed, engraved and magnetic name badges). We're based in Helensvale on the Gold Coast, and our support team works in Zendesk. ${S.scen==="mon"?"It's Tuesday, 8:00am, after a long weekend (Monday was a public holiday). Nobody has been on since Friday evening, so everything that came in, including voicemails, is waiting in your queue.":"It's Tuesday, 9:00am, and a colleague has called in sick. Their queue of open tickets is now yours."}</p>
-   </section>
-   <div class="brief">
-    <section class="panel"><h3>What you need to do</h3>
+   </header>
+    <section><h2>What you need to do</h2>
      <ul><li><b>Step 1, triage.</b> Read every ticket in the queue. Put them in the order you'd handle them (1 = first) and give each a Zendesk priority: Urgent, High, Normal or Low.</li>
       <li><b>Step 2, work your tickets.</b> Open each ticket and choose what you'd do. One ticket also asks you to write a reply in your own words.</li>
       <li><b>Every queue includes a proof to check</b> against the customer's name list before it goes out. Badge errors are expensive, so check every letter.</li>
       <li><b>Handle interruptions.</b> New tickets and messages will land in your queue about every five minutes. Decide where each one fits, then carry on.</li></ul></section>
-    <section class="panel"><h3>How it works</h3>
+    <section><h2>How it works</h2>
      <ul><li>You have <b>${S.mins} minutes</b>. The timer starts when you press Start and can't be paused.</li>
       <li>Once you lock your triage you can't go back and change it.</li>
       <li>Answers on a ticket lock when you press Submit and solve.</li>
       <li>You can work tickets in any order, but we'll see the order you chose.</li>
       <li>Tickets you don't reach aren't scored, so keep moving. When time runs out, the exercise ends.</li>
       <li>Use the <b>Order lookup</b>, <b>Policies</b>, <b>Trade</b> and <b>FAQ</b> tabs beside every ticket. Customers sometimes get details wrong.</li></ul></section>
-    <section class="panel"><h3>Rules to follow</h3>
+    <section><h2>Rules to follow</h2>
      <ul><li><b>Rich Till is your escalation point.</b> He approves refunds, credits and free reprints (with Finance), and handles privacy requests, difficult customers and outages.</li>
       <li><b>Product safety:</b> escalate to Jamie Hassard straight away. Don't give medical or technical advice. Tell the customer to stop using the product and keep it.</li>
       <li><b>Media or legal enquiries:</b> forward to Mel Liu. Agents never comment.</li>
@@ -1231,13 +1238,13 @@ function briefView(){
       <li><b>Help Center FAQ:</b> the FAQ tab beside every ticket has our dispatch times, shipping, returns, cancellations and login help. Use it.</li>
       <li><b>Help Center:</b> link an article when it answers the question, for example How to Order Online or Artwork approval process.</li>
       <li><b>Tone:</b> professional but casual. Use the customer's first name.</li></ul></section>
-    <section class="panel"><h3>Service levels (SLAs)</h3>
+    <section><h2>Service levels (SLAs)</h2>
      <p class="muted">How quickly each priority must get a first reply and be resolved. Sales quotes run on a tighter first-reply target.</p>
      <div class="scroll"><table class="sla"><tr><th></th><th>Urgent</th><th>High</th><th>Normal</th><th>Low</th></tr>
       <tr><td>First reply</td><td>1h</td><td>6h</td><td>24h</td><td>48h</td></tr>
       <tr><td>Sales quote first reply</td><td>30m</td><td>2h</td><td>4h</td><td>8h</td></tr>
       <tr><td>Total resolution</td><td>4h</td><td>12h</td><td>72h</td><td>100h</td></tr></table></div></section>
-    <section class="panel wide"><h3>How you'll be scored</h3>
+    <section><h2>How you'll be scored</h2>
      <p class="muted">Your score is out of 100, made up of four parts. Your written replies are then read by the assessor.</p>
      <div class="scroll"><table class="sla"><tr><th>Part</th><th>Points</th><th>What earns them</th></tr>
       <tr><td><b>Prioritisation</b></td><td>30</td><td>The order you put the queue in, and the priority you give each ticket.</td></tr>
@@ -1249,15 +1256,14 @@ function briefView(){
       <li><b>Tickets you don't reach score nothing</b>, so keep moving.</li>
       <li><b>Copying and pasting are switched off.</b> Any attempt to copy the test or paste in an answer is recorded and counts against you, and so does leaving this page during the exercise. Work on your own, in your own words.</li></ul>
      <p class="muted">Nobody gets everything right. Work the way you would on a real shift.</p></section>
-   </div>
-   <section class="startbar">
+   <section class="doc-start">
     <div style="display:flex;flex-direction:column;gap:12px;min-width:0;flex:1 1 320px">
-     <div class="field"><label for="bname" style="color:#fff;font-weight:600">Your full name</label><input id="bname" autocomplete="name" value="${esc(S.name)}" placeholder="e.g. Alex Morgan" style="max-width:360px"></div>
+     <div class="field"><label for="bname" style="font-weight:600">Your full name</label><input id="bname" autocomplete="name" value="${esc(S.name)}" placeholder="e.g. Alex Morgan" style="max-width:360px"></div>
      <label class="ack" for="ack"><input type="checkbox" id="ack" ${S.ack?"checked":""}>I've read the briefing and I'm ready to start the timer.</label></div>
     <button class="btn primary" id="go" ${S.ack&&S.name.trim()?"":"disabled"}>Start the ${S.mins}-minute timer</button>
    </section>
-   <button class="linkish" id="toSetup" style="align-self:flex-start">Assessor area</button>
-  </div>`;
+  </article>
+  <p class="doc-foot"><button class="linkish" id="toSetup">Assessor area</button></p>`;
 }
 
 function triageView(){
