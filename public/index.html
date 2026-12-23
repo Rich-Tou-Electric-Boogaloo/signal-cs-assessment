@@ -20,26 +20,17 @@ img{max-width:100%}
 <style>
 /* Layout: an agent workspace — dark nav bar on top, queue on the left, ticket in the middle, reference panel on the right; stacks on phones. */
 :root{
-  /* Signal brand palette: Insignia #0a172e (ink, header), Cobalt #0046b4 (actions), Star #ff5a00 (highlights), White. Square corners, Montserrat. */
-  --bg:#f8fafc; --surface:#ffffff; --surface-2:#f2f5f8; --line:#e2e2e2; --fg:#1e1e1e; --muted:#475569;
-  --nav:#0a172e; --nav-fg:#ffffff; --ink:#212934;
-  --accent:#0046b4; --on-accent:#ffffff; --accent-ink:#0046b4; --accent-soft:#e6eefa; --hot:#ff5a00; --hot-ink:#c94600;
-  --urgent:#cc3340; --urgent-soft:#fbe9ea; --high:#c94600; --high-soft:#fff1e8; --normal:#0046b4; --low:#475569;
-  --ok:#0a7d4f; --ok-soft:#e1f4ec; --pick:#e6eefa; --r:2px;
+  /* Same palette as the support TV dashboard: Insignia #0a172e background with lifted Insignia cards, Cobalt #0046b4 for actions,
+     Star #ff5a00 for alerts and highlights, white text. Tints of Cobalt and Star are used where the full colour is too dark on Insignia.
+     Green and red only for good and bad. Rounded cards, Montserrat. */
+  --bg:#0a172e; --surface:#11223f; --surface-2:#1a2e52; --line:rgba(255,255,255,.12); --fg:#ffffff; --muted:rgba(255,255,255,.66);
+  --nav:#060f1f; --nav-fg:#ffffff; --ink:#ffffff;
+  --accent:#0046b4; --on-accent:#ffffff; --accent-ink:#8fb0e6; --accent-soft:rgba(0,70,180,.32); --hot:#ff5a00; --hot-ink:#ff9c66;
+  --urgent:#ff4b55; --urgent-soft:rgba(255,75,85,.16); --high:#ff9c66; --high-soft:rgba(255,90,0,.16); --normal:#8fb0e6; --low:rgba(255,255,255,.66);
+  --ok:#3ccf8e; --ok-soft:rgba(60,207,142,.15); --pick:rgba(0,70,180,.32); --r:10px;
   --f-body:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0a172e; --surface:#11213d; --surface-2:#172a4a; --line:#26395c; --fg:#eef2f7; --muted:#a3b1c6;
-  --nav:#060f1f; --nav-fg:#ffffff; --ink:#eef2f7;
-  --accent:#0046b4; --on-accent:#ffffff; --accent-ink:#7fa9f2; --accent-soft:#13305e; --hot:#ff5a00; --hot-ink:#ff8f52;
-  --urgent:#f0707a; --urgent-soft:#3a1d27; --high:#ff8f52; --high-soft:#3a2516; --normal:#7fa9f2; --low:#a3b1c6;
-  --ok:#3fc58e; --ok-soft:#123a32; --pick:#13305e; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0a172e; --surface:#11213d; --surface-2:#172a4a; --line:#26395c; --fg:#eef2f7; --muted:#a3b1c6;
-  --nav:#060f1f; --nav-fg:#ffffff; --ink:#eef2f7;
-  --accent:#0046b4; --on-accent:#ffffff; --accent-ink:#7fa9f2; --accent-soft:#13305e; --hot:#ff5a00; --hot-ink:#ff8f52;
-  --urgent:#f0707a; --urgent-soft:#3a1d27; --high:#ff8f52; --high-soft:#3a2516; --normal:#7fa9f2; --low:#a3b1c6;
-  --ok:#3fc58e; --ok-soft:#123a32; --pick:#13305e; color-scheme:dark}
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
 h1,h2,h3{font-weight:700;color:var(--ink);letter-spacing:-.01em}
@@ -63,7 +54,7 @@ button{cursor:pointer}
 .topbar .spacer{flex:1}
 .stage{font-size:13px;opacity:.85}
 .timer{font-family:var(--f-mono);font-size:18px;background:rgba(255,255,255,.1);padding:4px 10px;border-radius:var(--r);font-variant-numeric:tabular-nums}
-.timer.warn{background:#cc3340;color:#fff}
+.timer.warn{background:var(--urgent);color:#fff}
 .tb-btn{background:transparent;border:1px solid rgba(255,255,255,.35);color:var(--nav-fg);border-radius:var(--r);padding:5px 10px;font-size:13px}
 .tb-btn:hover{background:rgba(255,255,255,.1)}
 
@@ -215,7 +206,8 @@ p{margin:0}
 .order b.tname{font-family:inherit;font-size:14px}
 body.nocopy .tlist,body.nocopy .ticket .convo,body.nocopy .ticket .copilot,body.nocopy .ticket legend,body.nocopy .ticket .opt,body.nocopy .sidebody,body.nocopy .queue,body.nocopy .thead{-webkit-user-select:none;user-select:none}
 body.nocopy textarea,body.nocopy input{-webkit-user-select:text;user-select:text}
-.nocopy-note{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--fg,#0a172e);color:var(--bg,#fff);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:calc(100vw - 32px)}
+.practice-band{background:var(--high-soft);color:inherit;border:1px solid var(--high);padding:8px 14px;margin-bottom:14px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nocopy-note{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--hot);color:#fff;padding:10px 16px;font-weight:600;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:calc(100vw - 32px)}
 .nocopy-note.show{opacity:1;transform:translate(-50%,0)}
 .wchecks{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
 .wchecks .good{color:var(--ok)}.wchecks .bad{color:var(--urgent)}
@@ -1143,6 +1135,8 @@ function render(){
   if(S.stage==="done") app.innerHTML=doneView();
   if(S.stage==="results") app.innerHTML=S.unlocked?resultsView(S.result):pinView("Assessor results","Enter the assessor PIN to see the results.");
   if(S.stage==="history") app.innerHTML=S.unlocked?historyView():pinView("Saved results","Enter the assessor PIN to see saved results.");
+  if(S.testMode&&S.stage!=="setup"&&S.stage!=="history"){const b=document.createElement("div");b.className="practice-band";b.setAttribute("role","status");
+    b.innerHTML=`<b>Practice run.</b> Nothing will be saved.${S.stage==="results"?"":` <button class="linkish" id="endPractice">Stop and go back to the assessor area</button>`}`;app.prepend(b);}
   bind();
 }
 
@@ -1171,7 +1165,8 @@ function setupView(){
      <select id="mins"><option value="25"${S.mins==25?" selected":""}>25 minutes</option><option value="35"${S.mins==35?" selected":""}>35 minutes (recommended)</option></select></div>
     <div class="field"><label for="scen">Scenario</label>
      <select id="scen"><option value="tue"${S.scen!=="mon"?" selected":""}>Tuesday 9am: a colleague's queue (standard)</option><option value="mon"${S.scen==="mon"?" selected":""}>Tuesday 8am after a long weekend: catch-up backlog</option></select></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="handover">Lock and show the candidate briefing</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="handover">Lock and show the candidate briefing</button><button class="btn" id="practice">Practice run (not saved)</button></div>
+    <p class="muted" style="font-size:13px">A practice run uses the time limit and scenario above, saves nothing to Completed responses, and opens the full results straight after you finish.</p>
    </section>
    <section class="panel wide">
     <h2>Phone role-play (for the interview)</h2>
@@ -1544,7 +1539,7 @@ async function loadBands(){
   try{
     if(API_MODE){const d=await apiFetch("/api/settings");if(d&&d.bands)BANDS=d.bands;}
     else if(db){const snap=await db.doc("settings/bands").get();const v=snap&&snap.exists?(snap.data?snap.data():snap.data):null;if(v&&v.interview!=null)BANDS=v;}
-  }catch(e){bandsLoaded=false;}
+  }catch(e){/* keep the default bands; Refresh tries again */}
   rerenderHist();
 }
 async function saveBands(){
@@ -1686,8 +1681,10 @@ function bind(){
     if(await sha(v)===PIN_HASH){S.unlocked=true;S.pinErr="";S.pinPlain=v;}else{S.pinErr="That PIN isn't right. Check with the assessor running this session.";}
     render();});
   on("#pinBack","click",()=>{S.pinErr="";S.stage=S.code?"done":"brief";render();});
-  on("#handover","click",()=>{resetGame();S.name=S.name.trim();S.unlocked=false;S.stage="brief";render();window.scrollTo(0,0);});
+  on("#handover","click",()=>{resetGame();S.testMode=false;S.name=S.name.trim();S.unlocked=false;S.stage="brief";render();window.scrollTo(0,0);});
   on("#toSetup","click",()=>{S.stage="setup";render();});
+  on("#practice","click",()=>{resetGame();S.name=(S.name||"").trim()||"Practice run";S.testMode=true;S.stage="brief";render();window.scrollTo(0,0);});
+  on("#endPractice","click",()=>{clearInterval(tick);awayEnd();resetGame();S.testMode=false;S.name="";S.stage="setup";render();window.scrollTo(0,0);});
   on("#ack","change",e=>{S.ack=e.target.checked;$("#go").disabled=!(S.ack&&S.name.trim());});
   on("#bname","input",e=>{S.name=e.target.value;$("#go").disabled=!(S.ack&&S.name.trim());});
   on("#mins","change",e=>S.mins=+e.target.value);
@@ -1697,9 +1694,9 @@ function bind(){
   on("#ordq","input",e=>{S.ordQ=e.target.value;const q=S.ordQ.trim().toLowerCase();document.querySelectorAll("[data-os]").forEach(el=>el.hidden=!!q&&!el.dataset.os.includes(q));});
   on("#go","click",begin);
   on("#hist","click",openHistory);
-  on("#backStart","click",()=>{S.stage="setup";render();});
+  on("#backStart","click",()=>{if(S.testMode){resetGame();S.testMode=false;S.name="";}S.stage="setup";render();});
   on("[data-view]","click",e=>openSaved(e.currentTarget.dataset.view));
-  on("#histRefresh","click",loadApiHistory);
+  on("#histRefresh","click",()=>{bandsLoaded=false;loadBands();loadApiHistory();});
   on("[data-bench]","click",e=>toggleBench(e.currentTarget.dataset.bench));
   on("#exportCsv","click",()=>exportData("csv"));
   on("#rescoreAll","click",rescoreAll);
@@ -1909,7 +1906,9 @@ async function finish(){
   clearInterval(tick);closeModal();document.querySelectorAll(".toast").forEach(x=>x.remove());
   // answers on unsubmitted tickets don't count
   const raw=rawResult();S.code=encodeResult(raw);
-  S.result=scoreData(raw);S.stage="done";S.saved=null;render();
+  S.result=scoreData(raw);S.saved=null;
+  if(S.testMode){S.result._practice=true;S.stage="results";render();window.scrollTo(0,0);return;}
+  S.stage="done";render();
   if(API_MODE){
     try{const res=await fetch("/api/results",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({raw,code:S.code,name:S.result.name,total:S.result.total,finishedAt:S.result.finishedAt,flags:S.result.flags.length,traps:`${S.result.traps.length}/${S.result.trapsAll.length}`,integ:S.result.signals?S.result.signals.list.length:null,parts:S.result.parts,proof:S.result.proof,flagTypes:S.result.flagTypes})});
       S.saved=res.ok;}catch(e){S.saved=false;}
