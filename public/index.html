@@ -902,7 +902,7 @@ const modelOrder=set=>[...set].sort((a,b)=>(ALL[b].w-ALL[a].w)||set.indexOf(a)-s
 
 
 // ---------- state ----------
-const PIN_HASH="08103202cf42e3a6f06ead35f9a9bf11a077d0eff1e8170ce73f0f5f19ded4f7";
+const PIN_HASH="75dabbc83d76ba7a0843dbea0b16a7e49d85e405200dfade8293201335eb726a";
 const S = {integ:{pastes:[],copies:[],away:[],ticketSecs:{},triageSecs:null,awayAt:null},stage:"brief",code:"",codeErr:"",unlocked:false,pinErr:"",ack:false,name:"",mins:25,start:0,order:[],pri:{},open:{},current:null,answers:{},done:[],seq:[],cb1:null,cb1Shown:false,cb2Shown:false,queue:[],sideTab:"orders",result:null,saved:null,pool:[],arrived:[],pending:[],nextDrop:300,set:[],num:{},rec:{},deadline:null,safety:null,follow:null,decoys:[],nextNum:4101};
 let tick=null, db=null, user=null, canEdit=false;
 const $=s=>document.querySelector(s);
@@ -944,7 +944,7 @@ function pinView(title,msg){
   return `<section class="panel" style="max-width:520px;margin:40px auto">
    <span class="eyebrow">Assessors only</span><h1>${title}</h1><p class="muted">${msg}</p>
    <form id="pinForm" class="pinrow"><label for="pin" class="label" style="flex-basis:100%">Assessor PIN</label>
-    <input id="pin" type="password" inputmode="numeric" autocomplete="off"><button class="btn primary">Unlock</button></form>
+    <input id="pin" type="password" autocomplete="off"><button class="btn primary">Unlock</button></form>
    ${S.pinErr?`<p class="err" role="alert">${esc(S.pinErr)}</p>`:""}
    <button class="linkish" id="pinBack">Back</button></section>`;
 }
@@ -1370,7 +1370,7 @@ async function loadApiHistory(){
   try{const d=await apiFetch("/api/results");HIST=d.results.map(x=>({_id:x.id,name:x.name,finishedAt:x.finishedAt,total:x.total,flagsN:x.flags,trapsTxt:x.traps,integN:x.integ,bench:!!x.bench,parts:x.parts||null,proof:x.proof||null,flagTypes:Array.isArray(x.flagTypes)?x.flagTypes:null}));
     histNote="No candidates have finished yet. Responses appear here as soon as someone completes the exercise.";}
   catch(e){histNote=e.message==="pin_not_set"?"The Worker has no ASSESSOR_PIN secret yet. Add it under the Worker's Settings → Variables and Secrets, then choose Refresh."
-      :e.message==="forbidden"?"The Worker's ASSESSOR_PIN secret doesn't match the PIN you unlocked with. Check the secret's value is 731946, then choose Refresh."
+      :e.message==="forbidden"?"The Worker's ASSESSOR_PIN secret doesn't match the PIN you unlocked with. Check the secret matches the assessor PIN, then choose Refresh."
       :e.message==="storage_not_set_up"?"The results store isn't connected to the Worker yet."
       :"Saved results can't be reached right now. Try again shortly.";}
   rerenderHist();
