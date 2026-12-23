@@ -220,6 +220,12 @@ details{border:1px solid var(--line);border-radius:var(--r);padding:8px 12px}
 details summary{cursor:pointer}
 details p{margin:8px 0 0}
 .hired-sum{margin:4px 0}
+.teams-post{background:#1f1f1f;color:#fff;border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-family:"Segoe UI",var(--f-body)}
+.tp-head{display:flex;gap:8px;align-items:center;font-size:13px}
+.tp-av{width:28px;height:28px;border-radius:50%;background:#0046b4;display:grid;place-items:center;font-size:11px;font-weight:700}
+.tp-card{background:#2d2c2c;border:1px solid #3d3d3d;border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.tp-card p{margin:0}.tp-title{font-weight:700;font-size:15px}
+.tp-btn{align-self:flex-start;margin-top:4px;border:1px solid #5b5fc7;color:#c5c7ff;border-radius:4px;padding:4px 12px;font-size:13px;font-weight:600}
 .order + .order{margin-top:8px}
 .pol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
 .faq{display:flex;flex-direction:column;gap:10px}
@@ -976,6 +982,15 @@ const EXTRA = [
 ];
 
 const ORDERS = [
+ {"so": "SO-24410", "cust": "Coastal Physio Group (Dana Price)", "brand": "Name Badges Australia", "items": "30 printed badges, $540", "status": "Awaiting payment. Pay-upfront customer. Proforma tax invoice sent 3 days ago, not paid."},
+ {"so": "SO-24415", "cust": "Harbourside Events (Josh Kerr)", "brand": "Just Coolers", "items": "150 stubby coolers, $1,350", "status": "Awaiting proof. Proof sent Monday, no reply yet. Event date on order: Friday."},
+ {"so": "SO-24418", "cust": "Little Acorns Childcare (Mia Torres)", "brand": "Name Badges Australia", "items": "12 engraved badges", "status": "Awaiting details. Name list not received."},
+ {"so": "SO-24402", "cust": "Bayside Dental (Ruth Ellis)", "brand": "Name Badges Australia", "items": "8 magnetic badges", "status": "Dispatched last week, eParcel (tracked). Held at Southport Post Office for collection since Monday.", "track": "Card left Monday. Returns to sender after 10 business days."},
+ {"so": "SO-24406", "cust": "Peak Fitness (Sam Ward)", "brand": "Just Coolers", "items": "100 stubby coolers", "status": "Dispatched 8 days ago, eParcel (tracked).", "track": "Last scan: Brisbane Parcel Facility, 5 working days ago."},
+ {"so": "SO-24409", "cust": "Riverside Florist (Kate Moss)", "brand": "Name Badges Australia", "items": "6 printed badges", "status": "Returned to sender: address incomplete (no unit number). Back at our office."},
+ {"so": "SO-24421", "cust": "Lin & Co Accountants (Grace Lin)", "brand": "Name Badges Australia", "items": "20 engraved badges", "status": "Awaiting proof. Artwork received Monday. Proof not sent yet (Jesse)."},
+ {"so": "SO-24424", "cust": "Northside Rugby Club (Tom Becker)", "brand": "Just Coolers", "items": "200 stubby coolers", "status": "Awaiting artwork. Logo file too low resolution; production asked for a vector file on Tuesday."},
+
  {so:"SO-23312",cust:"Harbour City Events (Marco Bianchi)",brand:"Just Coolers",items:"200 stubby coolers, 2 cartons of 100",status:"Dispatched Friday. Carton 1 delivered Monday. Carton 2 at the Brisbane depot, out for delivery Wednesday."},
  {so:"SO-23310",cust:"Coastal Health Conference (Priya Nair)",brand:"Name Badges Australia",items:"150 printed magnetic badges",status:"Production complete, awaiting dispatch. Express shipping paid. Event date on order: Thursday."},
  {so:"SO-23316",cust:"Sunnybank State High School (Mark Delaney)",brand:"Name Badges Australia",items:"120 engraved badges",status:"Delayed: engraving machine fault Monday. Production expects to dispatch Wednesday. Event date on order: Thursday."},
@@ -1014,6 +1029,9 @@ const ORDERS = [
  {so:"SO-23340",cust:"Bayside Primary School (Ruth Lyons)",brand:"Name Badges Australia",items:"30 printed badges",status:"Dispatched Thursday, Express Post. Tracking: out for delivery today. Event date on order: Tuesday 2pm."},
 ];
 
+// Teams alerts: disruptions that look like the support dashboard's posts in the customer service Teams channel.
+const TEAMS_ALERTS=[{"id": 4281, "alert": true, "slot": "teams", "app": "Support TV", "subj": "🚧 3 orders just hit an issue stage", "from": "Support TV", "button": "Open Orders with issues", "lines": ["**SO-24410** · Awaiting payment · Coastal Physio Group · Name Badges Australia · owner Emma · **2d late**", "**SO-24415** · Awaiting proof · Harbourside Events · Just Coolers · owner Nelly · event Friday", "**SO-24418** · Awaiting details · Little Acorns Childcare · Name Badges Australia · owner Anayka"], "q": [{"cat": "c", "p": "This posts in the customer service Teams channel while you're working. What do you do?", "o": [{"t": "Check each order in Cin7, then contact the customers today, starting with Harbourside Events because of Friday's event."}, {"t": "Move SO-24410 into production now so it isn't late, and chase the payment from Coastal Physio afterwards."}, {"t": "Reply in the channel to say you've seen it, and leave the orders for their owners to follow up when they can."}, {"t": "Carry on with your queue. None of these customers have raised a ticket, so there's nothing to reply to yet."}]}]}, {"id": 4282, "alert": true, "slot": "teams", "app": "Support TV", "subj": "📮 3 parcels with a delivery problem", "from": "Support TV", "button": "Open courier slide", "lines": ["**SO-24402** · Bayside Dental · awaiting collection: held at Southport Post Office since Monday", "**SO-24406** · Peak Fitness · no scan for 5 working days", "**SO-24409** · Riverside Florist · returned to sender: address incomplete", "Worth a call or email to the customer before they chase us."], "q": [{"cat": "c", "p": "This posts in the customer service Teams channel while you're working. What do you do?", "o": [{"t": "Email each customer today: where to collect, an AusPost investigation lodged through Starshipit, and a request to confirm the address."}, {"t": "Send free replacements for all three by Express today, so nobody has to wait for Australia Post to sort it out."}, {"t": "Lodge an investigation for the parcel with no scans, and leave the other two until the customers get in touch."}, {"t": "Nothing yet. Australia Post will deliver or return them, and customers usually call if a parcel matters to them."}]}]}, {"id": 4283, "alert": true, "slot": "teams", "app": "Support TV", "subj": "🔁 Customers chasing again", "from": "Support TV", "button": "Open repeat customers", "lines": ["**Grace Lin** · Lin & Co Accountants · 3rd email in 2 days · SO-24421 · Awaiting proof", "**Tom Becker** · Northside Rugby Club · 2nd call today · SO-24424 · Awaiting artwork", "Both tickets are unassigned."], "q": [{"cat": "c", "p": "This posts in the customer service Teams channel while you're working. What do you do?", "o": [{"t": "Take both tickets, check the proof and artwork status with production, and reply to each customer today with a timeframe."}, {"t": "Take Grace's ticket, since she's emailed three times, and leave Tom's for whoever is on the phones today."}, {"t": "Send both a quick reply saying the team is looking into it and someone will be in touch soon."}, {"t": "Leave them. They're unassigned, so they'll be picked up in order with everything else in the queue."}]}]}];
+const ALERT_ORDERS={4281:["SO-24410", "SO-24415", "SO-24418"],4282:["SO-24402", "SO-24406", "SO-24409"],4283:["SO-24421", "SO-24424"]};
 const PRI=["Urgent","High","Normal","Low"];
 const OTHER="Other (describe)";
 // The live Help Center FAQ, as candidates would find it.
@@ -1071,6 +1089,7 @@ POOL.forEach(t=>{ALL[t.id]=t;
     h:[["Merge into {#parent}"],["Reply by email with an update"],["Call to discuss"]]};
   if(t.follow)ALL[t.follow.id]={...t.follow,curve:true,parent:t.id,q:[t.follow.q]};});
 EXTRA.forEach(x=>{ALL[x.t.id]={...x.t,curve:true,requires:x.requires,q:[x.q],h:x.h};});
+TEAMS_ALERTS.forEach(a=>{ALL[a.id]=a;});
 // The answer key (ideal priorities, points, red flags, proof errors) isn't in this page.
 // The assessor's browser loads it from the Worker after the PIN is entered; candidates never receive it.
 let KEY_READY=false;
@@ -1098,8 +1117,11 @@ function drawSession(){
   const safety=picks.find(t=>t.slot==="safety");
   const pool=shuffle(EXTRA.filter(x=>!x.requires||ids.includes(x.requires)).map(x=>x.t.id));
   const used=new Set(ids.map(id=>ALL[id].order).filter(Boolean));
-  const decoys=shuffle(ORDERS.filter(o=>!used.has(o.so)).map(o=>o.so)).slice(0,3);
-  return {set:ids,num,rec,deadline:dl.id,safety:safety.id,follow:safety.follow.id,pool,decoys};
+  const alertSO=new Set(Object.values(ALERT_ORDERS).flat());
+  const decoys=shuffle(ORDERS.filter(o=>!used.has(o.so)&&!alertSO.has(o.so)).map(o=>o.so)).slice(0,3);
+  const alert=TEAMS_ALERTS[Math.floor(Math.random()*TEAMS_ALERTS.length)].id;
+  const used2=new Set([...used,...Object.values(ALERT_ORDERS).flat()]);
+  return {set:ids,num,rec,deadline:dl.id,safety:safety.id,follow:safety.follow.id,pool,decoys:decoys.filter(so=>!used2.has(so)),alert};
 }
 // The ideal order for this queue: highest w first, ties by arrival.
 const modelOrder=set=>[...set].sort((a,b)=>(ALL[b].w-ALL[a].w)||set.indexOf(a)-set.indexOf(b));
@@ -1223,7 +1245,7 @@ function briefView(){
      <ul><li><b>Step 1, triage.</b> Read every ticket in the queue. Put them in the order you'd handle them (1 = first) and give each a Zendesk priority: Urgent, High, Normal or Low.</li>
       <li><b>Step 2, work your tickets.</b> Open each ticket and choose what you'd do. One ticket also asks you to write a reply in your own words.</li>
       <li><b>Every queue includes a proof to check</b> against the customer's name list before it goes out. Badge errors are expensive, so check every letter.</li>
-      <li><b>Handle interruptions.</b> New tickets and messages will land in your queue about every five minutes. Decide where each one fits, then carry on.</li></ul></section>
+      <li><b>Handle interruptions.</b> New tickets will land in your queue about every five minutes, and you'll get a phone message and a post in the team's Teams channel. Decide what each one needs, then carry on.</li></ul></section>
     <section><h2>How it works</h2>
      <ul><li>You have <b>${S.mins} minutes</b>. The timer starts when you press Start and can't be paused.</li>
       <li>Once you lock your triage you can't go back and change it.</li>
@@ -1299,7 +1321,7 @@ function triageView(){
 function lookupHtml(q){
   q=String(q||"").trim().toLowerCase();
   if(q.length<2)return `<p class="muted" style="font-size:13px">Type an order number, company or person to see their orders and any tickets of theirs in your queue.</p>`;
-  const refs=new Set([...S.set,...S.arrived].map(id=>ALL[id]?.order).filter(Boolean).concat(S.decoys||[]));
+  const refs=new Set([...S.set,...S.arrived].map(id=>ALL[id]?.order).filter(Boolean).concat(S.decoys||[],S.alertShown?ALERT_ORDERS[S.alert]||[]:[]));
   const words=q.replace(/[^a-z0-9- ]/g," ").split(/\s+/).filter(w=>w.length>1);
   const hay=x=>x.toLowerCase();const match=t=>hay(t).includes(q)||words.length>1&&words.every(w=>hay(t).includes(w));
   const ords=ORDERS.filter(o=>refs.has(o.so)&&match(o.so+" "+o.cust+" "+o.brand));
@@ -1437,6 +1459,7 @@ function resultsView(r){
     <p class="muted">Order they actually worked tickets: ${r.seq.map(x=>D(x)).join(" → ")||"none"}</p></section>
    <section class="panel"><h3>Curveballs</h3>
     <p><b>Phone message (${esc(cbDef.title)}):</b> ${cb1?esc(F(cb1.t,r.deadline))+` <span class="muted">(${cb1.pts}/2)</span>`:`<span class="muted">Not answered</span>`}</p>
+    ${r.alert&&ALL[r.alert]?`<p><b>Teams alert (${esc(ALL[r.alert].subj)}):</b> ${r.alertAns!=null?esc(ALL[r.alert].q[0].o[r.alertAns].t)+` <span class="muted">(${ALL[r.alert].q[0].o[r.alertAns].pts}/2)</span>`:`<span class="muted">${r.alertShown?"Not answered":"Didn't appear before time ran out"}</span>`}</p>`:""}
     ${arr.length?arr.map(id=>{const a=r.answers[id];const o=a&&a[0]!=null?ALL[id].q[0].o[a[0]]:null;return `<p><b>${D(id)} ${esc(ALL[id].subj)}:</b> ${o?esc(F(o.t,id))+` <span class="muted">(${o.pts}/2)</span>`:`<span class="muted">Arrived but not worked</span>`}</p>`}).join(""):`<p class="muted">No new tickets arrived before the end.</p>`}
     <p class="muted">Adaptability only counts curveballs that arrived.</p></section>
    ${(r.review||[]).length?`<section class="panel"><h3>"Other" handling answers to review (${r.review.length})</h3><p class="muted">These weren't auto-scored. Read them and adjust the Judgement score if they're sound.</p><div class="scroll"><table class="rtable">${r.review.map(x=>`<tr><td class="mono">${D(x.id)}</td><td>${esc(x.text||"(left blank)")}</td><td class="muted">Best: ${esc(F(best(ALL[x.id].h)[0],x.id))}</td></tr>`).join("")}</table></div></section>`:""}
@@ -1848,7 +1871,7 @@ $("#finishBtn").addEventListener("click",()=>{
 });
 
 async function sha(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}catch(e){return "";}}
-function resetGame(){Object.assign(S,{savedId:null,fbR:0,fbSent:false,fbMsg:"",writingMsg:"",ordQ:"",perm:{},integ:newInteg(),code:"",codeErr:"",start:0,order:[],pri:{},open:{},current:null,answers:{},done:[],seq:[],cb1:null,cb1Shown:false,cb2Shown:false,queue:[],sideTab:"orders",result:null,saved:null,ack:false,pinErr:"",pool:[],arrived:[],pending:[],nextDrop:300,set:[],num:{},rec:{},deadline:null,safety:null,follow:null,decoys:[],nextNum:4101});}
+function resetGame(){Object.assign(S,{alert:null,alertShown:false,alertAns:null,savedId:null,fbR:0,fbSent:false,fbMsg:"",writingMsg:"",ordQ:"",perm:{},integ:newInteg(),code:"",codeErr:"",start:0,order:[],pri:{},open:{},current:null,answers:{},done:[],seq:[],cb1:null,cb1Shown:false,cb2Shown:false,queue:[],sideTab:"orders",result:null,saved:null,ack:false,pinErr:"",pool:[],arrived:[],pending:[],nextDrop:300,set:[],num:{},rec:{},deadline:null,safety:null,follow:null,decoys:[],nextNum:4101});}
 // ---------- integrity tracking (signs of outside help) ----------
 // Records pasting, copying, leaving the page and time per ticket while the timer runs. Shown to assessors only.
 const live=()=>S.stage==="triage"||S.stage==="work";
@@ -1886,14 +1909,14 @@ const newInteg=()=>({pastes:[],copies:[],away:[],ticketSecs:{},triageSecs:null,a
 function begin(){
   S.name=S.name.trim();S.stage="triage";S.start=Date.now();S.integ=newInteg();S._viewId=null;S._stageWas=null;
   const d=drawSession();S.perm={};
-  Object.assign(S,{set:d.set,order:[...d.set],num:d.num,rec:d.rec,deadline:d.deadline,safety:d.safety,follow:d.follow,pool:d.pool,decoys:d.decoys,nextNum:4101+d.set.length,nextDrop:300});
+  Object.assign(S,{set:d.set,order:[...d.set],num:d.num,rec:d.rec,deadline:d.deadline,safety:d.safety,follow:d.follow,pool:d.pool,decoys:d.decoys,alert:d.alert,alertShown:false,alertAns:null,nextNum:4101+d.set.length,nextDrop:300});
   tick=setInterval(loop,1000);loop();render();
 }
 function submitTicket(){
   const id=S.current;S.done.push(id);S.seq.push(id);
   checkCurveballs();
   const next=S.queue.find(x=>!S.done.includes(x));
-  if(!next&&S.cb1Shown&&S.cb1!=null&&S.cb2Shown) return finish();
+  if(!next&&S.cb1Shown&&S.cb1!=null&&S.cb2Shown&&(!S.alert||S.alertAns!=null)) return finish();
   S.current=next||id;render();window.scrollTo({top:0});
 }
 
@@ -1909,6 +1932,18 @@ function checkCurveballs(){
   if(S.start&&e>=S.nextDrop&&S.pool.length&&total-e>90){S.nextDrop+=300;dropTicket(S.pool.shift());}
   if(!S.cb1Shown&&(e>=total*0.4||(S.stage==="work"&&solved>=3))) phoneMessage();
   if(!S.cb2Shown&&S.stage==="work"&&(e>=total*0.68||solved>=7||(S.cb1Shown&&S.cb1!=null&&S.queue.every(x=>S.done.includes(x))))) newTicket();
+  if(S.alert&&!S.alertShown&&S.stage==="work"&&S.cb1Shown&&S.cb1!=null&&!document.querySelector("#layer .scrim")&&(e>=total*0.55||solved>=5||S.queue.every(x=>S.done.includes(x)))) teamsAlert();
+}
+const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+function teamsAlert(){
+  S.alertShown=true;const A=ALL[S.alert],q=A.q[0],now=new Date().toLocaleTimeString("en-AU",{hour:"numeric",minute:"2-digit"});
+  showModal(`<div class="mhead"><span class="label">Teams · Customer Service channel · ${now}</span><h2>New post in the team channel</h2></div>
+   <div class="quiz"><div class="teams-post"><div class="tp-head"><span class="tp-av">TV</span><b>${esc(A.app)}</b><span class="muted">via Workflows · ${now}</span></div>
+    <div class="tp-card"><p class="tp-title">${esc(A.subj)}</p>${A.lines.map(l=>`<p>${md(l)}</p>`).join("")}<span class="tp-btn">${esc(A.button)}</span></div></div>
+   <div class="q"><fieldset><legend>${esc(q.p)}</legend>${perm("alert",q.o.length).map(j=>`<label class="opt"><input type="radio" name="alert" value="${j}"><span>${esc(q.o[j].t)}</span></label>`).join("")}</fieldset></div>
+   <div class="qfoot"><span class="muted">The clock is still running. These orders are in the customer lookup.</span><button class="btn primary" id="alGo" disabled>Confirm</button></div></div>`);
+  document.querySelectorAll('input[name="alert"]').forEach(r=>r.onchange=()=>{$("#alGo").disabled=false;document.querySelectorAll("#layer .opt").forEach(l=>l.classList.toggle("sel",l.querySelector("input").checked));});
+  $("#alGo").onclick=()=>{S.alertAns=+document.querySelector('input[name="alert"]:checked').value;closeModal();render();if(S.stage==="work"&&S.queue.every(x=>S.done.includes(x))&&S.cb2Shown&&S.cb1!=null)finish();};
 }
 function phoneMessage(){
   S.cb1Shown=true;const CB=ALL[S.deadline].cb1;
@@ -1983,6 +2018,8 @@ function scoreData(d){
   }
   if(d.cb1Shown||d.cb1!=null)cMax+=2;
   if(d.cb1!=null){const o=ALL[d.deadline].cb1.o[d.cb1];cPts+=o.pts;if(o.flag)flags.push("Phone message: "+o.flag);}
+  if(d.alert&&(d.alertShown||d.alertAns!=null))cMax+=2;
+  if(d.alert&&d.alertAns!=null){const o=ALL[d.alert].q[0].o[d.alertAns];cPts+=o.pts;if(o.flag)flags.push("Teams alert: "+o.flag);}
   const gi=d.integ;
   if(gi){if((gi.copies||[]).some(c=>c.len>=1000&&!c.blocked))flags.push("Copied a large block of the test text");
     if((gi.copies||[]).some(c=>c.blocked)||(gi.pastes||[]).some(p=>p.blocked&&p.len>=20))flags.push("Tried to copy the test or paste in an answer");
@@ -2002,7 +2039,7 @@ function scoreData(d){
 function rawResult(){
   return {name:S.name,finishedAt:Date.now(),secs:Math.min(elapsed(),S.mins*60),mins:S.mins,order:[...S.order],pri:{...S.pri},
     answers:Object.fromEntries(S.done.map(id=>[id,S.answers[id]||{}])),seq:[...S.seq],integ:{pastes:S.integ.pastes,copies:S.integ.copies,away:S.integ.away,ticketSecs:S.integ.ticketSecs,triageSecs:S.integ.triageSecs,typing:S.integ.typing||{}},cb1:S.cb1,cb1Shown:S.cb1Shown,arrived:[...S.arrived],set:[...S.set],num:{...S.num},deadline:S.deadline,safety:S.safety,
-    scen:S.scen,complete:S.queue.length>0&&S.queue.every(x=>S.done.includes(x))};
+    alert:S.alert,alertShown:S.alertShown,alertAns:S.alertAns,scen:S.scen,complete:S.queue.length>0&&S.queue.every(x=>S.done.includes(x))};
 }
 // Results code: lets a remote candidate send their answers when the page can't save them.
 function fnv(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");}
