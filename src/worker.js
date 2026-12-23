@@ -1,3 +1,4 @@
+import { KEY } from "./key.js";
 // Signal Support Desk Challenge — Cloudflare Worker
 // Serves the assessment page from ./public and stores finished results in Workers KV.
 // Bindings (see wrangler.toml): ASSETS (static files), RESULTS (KV). Secret: ASSESSOR_PIN.
@@ -72,6 +73,34 @@ async function setBenchmark(req, env, id) {
   return json({ ok: true });
 }
 
+// Save the score the assessor's browser worked out for a response (assessor only).
+async function setScore(req, env, id) {
+  if (!configuredPin(env)) return json({ error: "pin_not_set" }, 403);
+  if (!isAssessor(req, env)) return json({ error: "forbidden" }, 403);
+  let body;
+  try { body = await req.json(); } catch { return json({ error: "bad_json" }, 400); }
+  const key = "r:" + id;
+  const { value, metadata } = await env.RESULTS.getWithMetadata(key);
+  if (value == null) return json({ error: "not_found" }, 404);
+  const meta = { ...(metadata || {}),
+    total: Math.round(Number(body.total) || 0),
+    flags: Number(body.flags) || 0,
+    traps: String(body.traps || "").slice(0, 10),
+    integ: body.integ == null ? null : Number(body.integ) || 0,
+    parts: cleanParts(body.parts),
+    proof: body.proof == null ? null : String(body.proof).slice(0, 40),
+    flagTypes: cleanFlagTypes(body.flagTypes) };
+  await env.RESULTS.put(key, value, { metadata: meta });
+  return json({ ok: true });
+}
+
+// The answer key, for assessors only. The candidate page never contains it.
+function getKey(req, env) {
+  if (!configuredPin(env)) return json({ error: "pin_not_set" }, 403);
+  if (!isAssessor(req, env)) return json({ error: "forbidden" }, 403);
+  return json({ key: KEY });
+}
+
 // Record whether a candidate was hired and how they rated at 30, 60 and 90 days (assessor only).
 async function setHire(req, env, id) {
   if (!configuredPin(env)) return json({ error: "pin_not_set" }, 403);
@@ -116,17 +145,9 @@ async function saveResult(req, env) {
   const finishedAt = Number(body.finishedAt) || Date.now();
   // Keys sort newest first.
   const id = `${String(9999999999999 - finishedAt).padStart(13, "0")}-${crypto.randomUUID().slice(0, 8)}`;
-  const meta = {
-    name: String(body.name || "").slice(0, 80),
-    total: Math.round(Number(body.total) || 0),
-    finishedAt,
-    flags: Number(body.flags) || 0,
-    traps: String(body.traps || "").slice(0, 10),
-    integ: body.integ == null ? null : Number(body.integ) || 0,
-    parts: cleanParts(body.parts),
-    proof: body.proof == null ? null : String(body.proof).slice(0, 40),
-    flagTypes: cleanFlagTypes(body.flagTypes),
-  };
+  // Candidates only send their answers. Any score they send is ignored: the assessor's browser scores the
+  // answers with the answer key (GET /api/key) and saves the score through POST /api/results/:id/score.
+  const meta = { name: String(body.name || "").slice(0, 80), finishedAt, total: null };
   await env.RESULTS.put("r:" + id, JSON.stringify({ raw: body.raw, code: String(body.code || "") }), { metadata: meta });
   return json({ ok: true, id });
 }
@@ -168,6 +189,9 @@ export default {
     if (url.pathname === "/api/export" && req.method === "GET") { if (!env.RESULTS) return json({ error: "storage_not_set_up" }, 500); return exportAll(req, env); }
     const bm = url.pathname.match(/^\/api\/results\/([^/]+)\/benchmark$/);
     if (bm && req.method === "POST") { if (!env.RESULTS) return json({ error: "storage_not_set_up" }, 500); return setBenchmark(req, env, decodeURIComponent(bm[1])); }
+    const sm = url.pathname.match(/^\/api\/results\/([^/]+)\/score$/);
+    if (sm && req.method === "POST") { if (!env.RESULTS) return json({ error: "storage_not_set_up" }, 500); return setScore(req, env, decodeURIComponent(sm[1])); }
+    if (url.pathname === "/api/key" && req.method === "GET") return getKey(req, env);
     const hm = url.pathname.match(/^\/api\/results\/([^/]+)\/hire$/);
     if (hm && req.method === "POST") { if (!env.RESULTS) return json({ error: "storage_not_set_up" }, 500); return setHire(req, env, decodeURIComponent(hm[1])); }
     if (url.pathname.startsWith("/api/results") && req.method === "GET") return readResults(req, env, url);
